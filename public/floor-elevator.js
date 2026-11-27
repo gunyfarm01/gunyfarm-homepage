@@ -1,7 +1,8 @@
 // Change the room only while the doors are shut. Cancelling invalidates old work.
 export const FLOOR_EFFECT_KEY='guny-farm-floor-effect-v1';
-// Motion reduction changes the animation style, not the visitor's on/off choice.
+// The visitor's floor-effect switch controls the essential door movement.
 export const floorEffectsEnabled=saved=>saved!=='off';
+export const FLOOR_EFFECT_TIMINGS=Object.freeze({closing:650,closed:350,opening:1100,revealing:220});
 
 export function createFloorElevator({onPhase=()=>{},onBusy=()=>{},schedule=setTimeout,unschedule=clearTimeout}={}){
  let active=null,timer;
@@ -23,12 +24,16 @@ export function createFloorElevator({onPhase=()=>{},onBusy=()=>{},schedule=setTi
    if(active)return false;
    const job=active={from,to,commit:changeRoom,committed:false};
    onBusy(true);onPhase('closing',job);
-   later(job,420,()=>{
+   later(job,FLOOR_EFFECT_TIMINGS.closing,()=>{
     onPhase('closed',job);commit(job);
     if(active!==job)return;
-    later(job,240,()=>{
+    later(job,FLOOR_EFFECT_TIMINGS.closed,()=>{
      onPhase('opening',job);
-     later(job,460,cancel);
+     later(job,FLOOR_EFFECT_TIMINGS.opening,()=>{
+      // Keep the frame in place until both leaves have completely cleared it.
+      onPhase('revealing',job);
+      later(job,FLOOR_EFFECT_TIMINGS.revealing,cancel);
+     });
     });
    });
    return true;

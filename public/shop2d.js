@@ -7,7 +7,7 @@ import {CharacterDialogue} from './character-dialogue.js';
 import {floorTeam} from './store-guide.js';
 import {eventAt} from './npc-timetable.js';
 import {createStoreCart,productCartControls} from './store-cart.js';
-import {createFloorElevator,FLOOR_EFFECT_KEY,floorEffectsEnabled} from './floor-elevator.js';
+import {createFloorElevator,FLOOR_EFFECT_KEY,FLOOR_EFFECT_TIMINGS,floorEffectsEnabled} from './floor-elevator.js';
 import {placeProductBubble} from './product-bubble.js';
 import {createFarmWeatherCard} from './farm-weather-card.js';
 import {createDadJokeGuest} from './dad-joke-guest.js';
@@ -53,6 +53,8 @@ const cart=createStoreCart(state=>{
 $('#shop2d-crates').addEventListener('click',()=>{closeProduct();cart.open($('#shop2d-crates'));});
 let savedEffect;try{savedEffect=localStorage.getItem(FLOOR_EFFECT_KEY);}catch{}
 let effectOn=floorEffectsEnabled(savedEffect,motion.matches);
+// Share durations with the controller so CSS cannot hide the doors mid-opening.
+for(const [phase,ms]of Object.entries(FLOOR_EFFECT_TIMINGS))$('#floor-transition').style.setProperty('--floor-'+phase+'-duration',ms+'ms');
 const elevator=createFloorElevator({onBusy(busy){
  stage.classList.toggle('is-changing-floor',busy);viewport.inert=busy;host.setAttribute('aria-busy',String(busy));updateFloorControls();
 },onPhase(phase,trip){

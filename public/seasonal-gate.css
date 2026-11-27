@@ -19,14 +19,12 @@
 #floor-transition .seasonal-gate{top:calc((100% + var(--gate-top) - var(--gate-bottom))/2);width:max(100%,calc((100dvh - var(--gate-top) - var(--gate-bottom))*1.35))}
 #floor-transition .gate-opening{background:transparent}
 #floor-transition .gate-leaf{transform:translateX(calc(var(--gate-side)*154%))}
-#floor-transition[data-phase=closing] .gate-leaf{animation:painted-gate-close .42s cubic-bezier(.35,0,.25,1) both}
+#floor-transition[data-phase=closing] .gate-leaf{animation:painted-gate-close var(--floor-closing-duration,650ms) cubic-bezier(.35,0,.25,1) both}
 #floor-transition[data-phase=closed] .gate-leaf{transform:translateX(0)}
-#floor-transition[data-phase=opening] .gate-leaf{animation:painted-gate-open .46s cubic-bezier(.35,0,.25,1) both}
-#floor-transition[data-phase=opening] .seasonal-gate:before{animation:gate-surround-out .18s .28s ease both}
-#floor-transition[data-phase=opening] .gate-surround,#floor-transition[data-phase=opening] .gate-plaque{animation:gate-surround-out .18s .28s ease both}
+#floor-transition[data-phase=opening] .gate-leaf{animation:painted-gate-open var(--floor-opening-duration,1100ms) cubic-bezier(.35,0,.25,1) both}
+#floor-transition[data-phase=revealing]{animation:gate-surround-out var(--floor-revealing-duration,220ms) ease both}
 .gate-trip{position:absolute;left:50%;bottom:calc(var(--gate-bottom) + 12px);transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;max-width:90%;padding:8px 18px;border:1px solid #dab782;border-radius:20px;background:#fff8e6f2;color:#765131;font-size:12px;white-space:nowrap;box-shadow:0 3px 12px #51321b22}
 .gate-trip [data-elevator-route]{font-weight:800}
-#floor-transition[data-phase=opening] .gate-trip{animation:gate-surround-out .2s .15s both}
 @keyframes painted-gate-close{from{transform:translateX(calc(var(--gate-side)*154%))}to{transform:translateX(0)}}
 @keyframes painted-gate-open{from{transform:translateX(0)}to{transform:translateX(calc(var(--gate-side)*154%))}}
 @keyframes gate-surround-in{from{opacity:0}to{opacity:1}}
@@ -51,10 +49,7 @@
 .farm-arrival.is-entering[data-motion=gentle] .gate-leaf{transform:none;transition:none}
 .arrival-effect-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ced6b6;border-radius:12px;background:#e5eccf;color:#586d47;cursor:pointer}
 .arrival-effect-toggle[hidden]{display:none}.arrival-effect-toggle[aria-pressed=false]{background:#f1ecdf;color:#8a806a}
-@media(prefers-reduced-motion:reduce){
- #floor-transition .gate-leaf,#floor-transition[data-phase] .gate-leaf{animation:none;transform:none}
- #floor-transition[data-phase=closing]{animation:gate-surround-in .2s ease both}
- #floor-transition[data-phase=opening]{animation:gate-surround-out .3s ease both}
-}
+/* The explicit floor-effect switch keeps the door action available even with
+   reduced motion. This sequence never zooms or moves the camera/background. */
 @media(max-width:700px){.gate-plaque{font-size:clamp(18px,3.6cqw,29px)}.gate-trip{font-size:11px;gap:6px;padding:7px 12px}.farm-arrival .arrival-welcome{top:8%;left:30px;right:30px}.arrival-gate-scene .seasonal-gate{width:max(150vw,108dvh);top:56%}.farm-arrival .arrival-actions{bottom:6%}}
 @media(max-height:500px){#floor-transition .seasonal-gate{width:100%;max-width:760px}.farm-arrival .arrival-welcome{top:2%;left:8px;right:8px}.farm-arrival .arrival-welcome h2{font-size:18px}.farm-arrival .arrival-welcome h2 br{display:none}.farm-arrival .arrival-welcome p{display:none}.farm-arrival .arrival-actions{left:16px;right:16px;bottom:3%}.farm-arrival .arrival-actions p{display:none}.arrival-gate-scene .seasonal-gate{width:min(100vw,calc((100dvh - 100px)*1.5));top:50%}.gate-trip{bottom:calc(var(--gate-bottom) + 4px);padding:4px 12px;font-size:10px}}

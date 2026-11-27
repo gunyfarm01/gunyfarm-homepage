@@ -219,6 +219,7 @@ function applySeason(){const season=['spring','summer','autumn','winter'].includ
 document.addEventListener('farm:season',applySeason);
 backdrop.addEventListener('load',()=>sizeRoom());
 backdrop.addEventListener('error',()=>{setMode('list');status.textContent='매장 그림을 불러오지 못했어요. 상품목록에서 계속 이용해주세요.';});
+document.addEventListener('farm:shop-start-failed',()=>setMode('list'));
 function setMode(next,push=false){
  elevator.cancel();closeProduct();mode=next==='list'?'list':'shop';
  // Keep the established catalog view token for old bookmarks and shared HUD CSS.
@@ -253,5 +254,17 @@ function beginArrival(){if(!arrival.open||arrival.classList.contains('is-enterin
 function showArrival(){arrivalSeen=true;stage.dataset.arrival='false';try{sessionStorage.setItem(ARRIVAL_VISIT_KEY,'yes');}catch{}document.querySelectorAll('.farm-dialog[open]').forEach(d=>d.close());closeProduct();setMode('shop');arrival.classList.remove('is-entering');stage.classList.add('is-arriving');$('#arrival-enter').disabled=false;arrival.showModal();$('#arrival-enter').focus({preventScroll:true});clearTimeout(arrivalTimer);arrivalTimer=setTimeout(beginArrival,1800);}
 $('#arrival-enter').addEventListener('click',beginArrival);$('#arrival-skip').addEventListener('click',finishArrival);arrival.addEventListener('cancel',e=>{e.preventDefault();finishArrival();});$('#replay-arrival').hidden=false;$('#replay-arrival').addEventListener('click',showArrival);document.querySelectorAll('[data-replay-arrival]').forEach(b=>b.addEventListener('click',showArrival));
 window.addEventListener('pagehide',()=>{elevator.cancel();clearInterval(newsTimer);clearTimeout(arrivalTimer);cancelAnimationFrame(animation);if(arrival.open)finishArrival();});window.addEventListener('pageshow',e=>{if(e.persisted){clearInterval(newsTimer);newsTimer=setInterval(refreshNews,60000);refreshNews();run();}});
-syncEffect();syncArrivalEffect();applySeason();renderRoom();updateMotion();setMode(new URL(location.href).searchParams.get('view')==='list'?'list':'shop');news.refresh();
-maybeShowArrival();
+syncEffect();syncArrivalEffect();applySeason();renderRoom();updateMotion();
+const startupRoot=document.documentElement;
+setMode(new URL(location.href).searchParams.get('view')==='list'||startupRoot.dataset.shopStart==='failed'?'list':'shop');news.refresh();
+if(mode==='shop'){
+ // Keep the first frame covered until the scenery is decoded, then open the
+ // same entrance in the top layer and release the startup cover in one turn.
+ const pictures=[backdrop,...(startupRoot.dataset.shopStart==='arrival'?[...arrival.querySelectorAll('img')]:[])];
+ await Promise.all(pictures.map(image=>image.decode().catch(()=>{})));
+ if(startupRoot.dataset.shopStart!=='failed'){
+  if(!backdrop.naturalWidth){setMode('list');status.textContent='매장 그림을 불러오지 못했어요. 상품목록에서 계속 이용해주세요.';}
+  else maybeShowArrival();
+ }
+}
+document.dispatchEvent(new Event('farm:shop-ready'));

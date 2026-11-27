@@ -1,4 +1,5 @@
 <section class="three-shop" aria-labelledby="three-shop-title">
+ <div id="shop-startup" role="status"><img src="/assets/brand/gunyfarm-landscape-v2.png" width="1774" height="887" alt=""><p>매장을 준비하고 있어요…</p></div>
  <div class="scene-stage farm-screen" id="scene-stage" data-arrival="<%= typeof arrival!=='undefined'&&arrival?'true':'false' %>">
   <header class="farm-topbar">
    <a class="brand farm-brand" href="/" aria-label="<%= settings.farm_name || 'Guny Farm' %> 농장 장터"><img class="farm-logo farm-logo-landscape" src="/assets/brand/gunyfarm-landscape-v2.png" width="1774" height="887" alt="" aria-hidden="true" decoding="async"><span class="brand-copy"><strong><%= settings.farm_name || 'Guny Farm' %></strong><small id="three-shop-title">작은 농장, 다정한 장터</small></span></a>
@@ -162,6 +163,7 @@
   <div class="arrival-gate-scene"><%- include('seasonal-gate',{gateKind:'arrival'}) %></div>
   <div class="arrival-motes" aria-hidden="true"><% for(let i=0;i<16;i++){ %><span></span><% } %></div><div class="arrival-light" aria-hidden="true"></div>
   <div class="arrival-actions"><p id="arrival-status" role="status">문 너머, 작은 농장 세상으로.</p><button type="button" id="arrival-enter">매장으로 들어가기 <span aria-hidden="true">→</span></button></div><button type="button" id="arrival-skip">바로 입장</button>
+  <p class="arrival-preparing" role="status">매장을 준비하고 있어요…</p>
  </dialog>
  <noscript><p class="farm-noscript">상품목록에서 바로 주문할 수 있습니다. 검색과 분류도 이용할 수 있어요.</p></noscript>
 </section><script type="module" src="/assets/product-inquiry.js"></script><script type="module" src="/assets/shop2d.js"></script><script type="module" src="/assets/farm-music.js"></script>

@@ -1,0 +1,12 @@
+/* Hide the fallback only when the small, synchronous startup script is running. */
+html:is([data-shop-start=arrival],[data-shop-start=loading]) #scene-stage{visibility:hidden;pointer-events:none}
+/* Paint the actual closed entrance while the shop module and artwork load. */
+html[data-shop-start=arrival] #farm-arrival:not([open]){display:block;z-index:1000;pointer-events:none}
+html[data-shop-start=arrival] #farm-arrival .arrival-actions,html[data-shop-start=arrival] #farm-arrival #arrival-skip{visibility:hidden}
+.arrival-preparing{display:none;position:absolute;z-index:9;bottom:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:9px 20px;border:1px solid #f5dca8;border-radius:22px;background:#fff5df;color:#765132;text-align:center;font-size:14px}
+html[data-shop-start=arrival] .arrival-preparing{display:block}
+#shop-startup{display:none}
+html[data-shop-start=loading] #shop-startup{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f6ebd3;color:#6e764f}
+#shop-startup img{width:156px;height:78px;object-fit:contain}
+#shop-startup p{margin:0;font-size:15px}
+.preview-mode #farm-arrival{top:var(--preview-height);height:calc(100% - var(--preview-height))}

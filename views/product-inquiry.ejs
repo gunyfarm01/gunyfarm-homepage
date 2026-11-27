@@ -1,0 +1,24 @@
+<dialog id="product-inquiry" class="farm-dialog product-inquiry" aria-labelledby="product-inquiry-title" aria-describedby="inquiry-availability">
+ <div class="farm-dialog-heading"><div class="inquiry-heading"><span aria-hidden="true"><%- include('farm-icon',{icon:'message'}) %></span><div><small>농장에 전하는 작은 메모</small><h2 id="product-inquiry-title">상품 문의·요청</h2></div></div><button type="button" data-close-inquiry aria-label="상품 문의 닫기">닫기 ×</button></div>
+ <div class="farm-dialog-content">
+  <p id="inquiry-availability" class="inquiry-notice">지금은 작성과 미리보기만 가능해요. 문자·카카오톡 전송은 준비 중입니다.</p>
+  <ol class="inquiry-steps" aria-label="문의 작성 단계"><li data-inquiry-step="compose" aria-current="step"><span>1</span> 내용 작성</li><li data-inquiry-step="preview"><span>2</span> 보내기 전 확인</li></ol>
+  <form id="inquiry-form" method="dialog">
+   <label for="inquiry-product">어떤 상품이 궁금하세요? <small>필수</small></label>
+   <input id="inquiry-product" name="product" type="text" maxlength="80" required placeholder="예: 백도 복숭아, 블루베리" autocomplete="off">
+   <label for="inquiry-request">문의·요청사항 <small>필수</small></label>
+   <textarea id="inquiry-request" name="request" rows="3" maxlength="1500" required placeholder="궁금한 점이나 원하는 수량, 입고 요청 등을 편하게 적어주세요." aria-describedby="inquiry-length"></textarea>
+   <p id="inquiry-length" class="inquiry-length"><span data-inquiry-count>0</span> / 1,500자</p>
+   <fieldset class="inquiry-channels"><legend>어떤 방법으로 보내실 건가요?</legend><label><input type="radio" name="channel" value="sms" checked><span><b aria-hidden="true">✉</b> 문자</span></label><label><input type="radio" name="channel" value="kakao"><span><b aria-hidden="true">●</b> 카카오톡</span></label></fieldset>
+   <p class="inquiry-draft-note">작성 내용은 이 화면에서만 유지되며, 새로고침하면 지워져요.</p>
+   <button type="submit" class="button full">보낼 내용 확인 <span aria-hidden="true">→</span></button>
+  </form>
+  <section id="inquiry-preview" hidden aria-labelledby="inquiry-preview-title">
+   <div class="inquiry-preview-heading"><h3 id="inquiry-preview-title" tabindex="-1">이렇게 전달할 예정이에요</h3><span data-inquiry-channel>문자</span></div>
+   <p class="inquiry-message" data-inquiry-message></p>
+   <p class="inquiry-preview-note">아직 농장에 전달되지 않았어요.<br>전송 기능이 연결되면 선택한 방법으로 보낼 수 있어요.</p>
+   <button type="button" class="button full inquiry-send" disabled data-inquiry-send>문자 보내기 · 준비 중</button>
+   <div class="inquiry-actions"><button type="button" class="button secondary" data-edit-inquiry>← 내용 수정</button><button type="button" class="button secondary" data-close-inquiry>닫기</button></div>
+  </section>
+ </div>
+</dialog>

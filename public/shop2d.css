@@ -39,7 +39,7 @@
 .shop2d-product:focus-visible{outline:4px solid #fff5a9;outline-offset:4px}.shop2d-product[aria-pressed=true] .shop2d-product-tag{background:#fff3bc;border-color:#617d42}
 .farm-home #scene-stage #customer-board-link,.farm-home #scene-stage #checkout-counter-link{position:absolute;inset:auto;display:block;transform:translate(-50%,-50%);width:270px;height:185px;border:0;border-radius:25px;background:transparent;box-shadow:none;padding:0;z-index:3;opacity:1;pointer-events:auto;color:#74613c;font-size:24px}
 .farm-home #scene-stage #checkout-counter-link{left:182px;top:784px}
-.farm-home #scene-stage #customer-board-link{left:1362px;top:827px;width:270px}
+.farm-home #scene-stage #customer-board-link{left:1362px;top:779.5px;width:270px;height:90px}
 .farm-home #scene-stage #checkout-counter-link .cashier-sign,.shop2d-sign{position:absolute;left:50%;top:-51px;transform:translateX(-50%);width:max-content;max-width:none;display:flex;align-items:center;gap:9px;padding:9px 19px;border:3px solid #f5dca3;border-radius:15px;background:linear-gradient(#fff8df,#eddbab);box-shadow:0 5px 0 #91714365,0 8px 10px #76512b30;color:#695c38;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:1px;text-shadow:0 1px #fff5d7;animation:shop-sign-float 4s ease-in-out infinite}
 .shop2d-sign svg{width:32px;height:32px}.shop2d-sign:after,.cashier-sign:after{content:"";position:absolute;top:100%;left:50%;width:0;height:0;border:8px solid transparent;border-top-color:#ead4a2}
 .farm-home #scene-stage #customer-board-link:after,.farm-home #scene-stage #checkout-counter-link:after{content:none}
@@ -76,12 +76,14 @@
 .shop2d-character.is-walking img{animation:shop-walk 1s ease-in-out infinite}
 .shop2d-character[data-character=bee].is-walking img{animation:shop-hover .8s ease-in-out infinite}
 .shop2d-character:focus-visible{outline:4px dashed #ffebb5;outline-offset:2px}
-/* The two farm hosts stay at the checkout, clear of the moving companions. */
+/* Farm hosts stay in fixed spots, clear of the moving companions. */
 .farm-home .shop2d-farm-host{position:absolute;display:block;width:300px;height:300px;min-width:0;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;transform:translate(-50%,-100%);transform-origin:center bottom;cursor:pointer;border-radius:28px}
 .shop2d-farm-host img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .farm-home #farm-grandmother{left:300px;top:742px;width:200px;height:192px;z-index:1;clip-path:inset(0)}
 #farm-grandmother img{position:absolute;left:-50px;top:0;width:300px;height:300px;max-width:none}
-.farm-home #farm-grandfather{left:-100px;top:800px;z-index:4}
+/* A narrow hit area keeps the adjacent produce and board easy to select. */
+.farm-home #farm-grandfather{left:1180px;top:810px;width:170px;z-index:2}
+#farm-grandfather img{position:absolute;left:-65px;top:0;width:300px;height:300px;max-width:none}
 .shop2d-farm-host:focus-visible{outline:4px dashed #fff0bb;outline-offset:-35px}
 .shop2d-checkout-front{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(-35px 743px,255px 743px,255px 712px,308px 712px,308px 730px,323px 730px,323px 743px,386px 743px,386px 980px,-35px 980px)}
 .shop2d-checkout-front img{position:absolute;max-width:none;pointer-events:none}

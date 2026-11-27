@@ -59,6 +59,7 @@
       <button type="button" id="farm-grandfather" class="shop2d-farm-host" aria-label="농장 할아버지의 인사 듣기" title="농장 할아버지 · 어서 오세요"><img src="/assets/images/farm-grandparents-v4/grandfather.webp" width="720" height="720" alt="" draggable="false"></button>
       <div id="shop2d-products"></div><div id="shop2d-characters"></div>
       <button type="button" id="customer-board-link" data-open-board aria-label="책 위 고객 게시판 열기"><span class="shop2d-sign"><%- include('farm-icon',{icon:'book'}) %><span>고객 게시판</span></span></button>
+      <button type="button" id="product-inquiry-link" data-open-inquiry aria-haspopup="dialog" aria-controls="product-inquiry"><%- include('farm-icon',{icon:'message'}) %><span>상품 문의·요청</span></button>
       <button type="button" id="checkout-counter-link" data-open-cart title="계산대 · 장바구니 열기"><span class="cashier-sign" lang="en">Casher</span><span class="sr-only">계산대 장바구니 열기 · 담은 상품 <b data-cart-count>0</b></span></button>
       <button type="button" id="shop2d-crates" aria-label="장바구니 열기" hidden><span class="shop2d-crate-stack" aria-hidden="true"></span><span class="shop2d-crate-label" aria-hidden="true">담은 상품 <b data-crate-count>0</b>개</span></button>
       <div id="shop2d-empty" hidden><strong>지금은 진열을 준비하고 있어요</strong><a href="/?category=all" data-category-reset>전체 상품 보기 →</a></div>
@@ -102,6 +103,7 @@
    </nav>
   </div>
   <%- include('customer-board') %>
+  <%- include('product-inquiry') %>
   <%- include('dad-joke-dialog') %>
   <dialog id="farm-background" class="farm-dialog farm-background-dialog" aria-labelledby="farm-background-title">
    <div class="farm-dialog-heading"><h2 id="farm-background-title">매장 분위기</h2><button type="button" data-close-farm-dialog aria-label="배경 설정 닫기">닫기 ×</button></div>
@@ -162,4 +164,4 @@
   <div class="arrival-actions"><p id="arrival-status" role="status">문 너머, 작은 농장 세상으로.</p><button type="button" id="arrival-enter">매장으로 들어가기 <span aria-hidden="true">→</span></button></div><button type="button" id="arrival-skip">바로 입장</button>
  </dialog>
  <noscript><p class="farm-noscript">상품목록에서 바로 주문할 수 있습니다. 검색과 분류도 이용할 수 있어요.</p></noscript>
-</section><script type="module" src="/assets/shop2d.js"></script><script type="module" src="/assets/farm-music.js"></script>
+</section><script type="module" src="/assets/product-inquiry.js"></script><script type="module" src="/assets/shop2d.js"></script><script type="module" src="/assets/farm-music.js"></script>

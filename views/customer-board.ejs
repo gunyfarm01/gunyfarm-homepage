@@ -2,6 +2,7 @@
  <div class="farm-dialog-heading"><div class="board-heading"><span aria-hidden="true"><%- include('farm-icon',{icon:'book'}) %></span><div><small>GUNY FARM · 이야기 수첩</small><h2 id="customer-board-title">고객 게시판</h2></div></div><button type="button" data-close-board aria-label="고객 게시판 닫기">닫기 ×</button></div>
  <div class="farm-dialog-content board-content">
   <div class="board-welcome"><span aria-hidden="true"><%- include('farm-icon',{icon:'leaf'}) %></span><p><strong>함께 채우는 작은 농장 이야기</strong><span>궁금한 점도, 맛있게 드신 이야기도 편하게 남겨주세요.</span></p></div>
+  <button type="button" class="board-inquiry-link" data-open-inquiry aria-haspopup="dialog" aria-controls="product-inquiry"><%- include('farm-icon',{icon:'message'}) %><span><strong>상품 문의·요청</strong><small>상품명을 적고 문자·카카오톡으로 보낼 내용을 준비해요.</small></span><span aria-hidden="true">→</span></button>
   <p id="board-status" class="board-status" role="status" aria-live="polite"></p>
   <div id="board-login" class="board-login" hidden>글쓰기는 로그인 후 이용할 수 있어요. <a href="/login">로그인하기 →</a></div>
   <section id="board-browse" aria-label="게시글 목록">

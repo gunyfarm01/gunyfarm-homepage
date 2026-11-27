@@ -12,7 +12,8 @@ export function summarizeWeather(data,location,now=Date.now()){
  const point=candidates.reduce((best,item)=>Math.abs(Date.parse(item.time)-now)<Math.abs(Date.parse(best.time)-now)?item:best);
  const details=point.data?.instant?.details,summary=point.data?.next_1_hours?.summary||point.data?.next_6_hours?.summary||point.data?.next_12_hours?.summary;
  if(!Number.isFinite(details?.air_temperature)||Math.abs(Date.parse(point.time)-now)>3*3600000)throw Error('Invalid current forecast');
- return {status:'ready',location,temperature:details.air_temperature,humidity:details.relative_humidity,wind:details.wind_speed,condition:weatherText(summary?.symbol_code),forecastAt:point.time,updatedAt:updated,source:'MET Norway',sourceUrl:'https://www.met.no/en',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',kind:'현재 시각 예보'};
+ const rain=point.data?.next_1_hours?.details?.precipitation_amount;
+ return {status:'ready',provider:'met',location,temperature:details.air_temperature,humidity:details.relative_humidity,wind:details.wind_speed,rainfall:Number.isFinite(rain)&&rain>=0?rain:null,condition:weatherText(summary?.symbol_code),forecastAt:point.time,updatedAt:updated,source:'MET Norway',sourceUrl:'https://www.met.no/en',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',kind:'현재 시각 예보'};
 }
 
 function createMetWeatherService({dataDir,fetcher=fetch,now=Date.now,userAgent='GunyFarm/0.1 local-development'}){
@@ -34,7 +35,7 @@ function createMetWeatherService({dataDir,fetcher=fetch,now=Date.now,userAgent='
       const expires=Date.parse(response.headers.get('expires'))||0;
       memory={key,data,retryAt:Math.max(time+THREE_HOURS,expires)};
       await fs.writeFile(file,JSON.stringify(memory));
-     }catch{memory={key,data:memory?.key===key?memory.data:null,retryAt:time+THREE_HOURS,failed:true};}
+     }catch{memory={key,data:memory?.key===key?memory.data:null,retryAt:time+5*60000,failed:true};}
     })().finally(()=>{pending=null;pendingKey=null;});
    }
    await pending;

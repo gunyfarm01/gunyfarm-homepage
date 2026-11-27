@@ -10,6 +10,7 @@ export function weatherCardState(weather){
   caption:ready?`${w.condition||'날씨 정보'}${w.stale?' · 이전 자료':''}`:unavailable,
   condition:ready?w.condition||'날씨 정보':unavailable,
   humidity:ready?metric(w.humidity,'%'):'—',wind:ready?metric(w.wind,'m/s'):'—',rainfall:ready?metric(w.rainfall,'mm'):'—',
+  rainfallLabel:kma?'1시간 강수량':'1시간 예상 강수량',
   observation:ready?`${kma?'관측':'예보'} 기준 ${time||'확인 중'}${w.stale?' · 최신 자료 갱신 대기':''}`:unavailable,
   source:kma?'기상청 · 초단기실황':'MET Norway · 현재 시각 예보',
   sourceUrl:kma?'https://apihub.kma.go.kr/apiList.do?seqApi=10':'https://www.met.no/en',
@@ -26,6 +27,7 @@ export function renderFarmWeather(weather){
  put('[data-weather-temperature]',state.temperature);put('[data-weather-detail-temperature]',state.ready?state.temperature+'C':'—');
  put('[data-weather-caption]',state.caption);put('[data-weather-condition]',state.condition);
  put('[data-weather-humidity]',state.humidity);put('[data-weather-wind]',state.wind);put('[data-weather-rainfall]',state.rainfall);
+ put('[data-weather-rainfall-label]',state.rainfallLabel);
  put('[data-weather-observation]',state.observation);put('[data-weather-note]',state.note);
  card.dataset.weatherState=state.ready?'ready':'pending';
  const source=document.querySelector('[data-weather-source]');if(source){

@@ -6,7 +6,7 @@ if(toggles.length){
  const slider=document.querySelector('#farm-music-volume'),output=document.querySelector('#farm-music-volume-value');
  const feedback=document.querySelector('[data-music-feedback]'),progress=document.querySelector('#farm-music-progress');
  const shuffleButton=document.querySelector('[data-music-shuffle]');
- let target=.2,wanted=false,request=0,fadeTimer,failed=new Set();
+ let target=.2,wanted=true,request=0,fadeTimer,waitingForGesture=false,starting=false,failed=new Set();
  // Only one storefront tab owns playback; pausing also stops other open players.
  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('guny-farm-music'):null;
  function announce(action){channel?.postMessage(action);remember('guny-music-action',`${Date.now()}:${Math.random()}:${action}`);}
@@ -14,6 +14,7 @@ if(toggles.length){
  window.addEventListener('storage',event=>{if(event.key==='guny-music-action'&&event.newValue)stop('다른 화면에서 음악을 조절해 재생을 멈췄어요.');});
  let savedTrack=null,shuffle=true;
  try{
+  wanted=localStorage.getItem('guny-music-enabled')!=='off';
   const volume=localStorage.getItem('guny-music-volume');
   if(volume!==null&&Number.isFinite(Number(volume)))target=Math.max(0,Math.min(1,Number(volume)));
   savedTrack=localStorage.getItem('guny-music-track');
@@ -32,7 +33,7 @@ if(toggles.length){
   const mood=document.createElement('small');mood.textContent=track.mood;copy.append(title,mood);
   const time=document.createElement('span');time.className='music-list-duration';time.textContent=musicTime(track.duration);
   button.append(number,copy,time);item.append(button);list.append(item);
-  button.addEventListener('click',()=>{failed.clear();announce('play');loadTrack(queue.select(index),true);});return button;
+  button.addEventListener('click',()=>{failed.clear();remember('guny-music-enabled','on');loadTrack(queue.select(index),true);});return button;
  });
  function reflect(message){
   for(const button of toggles){
@@ -56,7 +57,7 @@ if(toggles.length){
   clearInterval(fadeTimer);const from=audio.volume,start=performance.now();
   fadeTimer=setInterval(()=>{const t=Math.min(1,(performance.now()-start)/500);audio.volume=from+(value-from)*t;if(t===1){clearInterval(fadeTimer);onDone?.();}},30);
  }
- function stop(message){request++;wanted=false;clearInterval(fadeTimer);audio.pause();audio.volume=0;reflect(message);}
+ function stop(message){request++;wanted=false;waitingForGesture=false;starting=false;clearInterval(fadeTimer);audio.pause();audio.volume=0;reflect(message);}
  function skipUnavailable(){
   failed.add(queue.current);
   if(failed.size===musicTracks.length){stop('음악을 불러오지 못했어요. 연결을 확인한 뒤 다시 재생해주세요.');return;}
@@ -64,11 +65,12 @@ if(toggles.length){
   loadTrack(index,true,'이 곡은 잠시 불러올 수 없어 다음 곡을 준비하고 있어요.');
  }
  async function play(message){
-  const token=++request;wanted=true;clearInterval(fadeTimer);reflect(message||'음악을 준비하고 있어요…');
-  try{await audio.play();if(token!==request){if(!wanted)audio.pause();return;}fade(target);reflect('농장의 음악이 흐르고 있어요.');}
+  const token=++request;wanted=true;starting=true;clearInterval(fadeTimer);reflect(message||'음악을 준비하고 있어요…');
+  try{await audio.play();if(token!==request){if(!wanted)audio.pause();return;}starting=false;waitingForGesture=false;announce('play');fade(target);reflect('농장의 음악이 흐르고 있어요.');}
   catch(error){
    if(token!==request)return;
-   if(error.name==='NotAllowedError')stop('재생 버튼을 눌러 음악을 시작해주세요.');
+   starting=false;
+   if(error.name==='NotAllowedError'){waitingForGesture=true;reflect('음악이 켜져 있어요. 매장에 입장하거나 화면을 누르면 시작해요.');}
    else skipUnavailable();
   }
  }
@@ -89,8 +91,8 @@ if(toggles.length){
  }
  function toggle(){
   failed.clear();
-  if(wanted||!audio.paused){stop('잠시 쉬고 있어요. 재생하면 이어서 들을 수 있어요.');announce('pause');}
-  else{announce('play');void play();}
+  if(wanted||!audio.paused){remember('guny-music-enabled','off');stop('잠시 쉬고 있어요. 재생하면 이어서 들을 수 있어요.');announce('pause');}
+  else{remember('guny-music-enabled','on');void play();}
  }
  function reflectMode(){
   shuffleButton.setAttribute('aria-pressed',String(queue.shuffle));
@@ -110,6 +112,14 @@ if(toggles.length){
  audio.addEventListener('ended',()=>{if(wanted){failed.clear();loadTrack(queue.next(),true);}});
  audio.addEventListener('error',()=>{if(wanted&&audio.error)skipUnavailable();});
  window.addEventListener('pagehide',()=>stop('듣고 싶을 때 재생해주세요. 작은 소리로 시작해요.'));
- // No automatic playback on entry. The same audio element survives floor changes.
- loadTrack(queue.current,false);reflectMode();reflect('10곡의 힐링 음악을 준비했어요. 재생을 눌러 들어보세요.');
+ // A blocked autoplay remains enabled, but only a trusted gesture may retry it.
+ function resumeOnGesture(event){
+  if(!event.isTrusted||!wanted||!waitingForGesture||starting)return;
+  if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;
+  if(event.target.closest?.('[data-music-toggle],[data-music-playlist],[data-music-next],[data-music-previous]'))return;
+  void play();
+ }
+ document.addEventListener('click',resumeOnGesture);document.addEventListener('keydown',resumeOnGesture);
+ window.addEventListener('pageshow',event=>{if(event.persisted){let enabled=true;try{enabled=localStorage.getItem('guny-music-enabled')!=='off';}catch{}if(enabled)void play();}});
+ loadTrack(queue.current,wanted);reflectMode();
 }

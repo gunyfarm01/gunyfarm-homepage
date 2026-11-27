@@ -10,6 +10,7 @@ import {config,ConfigurationError} from '../src/config.js';
 import {createRuntime} from '../src/runtime.js';
 import {createApp} from '../src/app.js';
 import {dispatch} from '../src/services.js';
+import {seedPreview} from '../src/preview.js';
 
 const settings={mode:'preview',production:false,databaseProvider:'sqlite',ai:'mock',sms:'mock',external:false,epostEnabled:false,secret:'preview-test-secret-'.repeat(4)};
 function temporary(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-preview-test-'));t.after(()=>{if(path.dirname(dir)===os.tmpdir()&&path.basename(dir).startsWith('guny-preview-test-'))fs.rmSync(dir,{recursive:true,force:true});});return dir;}
@@ -68,5 +69,19 @@ test('production preview retains HTTPS cookies, security headers and admin authe
   assert.ok(login.headers['strict-transport-security']);assert.match(login.headers['content-security-policy'],/upgrade-insecure-requests/);
   assert.ok(login.headers['set-cookie'].some(cookie=>/HttpOnly/.test(cookie)&&/Secure/.test(cookie)&&/SameSite=Lax/.test(cookie)));
   assert.equal((await request(runtime.app).get('/admin')).status,302);
+ }finally{await runtime.data.close();}
+});
+
+test('preview restores missing farm weather setup, fetches public forecasts and preserves admin choices',async t=>{
+ const time=Date.parse('2026-11-27T13:20:00Z');let calls=0;
+ const runtime=await createRuntime({...settings,previewDataDir:temporary(t),now:()=>time,weatherFetch:async url=>{
+  calls++;assert.equal(url.hostname,'api.met.no');assert.equal(url.searchParams.get('lat'),'36.3480');assert.equal(url.searchParams.get('lon'),'128.6132');
+  return {ok:true,headers:new Headers(),json:async()=>({properties:{meta:{updated_at:'2026-11-27T12:00:00Z'},timeseries:[{time:'2026-11-27T13:00:00Z',data:{instant:{details:{air_temperature:8.4,relative_humidity:94.8,wind_speed:3.9}},next_1_hours:{summary:{symbol_code:'rain'},details:{precipitation_amount:0.4}}}}]}})};
+ }});
+ try{
+  const result=await request(runtime.app).get('/scene-insights');assert.equal(result.body.weather.status,'ready');assert.equal(result.body.weather.provider,'met');assert.equal(result.body.weather.rainfall,.4);assert.match(result.body.weather.location,/안평면/);
+  await request(runtime.app).get('/scene-insights');assert.equal(calls,1);
+  await runtime.data.remove('settings',{key:'scene_info_v1'});await seedPreview(runtime.data);assert.ok(await runtime.data.one('settings',{key:'scene_info_v1'}));assert.equal(await runtime.data.count('products'),20);
+  const value=JSON.stringify({weatherEnabled:false,location:'관리자 지정 지역'});await runtime.data.update('settings',{key:'scene_info_v1'},{value});await seedPreview(runtime.data);assert.equal((await runtime.data.one('settings',{key:'scene_info_v1'})).value,value);
  }finally{await runtime.data.close();}
 });

@@ -4,10 +4,10 @@
  <p><%= joining?'회원 정보와 기본 배송지를 등록해두면 다음 주문이 편해져요.':'휴대폰 번호와 비밀번호로 시작하세요.' %></p>
  <% if(!joining&&passwordChanged){ %><p class="notice" role="status">비밀번호를 변경했습니다. 새 비밀번호로 로그인해주세요.</p><% } %>
  <% if(joining&&formError){ %><p class="notice error-text" role="alert"><%= formError %> 비밀번호와 동의 항목을 다시 확인해주세요.</p><% } %>
- <form action="/<%= kind %>" method="post">
+ <form action="/<%= kind %>" method="post" <%- joining?'':'data-login-form' %>>
   <input type="hidden" name="_csrf" value="<%= csrf %>">
   <% if(joining){ %><input type="hidden" name="privacy_version" value="<%= policyDocs.privacy.version %>"><input type="hidden" name="terms_version" value="<%= policyDocs.terms.version %>"><h2>01 · 회원 정보</h2><label>이름<input name="name" value="<%= values.name||'' %>" autocomplete="name" minlength="2" maxlength="40" required></label><% } %>
-  <label>휴대폰 번호<input name="phone" value="<%= values.phone||'' %>" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" pattern="01[016789][0-9]{7,8}" required></label>
+  <label><%= joining?'휴대폰 번호':'아이디 · 휴대폰 번호' %><input name="phone" value="<%= values.phone||'' %>" type="tel" inputmode="numeric" autocomplete="<%= joining?'tel':'username' %>" placeholder="01012345678" pattern="01[016789][0-9]{7,8}" required></label>
   <label>비밀번호<input name="password" type="password" autocomplete="<%= joining?'new-password':'current-password' %>" minlength="10" maxlength="128" aria-describedby="password-help" required></label><p id="password-help" class="muted">10자 이상. 다른 사이트와 다른 비밀번호를 사용해주세요.</p>
   <% if(joining){ %>
    <p class="muted">휴대폰 번호는 로그인에 사용합니다. 번호 소유 확인은 현재 제공하지 않으니 정확하게 입력해주세요.</p>
@@ -22,8 +22,10 @@
    <div class="consent-detail"><p><%= memberCollection %></p></div>
    <label class="check"><input type="checkbox" name="consent" value="yes" required><span>[필수] 위 회원가입 개인정보 수집·이용에 동의합니다. <a href="/policy#privacy" target="_blank" rel="noopener">개인정보처리방침 보기</a></span></label>
   <% } %>
+  <% if(!joining){ %><label class="check remember-login"><input type="checkbox" data-remember-phone><span>아이디 저장 <small>개인 기기에서만 사용해주세요.</small></span></label><% } %>
   <button class="button full"><%= joining?'농장 가족으로 가입하기':'로그인' %></button>
  </form>
  <p class="center"><a href="/<%= joining?'login':'signup' %>"><%= joining?'이미 가입하셨나요? 로그인':'처음 오셨나요? 회원가입' %></a></p>
- <p class="muted">로그인 후 내 계정에서 배송지와 비밀번호를 관리할 수 있습니다. 비밀번호를 잊으셨다면 농장 문의처로 연락해주세요.</p>
+ <% if(!joining){ %><nav class="recovery-links" aria-label="계정 찾기"><a href="/account-recovery?kind=id">아이디 찾기</a><a href="/account-recovery?kind=password">비밀번호 찾기</a></nav><p class="muted">비밀번호 저장은 로그인 후 브라우저의 ‘비밀번호 저장’을 선택해주세요. 저장한 비밀번호는 브라우저에서 자동 입력할 수 있습니다.</p><script src="/assets/login-preferences.js" defer></script><% } %>
+ <p class="muted">로그인 후 내 계정에서 배송지와 비밀번호를 관리할 수 있습니다.</p>
 </section>

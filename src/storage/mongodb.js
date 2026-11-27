@@ -13,6 +13,7 @@ export class MongoRepository extends Repository{
  async initialize(){
   for(const [table,schema] of Object.entries(tables))await this.collection(table).createIndex({[schema.key]:1},{unique:true});
   await this.collection('users').createIndex({phone:1},{unique:true});
+  await this.collection('account_recoveries').createIndex({recipient_key:1,created:-1});
   await this.collection('shipment_events').createIndex({order_id:1,event_key:1},{unique:true});
   await this.collection('shipment_events').createIndex({order_id:1,at:1,id:1});
   await this.collection('board_posts').createIndex({hidden:1,id:-1});

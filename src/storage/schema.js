@@ -1,4 +1,5 @@
 export const tables={
+ account_recoveries:{key:'token',numeric:['user_id','auth_version','created','expires','attempts','used'],defaults:{attempts:0,used:0},columns:'token session_key recipient_key purpose user_id auth_version code_hash created expires attempts used'},
  policy_versions:{key:'version',numeric:[],defaults:{},columns:'version kind content created'},
  shipments:{key:'order_id',numeric:['revision'],defaults:{carrier:'epost',tracking_number:'',stage:'preparing',source:'admin',checked:'',attempted:'',error:'',updated:'',revision:1},columns:'order_id carrier tracking_number stage source checked attempted error updated revision'},
  shipment_events:{key:'id',numeric:['id'],defaults:{tracking_number:'',location:'',source:'admin'},columns:'id order_id event_key tracking_number at location status stage source'},

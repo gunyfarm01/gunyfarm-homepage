@@ -1,4 +1,5 @@
 import {createKmaCredentials} from './kma-credentials.js';
+import {mountAccountRecovery} from './account-recovery.js';
 import {mountBoard} from './board.js';
 import {createDeliveryService,koreaTime} from './delivery.js';
 import {seasonAt} from '../public/farm-seasons.js';
@@ -105,6 +106,7 @@ export function createApp(overrides={}){
  app.get('/products/:id',async(req,res,next)=>{const p=(await data.product(req.params.id));if(!p||!p.published||c.mode==='live'&&isSampleProduct(p))return next(fail('상품을 찾을 수 없습니다.',404));render(res,'product',{p});});
  app.get('/signup',async(req,res)=>render(res,'auth',{kind:'signup',form:{},formError:''}));
  app.get('/login',async(req,res)=>render(res,'auth',{kind:'login',passwordChanged:req.query.passwordChanged==='1'}));
+ mountAccountRecovery(app,data,c,render);
  app.post('/signup',limiter,async(req,res)=>{
  try{
  const docs=policyDocuments(await data.settings());

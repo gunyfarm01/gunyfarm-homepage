@@ -26,12 +26,16 @@
 .shop2d-product-art.has-photo>img{width:100%;height:100%;object-fit:cover;display:block;border:7px solid #cba467;border-radius:24px;box-shadow:0 3px 0 #87623d;background:#f5e6c5}
 .produce-icon-wrap{display:block;width:100%;height:100%;min-height:0}
 .produce-icon-wrap>.produce-icon,.produce-icon-wrap>svg{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none}
-.shop2d-product.is-hanging .shop2d-product-art{height:100px}
+.farm-home .shop2d-product.is-hanging{min-height:0}
+.shop2d-product.is-hanging .shop2d-product-art{height:64px}
 .farm-home .shop2d-product-tag{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:142px;max-width:180px;padding:6px 8px;gap:3px;border:2px solid #b88c4e;border-radius:7px 9px 9px 7px;background:linear-gradient(#fff7de,#f4dfad);box-shadow:0 3px 0 #76563438;font-size:17px;line-height:1.2;white-space:nowrap;color:#61472c;text-shadow:0 1px #fff6dc}
 .shop2d-product-tag strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:17px;letter-spacing:-.4px}
 .shop2d-product-tag small{font-size:14px;font-weight:500;color:#85643b}
-.shop2d-product.is-hanging .shop2d-product-tag{min-width:120px}
+.farm-home .shop2d-product.is-hanging .shop2d-product-tag{top:calc(100% + 6px);min-width:120px;padding:4px 8px;gap:2px}
+.shop2d-product.is-hanging .shop2d-product-tag strong{font-size:15px}
+.shop2d-product.is-hanging .shop2d-product-tag small{font-size:13px}
 .shop2d-product:hover .shop2d-product-art,.shop2d-product[aria-pressed=true] .shop2d-product-art{transform:translateY(-7px);filter:drop-shadow(0 0 8px #fff6b7)}
+.shop2d-product.is-hanging:hover .shop2d-product-art,.shop2d-product.is-hanging[aria-pressed=true] .shop2d-product-art{transform:none}
 .shop2d-product:focus-visible{outline:4px solid #fff5a9;outline-offset:4px}.shop2d-product[aria-pressed=true] .shop2d-product-tag{background:#fff3bc;border-color:#617d42}
 .farm-home #scene-stage #customer-board-link,.farm-home #scene-stage #checkout-counter-link{position:absolute;inset:auto;display:block;transform:translate(-50%,-50%);width:270px;height:185px;border:0;border-radius:25px;background:transparent;box-shadow:none;padding:0;z-index:3;opacity:1;pointer-events:auto;color:#74613c;font-size:24px}
 .farm-home #scene-stage #checkout-counter-link{left:182px;top:784px}

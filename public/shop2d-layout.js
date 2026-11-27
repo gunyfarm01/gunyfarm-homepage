@@ -5,7 +5,8 @@ export const shopSlots=[
  [550,520,170],[768,520,170],[986,520,170],
  [145,555,164],[1390,555,164],[240,462,150],[1230,462,150],
  [514,646,158],[684,646,158],[854,646,158],[1024,646,158],
- [515,315,100],[1022,315,100],[530,455,100],[1005,455,100],[770,470,100]
+ // Leave room for each wall item's caption before the next row or counter.
+ [530,202,100],[1005,202,100],[530,326,100],[1005,326,100],[280,245,100]
 ].map(([x,y,width],id)=>({id,x,y,width,wall:id>=11}));
 export const occupiedFloors=products=>[...new Set(products.map(p=>Number(p.display_page)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
 export function resolveFloor(products,requested=1){const floors=occupiedFloors(products);return floors.find(f=>f>=Number(requested))??floors.at(-1)??1;}

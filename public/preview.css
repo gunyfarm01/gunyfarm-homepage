@@ -1,0 +1,5 @@
+.preview-mode{--preview-height:36px;padding-top:var(--preview-height);box-sizing:border-box}
+.preview-banner{position:fixed;inset:0 0 auto;z-index:20000;height:var(--preview-height);display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;box-sizing:border-box;background:#fff6dc;color:#5d5635;border-bottom:1px solid #c8ac6c;font-size:12px;line-height:1.35;text-align:center}
+.preview-banner strong{color:#496839;white-space:nowrap}
+.farm-home.preview-mode #main{height:calc(100dvh - var(--preview-height))}
+@media(max-width:600px){.preview-mode{--preview-height:48px}.preview-banner{flex-direction:column;gap:1px;font-size:11px}}

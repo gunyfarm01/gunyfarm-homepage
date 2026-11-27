@@ -1,0 +1,29 @@
+# Optional Blueprint for a NEW temporary test service. Existing services: see DEPLOY.md.
+# No MongoDB, paid storage disk, live SMS, or real customer data required.
+services:
+  - type: web
+    name: guny-farm-preview
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: ">=22.14.0 <23"
+      - key: APP_MODE
+        value: preview
+      - key: DATABASE_PROVIDER
+        value: sqlite
+      - key: AI_MODE
+        value: mock
+      - key: SMS_MODE
+        value: mock
+      - key: ALLOW_EXTERNAL_CALLS
+        value: "false"
+      - key: EPOST_TRACKING_ENABLED
+        value: "false"

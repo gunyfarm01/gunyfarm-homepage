@@ -1,6 +1,36 @@
-# MongoDB Atlas + GitHub 연동 호스팅
+# 사이트 테스트 및 운영 배포
 
-현재 로컬 매장은 `DATABASE_PROVIDER=sqlite`로 유지됩니다. 코드는 Atlas 전환을 지원하며, 실제 Atlas 연결·데이터 업로드·GitHub push·호스팅 배포는 아직 실행하지 않았습니다.
+## DB 결정 전: Render 테스트 모드
+
+운영 DB를 선택하기 전에 `APP_MODE=preview`로 화면과 기능을 시험할 수 있습니다. 임시 SQLite에 가상 상품 20개를 자동 준비합니다. 회원가입, 상품 상세, 장바구니, 주문, 게시판을 테스트할 수 있으며 실제 문자·AI·우체국 자동 조회는 사용하지 않습니다. 테스트 데이터는 운영 데이터로 이전하지 마세요.
+
+기존 Render 서비스는 수정된 코드를 GitHub에 반영한 뒤 **Environment**에서 아래 환경변수를 저장하고 재배포합니다. 기존 서비스에 YAML 파일을 추가하는 것만으로 환경변수가 적용되지는 않습니다.
+
+```dotenv
+NODE_ENV=production
+APP_MODE=preview
+DATABASE_PROVIDER=sqlite
+AI_MODE=mock
+SMS_MODE=mock
+ALLOW_EXTERNAL_CALLS=false
+EPOST_TRACKING_ENABLED=false
+```
+
+`PUBLIC_URL`을 생략하면 Render가 제공하는 `RENDER_EXTERNAL_URL`을 사용합니다. 이미 설정했다면 실제 HTTPS 주소로 바꾸세요. MongoDB 연결 문자열, SOLAPI 키, 영속 디스크 확인은 테스트 모드에 필요하지 않습니다. `SESSION_SECRET`을 생략하면 임시 보안키를 자동 생성하며 재시작 후 다시 로그인해야 합니다. 직접 지정한다면 48자 이상의 무작위 값을 사용합니다. HTTPS, 보안 쿠키, 로그인·관리자 권한, 요청 위조 방지는 테스트 모드에서도 유지됩니다.
+
+테스트 DB와 업로드 파일은 OS 임시 폴더의 `gunyfarm-preview`에 저장하며 기존 `DATA_DIR`와 분리합니다. 재시작·재배포 시 테스트 계정·주문·설정이 사라질 수 있으므로 **가상 정보만 입력**하세요. 빈 저장소에만 상품을 생성하고, 이미 생성된 테스트 상품은 재시작 때 중복 추가하거나 덮어쓰지 않습니다. 운영 DB 연결 또는 실제 문자·AI·배송 조회가 켜져 있으면 테스트 모드 시작을 거부합니다.
+
+관리자 계정은 자동으로 만들지 않습니다. 관리자 화면도 시험하려면 해당 서비스의 서버 터미널에서 `npm run admin:create`로 테스트 관리자 계정을 별도로 만듭니다. 가입한 일반 회원에게 관리자 권한을 자동 부여하지 않습니다.
+
+새 테스트 서비스를 Blueprint로 만들 때는 `render.preview.yaml`을 선택합니다. 기존 `render.yaml`은 **Atlas를 선택했을 때의 운영 예시**입니다. DB를 아직 결정하지 않았다면 운영용 설정을 먼저 적용할 필요가 없습니다.
+
+확인 순서: 배포 로그의 `테스트 모드` 안내 → `/healthz`의 `ok: true` → 화면 상단 `테스트 매장` 표시 → 가상 정보로 가입·장바구니·주문 확인. 테스트 종료 후 운영 전환은 `APP_MODE=live`와 선택한 DB, 영속 저장소, HTTPS, 보안키, 문자 설정을 모두 준비한 다음 진행합니다. 설정이 부족한 운영 서버가 자동으로 테스트 모드로 바뀌지는 않습니다.
+
+[Render 환경변수](https://render.com/docs/environment-variables), [임시 파일시스템 및 영속 디스크](https://render.com/docs/disks)
+
+## 운영 DB로 MongoDB Atlas를 선택할 경우
+
+현재 로컬 매장은 `DATABASE_PROVIDER=sqlite`로 유지됩니다. 코드는 Atlas 전환을 지원하지만 실제 운영 DB 선택과 데이터 이전은 별도로 진행합니다.
 
 연결 정보 입력 파일은 프로젝트 최상위의 `.env`입니다. 현재 PC 경로는 `E:\12.nodeJS\GunyFarm\.env`이며 웹서버, Atlas, 보안키, 문자, 날씨, AI 항목을 한글 주석으로 구분했습니다. `.env.example`은 비밀값 없는 배포용 양식입니다. 로컬 `.env`는 서버 재시작 후 적용되며, 호스팅에서는 아래 항목을 업체의 환경변수 설정에 등록합니다. GitHub에는 실제 `.env`를 올리지 않습니다. `DATABASE_PROVIDER` 변경만으로 기존 데이터가 자동 이전되지는 않으므로 아래 이전 순서를 먼저 따르세요.
 

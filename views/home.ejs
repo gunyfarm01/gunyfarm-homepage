@@ -23,7 +23,7 @@
     </div>
    </div>
    <div class="farm-top-actions">
-    <% if(c.mode==='demo'){ %><span class="farm-demo-badge">체험용 농장</span><% } %>
+    <% if(c.mode==='demo'&&!c.preview){ %><span class="farm-demo-badge">체험용 농장</span><% } %>
     <a class="header-link farm-account" href="<%= user ? '/orders' : '/login' %>"><%= user ? user.name+'님' : '로그인' %></a>
    </div>
   </header>
@@ -145,7 +145,7 @@
   <dialog id="farm-guide" class="farm-dialog" aria-labelledby="farm-guide-title">
    <div class="farm-dialog-heading"><h2 id="farm-guide-title">이용 안내</h2><button type="button" data-close-farm-dialog aria-label="이용 안내 닫기">닫기 ×</button></div>
    <div class="farm-dialog-content">
-    <% if(c.mode==='demo'){ %><p class="notice">체험용 농장 · 실제 결제·문자 전송 없음</p><% } %>
+    <% if(c.mode==='demo'&&!c.preview){ %><p class="notice">체험용 농장 · 실제 결제·문자 전송 없음</p><% } %>
     <h3>장터 둘러보기</h3><p>화면을 드래그해 둘러보고 상품을 눌러보세요. 상단에서 상품을 검색하거나 분류를 선택할 수 있어요. 상품목록 버튼을 누르면 목록으로도 볼 수 있습니다.</p><p>회원가입 후 계좌이체로 주문합니다. 상품 안내 그림은 실제 크기·품질을 나타내지 않아요. 상품 사진과 정보는 상세에서 확인해주세요.</p>
     <button type="button" class="button secondary full" id="replay-arrival" hidden>농장 입장 장면 다시 보기</button>
     <details class="farm-policy"><summary>개인정보·배송·교환 안내</summary><%- include('policy') %></details><button type="button" class="button full" data-close-farm-dialog>장터로 돌아가기</button>

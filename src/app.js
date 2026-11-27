@@ -44,7 +44,7 @@ export function createApp(overrides={}){
  if(c.databaseProvider==='mongodb'&&data.kind!=='mongodb')throw Error('MongoDB 앱은 createRuntime으로 시작해주세요.');
  const kmaCredentials=data.kind==='mongodb'?mongoCredentials(data,c.kmaAuthKey,c.credentialsKey):createKmaCredentials(c.dataDir,c.kmaAuthKey);
  const weather=createWeatherService({keyProvider:kmaCredentials.read,dataDir:c.dataDir,fetcher:c.weatherFetch||fetch,now:c.now||Date.now,userAgent:process.env.WEATHER_USER_AGENT||'GunyFarm/0.1 '+c.url});
- app.disable('x-powered-by');if(c.production)app.set('trust proxy',1);
+ app.disable('x-powered-by');if(c.preview)app.use((req,res,next)=>{res.set('X-Robots-Tag','noindex, nofollow');next();});if(c.production)app.set('trust proxy',1);
  app.set('view engine','ejs');app.set('views',path.join(root,'views'));
  // Kakao matches the host page's protocol for its search frame. Public production stays HTTPS only.
  const secureHeaders=addressPage=>helmet({strictTransportSecurity:c.production?undefined:false,contentSecurityPolicy:{directives:{'upgrade-insecure-requests':c.production?[]:null,'script-src':["'self'",...(addressPage?['https://t1.kakaocdn.net']:[])],'frame-src':["'self'",...(addressPage?['https://postcode.map.kakao.com',...(!c.production?['http://postcode.map.kakao.com']:[])]:[])]}}});
@@ -66,7 +66,7 @@ export function createApp(overrides={}){
  res.locals.policyDocs=policyDocuments(publicSettings);res.locals.memberCollection=memberCollection;res.locals.addressCollection=addressCollection;
  res.locals.policyLawReferences=policyLawReferences;res.locals.policyLawsCheckedAt=policyLawsCheckedAt;
  res.locals.orderReadiness=orderReadiness(publicSettings);
- res.locals.characters=characterSettings(publicSettings.characters_v1);res.locals.characterDefaults=characterDefaults;res.locals.characterRoles=characterRoles;res.locals.sceneInfo=sceneInfoSettings(publicSettings.scene_info_v1);res.locals.user=req.user?{id:req.user.id,name:req.user.name,phone:req.user.phone,role:req.user.role}:null;res.locals.c={mode:c.mode,production:c.production,url:c.url,ai:c.ai,sms:c.sms};res.locals.settings=publicSettings;
+ res.locals.characters=characterSettings(publicSettings.characters_v1);res.locals.characterDefaults=characterDefaults;res.locals.characterRoles=characterRoles;res.locals.sceneInfo=sceneInfoSettings(publicSettings.scene_info_v1);res.locals.user=req.user?{id:req.user.id,name:req.user.name,phone:req.user.phone,role:req.user.role}:null;res.locals.c={mode:c.mode,preview:c.preview,production:c.production,url:c.url,ai:c.ai,sms:c.sms};res.locals.settings=publicSettings;
  res.locals.dadJokes=dadJokeSettings(publicSettings.dad_jokes_v1);res.locals.dadJokeCast=dadJokeCast;res.locals.dadJokeEvent=dadJokeEventSettings(publicSettings.dad_joke_event_v1);res.locals.activeDadJokeEvent=activeDadJokeEvent(res.locals.dadJokeEvent,c.now?c.now():Date.now());
  res.locals.money=n=>Number(n).toLocaleString('ko-KR')+'원';
  res.locals.koreaTime=koreaTime;res.locals.deliverySteps=delivery.steps;

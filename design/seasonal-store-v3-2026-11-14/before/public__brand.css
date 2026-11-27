@@ -1,0 +1,63 @@
+/* The selected honeycomb design is shared by every page header. */
+.brand{min-width:0}.brand>.brand-copy{min-width:0}
+.brand>.farm-logo{display:block;flex:0 0 52px;width:52px;height:52px;max-width:none;object-fit:contain;border-radius:10px;background:#fff8eb}
+.farm-home .farm-topbar .farm-brand{padding:3px 10px;gap:8px}
+.farm-home .farm-brand>.farm-logo{width:44px;height:44px;flex-basis:44px;border-radius:8px}
+.farm-home .farm-brand strong{font-size:18px}
+.order-game-brand>.farm-logo{width:48px;height:48px;flex-basis:48px}
+.farm-profile-logo{display:block;width:160px;height:160px;max-width:100%;object-fit:contain;margin:0 auto 20px;border-radius:18px}
+@media(max-width:700px){
+ .brand>.farm-logo{width:44px;height:44px;flex-basis:44px}
+ body>header>.brand{max-width:calc(100% - 70px);font-size:16px;gap:8px}
+ .farm-home .farm-topbar .farm-brand{flex-basis:130px;max-width:130px;padding:3px 5px;gap:5px}
+ .farm-home .farm-brand>.farm-logo{width:40px;height:40px;flex-basis:40px}
+ .farm-home .farm-brand strong{font-size:10px;line-height:1.35;white-space:normal;word-break:keep-all}
+ .order-game-brand>.farm-logo{width:40px;height:40px;flex-basis:40px}
+}
+@media(max-width:370px){
+ .farm-home .farm-topbar .farm-brand{flex-basis:52px;max-width:52px;padding:3px 4px}
+ .farm-home .farm-brand>.farm-logo{width:40px;height:40px;flex-basis:40px}
+ .farm-home .farm-brand>.brand-copy{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* A hanging wooden sign above the till, leaving its surface and crates visible. */
+.farm-home #checkout-counter-link{display:grid;place-items:center;min-width:94px;min-height:44px;padding:4px 0;border:0;border-radius:8px;background:transparent;box-shadow:none;color:#624426;transform:translate(-50%,-100%)}
+.farm-home #checkout-counter-link[hidden]{display:none}
+.cashier-sign{position:relative;display:block;min-width:94px;padding:3px 15px;border:2px solid #a9824f;border-radius:7px;background:repeating-linear-gradient(0deg,#f0d7a8 0 10px,#e8c896 11px,#f0d7a8 12px 23px);box-shadow:inset 0 1px #fff1cd,0 3px 0 #87663e,0 5px 8px #654b2920;font-family:Georgia,serif;font-size:18px;font-weight:700;letter-spacing:.5px;line-height:1.45;animation:cashier-float 3.2s ease-in-out infinite}
+.cashier-sign:before,.cashier-sign:after{content:'';position:absolute;top:-12px;width:3px;height:15px;border-radius:3px;background:#967145;box-shadow:1px 0 #ddc08a}
+.cashier-sign:before{left:16px}.cashier-sign:after{right:16px}
+#checkout-counter-link:hover .cashier-sign{background:#f7e4ba;color:#4f6c3e}
+@keyframes cashier-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:370px){.farm-home #checkout-counter-link{min-width:80px}.cashier-sign{min-width:80px;padding:3px 9px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.cashier-sign{animation:none}}
+
+/* The wordless landscape logo takes the full space of the home header sign. */
+.farm-home .farm-topbar .farm-brand{flex:0 0 146px;max-width:146px;min-height:72px;justify-content:center;padding:1px 6px;gap:0}
+.farm-home .farm-brand:after{display:none}
+.farm-home .farm-brand>.farm-logo-landscape{flex:0 0 128px;width:128px;height:64px;border-radius:0;background:transparent}
+.farm-home .farm-brand>.brand-copy{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){
+ .farm-home .farm-topbar .farm-brand{flex-basis:116px;max-width:116px;min-height:60px;padding:1px 3px}
+ .farm-home .farm-brand>.farm-logo-landscape{flex-basis:104px;width:104px;height:52px}
+}
+@media(max-width:370px),(max-height:500px){
+ .farm-home .farm-topbar .farm-brand{flex-basis:104px;max-width:104px;min-height:54px}
+ .farm-home .farm-brand>.farm-logo-landscape{flex-basis:92px;width:92px;height:46px}
+}
+
+/* A single complete emblem is attached to the left leaf of both doorways. */
+.door-logo{display:block;max-width:none;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 3px #6e4b2938)}
+.elevator-door-left,.arrival-door-left{z-index:2}
+.elevator-door-right,.arrival-door-right{z-index:1}
+.elevator-brand-area{position:absolute;inset:calc(var(--farm-content-top,128px) + 112px) 0 calc(var(--farm-dock-space,90px) + 20px);pointer-events:none}
+.elevator-brand-area>.door-logo{position:absolute;left:calc(100% + 5px);top:50%;transform:translate(-50%,-50%);width:min(300px,58vw);height:100%;max-height:300px}
+.farm-home .elevator-sign{top:calc(var(--farm-content-top,128px) + 10px);width:238px;gap:2px;padding:8px 12px;border-width:3px;border-radius:18px}
+.elevator-sign small{display:none}.elevator-sign strong{font-size:28px}.elevator-sign [data-elevator-direction]{font-size:24px}.elevator-sign [data-elevator-route],.elevator-sign [data-elevator-message]{font-size:11px}
+.arrival-entrance{width:340px;height:390px}
+.arrival-door-left>.door-logo{position:absolute;left:calc(100% + 5px);top:50%;width:160%;height:88%;transform:translate(-50%,-50%)}
+@media(max-height:700px){.arrival-entrance{width:280px;height:310px}}
+@media(max-height:500px){
+ .elevator-brand-area{top:calc(var(--farm-content-top,128px) + 64px);bottom:calc(var(--farm-dock-space,90px) + 12px)}
+ .farm-home .elevator-sign{display:flex;flex-direction:row;justify-content:center;gap:10px;top:calc(var(--farm-content-top,128px) + 4px);padding:4px 10px}
+ .elevator-sign [data-elevator-message]{font-size:10px}.elevator-sign strong{font-size:24px}
+}

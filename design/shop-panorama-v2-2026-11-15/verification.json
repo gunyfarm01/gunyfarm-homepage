@@ -1,0 +1,22 @@
+{
+  "verifiedOn": "2026-11-15",
+  "implementation": "One continuous seasonal panorama behind both the shop and homepage controls. Interactive objects share the image scroll frame.",
+  "assets": "public/images/shop-panorama-v2/shop-{spring,summer,autumn,winter}.webp",
+  "imageGeneration": "built-in image_gen; original outputs and full prompts archived in this directory",
+  "checks": {
+    "javascriptSyntax": "passed",
+    "existingShopUnitTests": "4 passed",
+    "seasonalImageLoading": "all four seasons passed",
+    "mobile390x844": "no document overflow; panorama loaded; 12 product targets present",
+    "desktop1440x1000": "continuous roof and windows behind controls; no background blur",
+    "interactions": ["zoom and pan keep image and products aligned", "floor 1 to 2 and back", "product bubble opens and closes"]
+  },
+  "screenshots": [
+    "test-results/shop-panorama-desktop.png",
+    "test-results/shop-panorama-mobile.png",
+    "test-results/shop-panorama-spring.png",
+    "test-results/shop-panorama-summer.png",
+    "test-results/shop-panorama-winter.png"
+  ],
+  "previewServer": "stopped after verification"
+}

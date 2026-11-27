@@ -1,0 +1,16 @@
+node_modules
+data
+.git
+.env
+.env.*
+test-results
+test
+우체국택배송장프로그램
+캐릭터_3D_v1
+*.sqlite*
+*.db*
+*.log
+*.zip
+*.bak
+.cache
+.mongodb-binaries

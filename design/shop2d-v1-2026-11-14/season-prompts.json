@@ -1,0 +1,17 @@
+{
+  "mode": "built-in image_gen",
+  "seasons": [
+    {
+      "id": "spring",
+      "prompt": "Use case: lighting-weather. Edit the provided farm storefront background from autumn to spring. Delicate pink cherry blossoms, young light green foliage, spring orchard blossoms and fresh distant mountains. Potted daisies and small spring flowers, soft morning sunlight. Preserve pixel aligned camera framing 1536x1024, all architecture and furniture silhouettes, sage greenhouse frames, continuous cream wall, exact central honeycomb farm logo, blank brass floor plaque, lanterns, completely EMPTY polished central two-tier island countertops and empty side countertops, cash register bottom left, open customer book bottom right. Season change only: exterior trees, landscape, top corner branches and indoor flower decorations. Keep image beautiful detailed warm hand-painted storybook style. NO sale products or baskets, NO characters, NO door handles/seam, NO new text. This is the spring season variant of precisely the same shop."
+    },
+    {
+      "id": "summer",
+      "prompt": "Use case: lighting-weather. Edit the provided farm storefront background from autumn to summer. Lush saturated green orchard and mountains, blue summer sky, sunlit green leaves and some ripe peaches, rich green potted plants and hydrangeas. Fresh bright summery light. Preserve pixel aligned camera framing 1536x1024, all architecture and furniture silhouettes, sage greenhouse frames, continuous cream wall, exact central honeycomb farm logo, blank brass floor plaque, lanterns, completely EMPTY polished central two-tier island countertops and empty side countertops, cash register bottom left, open customer book bottom right. Season change only: exterior trees, landscape, top corner branches and indoor flower decorations. Keep image beautiful detailed warm hand-painted storybook style. NO sale products or baskets, NO characters, NO door handles/seam, NO new text. This is the summer season variant of precisely the same shop."
+    },
+    {
+      "id": "winter",
+      "prompt": "Use case: lighting-weather. Edit the provided farm storefront background from autumn to winter. Bare graceful orchard branches with snow, frosted distant mountains and soft pale blue winter sky, snowy exterior ground. Replace leafy branches at top corners with frosted bare branches. Indoor potted plants stay healthy, warm amber indoor lamplight against cool outdoors. Preserve pixel aligned camera framing 1536x1024, all architecture and furniture silhouettes, sage greenhouse frames, continuous cream wall, exact central honeycomb farm logo, blank brass floor plaque, lanterns, completely EMPTY polished central two-tier island countertops and empty side countertops, cash register bottom left, open customer book bottom right. Season change only: exterior trees, landscape, top corner branches and indoor flower decorations. Keep image beautiful detailed warm hand-painted storybook style. NO sale products or baskets, NO characters, NO door handles/seam, NO new text. This is the winter season variant of precisely the same shop."
+    }
+  ]
+}

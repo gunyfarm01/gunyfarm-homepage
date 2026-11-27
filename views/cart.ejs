@@ -1,0 +1,14 @@
+<a class="back" href="/?view=3d">← 매장으로 돌아가기</a>
+<span class="eyebrow green">YOUR FARM BASKET</span><h1>장바구니 · 주문 대기</h1>
+<p>계산대에 담아 둔 상품이에요. 수량과 금액을 확인한 후 주문서를 작성해주세요.</p>
+<% if(!cart.items.length){ %><div class="empty"><h2>아직 담은 상품이 없어요</h2><p>매장에서 상품을 고른 뒤 장바구니에 담아주세요.</p><a class="button" href="/?view=3d">상품 둘러보기</a></div><% }else{ %>
+<div class="checkout-grid"><section class="stack" aria-label="장바구니 상품">
+<% cart.items.forEach(item=>{ %><article class="panel cart-item">
+ <div><h2><%= item.name %></h2><p><%= item.label %> · <%= money(item.price) %></p><% if(item.problem){ %><p class="error-text" role="alert"><%= item.problem %></p><% } %></div>
+ <form method="post" action="/cart/items/<%= item.optionId %>" class="cart-quantity"><input type="hidden" name="_csrf" value="<%= csrf %>"><label>수량<input type="number" name="quantity" min="1" max="100" value="<%= item.quantity %>" aria-label="<%= item.name %> 수량" required></label><button class="button secondary">수량 변경</button></form>
+ <div class="cart-line-total"><strong><%= money(item.price*item.quantity) %></strong><form method="post" action="/cart/items/<%= item.optionId %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="quantity" value="0"><button class="text-button" aria-label="<%= item.name %> 삭제">삭제</button></form></div>
+</article><% }) %>
+</section><aside class="panel order-summary"><h2>주문 예정 금액</h2><dl><dt>담은 상품</dt><dd><%= cart.items.length %>종 · <%= cart.count %>개</dd><dt>상품 금액</dt><dd><%= money(cart.subtotal) %></dd><dt>배송비</dt><dd><%= money(cart.shipping) %></dd><dt><b>총 금액</b></dt><dd><b><%= money(cart.total) %></b></dd></dl>
+<p class="muted">배송비는 상품별로 한 번씩 합산합니다. 담기만으로 재고가 예약되지는 않으며, 주문 접수 때 최종 확인합니다.</p>
+<% if(cart.canCheckout){ %><a class="button full" href="/cart/checkout"><%= user?'주문서 작성':'로그인 후 주문서 작성' %></a><% }else{ %><p class="error-text">품절·판매 종료 상품을 삭제하거나 수량을 변경해주세요.</p><% } %>
+<p><a href="/?view=3d">계속 둘러보기 →</a></p></aside></div><% } %>

@@ -1,0 +1,11 @@
+<div class="parcel-village" aria-hidden="true">
+ <img class="village-backdrop" data-season-delivery src="<%= season.deliveryImage %>" width="1920" height="640" alt="" fetchpriority="high">
+ <div class="journey-zones"><% for(const step of deliverySteps){ %><span class="journey-zone zone-<%= step.id %>"><span class="zone-now"><%= step.id==='preparing'?'정성껏 포장 중':step.id==='handoff'?'우체국에 전달했어요':step.id==='transit'?'고객님의 집으로 이동 중':'고객님께 도착했어요' %></span></span><% } %></div>
+ <img class="village-packer" src="/assets/models/characters/v1/peach.webp" alt="">
+ <img class="village-bee" src="/assets/models/characters/v1/bee.webp" alt="">
+ <span class="packing-parcel"><%- include('farm-icon',{icon:'parcel'}) %><i class="packing-tape"></i></span>
+ <span class="handoff-parcel"><%- include('farm-icon',{icon:'parcel'}) %></span>
+ <div class="village-truck"><img src="/assets/images/delivery/postal-truck-v2.webp" width="640" height="585" alt=""><span class="truck-dust dust-one"></span><span class="truck-dust dust-two"></span></div>
+ <span class="home-parcel"><%- include('farm-icon',{icon:'parcel'}) %></span><span class="home-arrival">♥</span>
+ <span class="village-spark spark-one">✧</span><span class="village-spark spark-two">✦</span><span class="village-spark spark-three">✧</span>
+</div>

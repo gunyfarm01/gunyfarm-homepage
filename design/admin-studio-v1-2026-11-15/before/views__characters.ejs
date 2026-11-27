@@ -1,0 +1,32 @@
+<a href="/admin">← 관리자 홈</a>
+<span class="eyebrow green">OUR LITTLE SHOPKEEPERS</span>
+<h1>매장 캐릭터</h1>
+<p>블루베리·자두·복숭아·꿀벌의 모습을 설정하고, 손님에게 건넬 인사를 준비하세요.</p>
+<% if(saved){ %><p class="notice" role="status">설정을 저장했어요. 매장을 새로 열면 바로 반영됩니다.</p><% } %>
+<nav class="character-links" aria-label="캐릭터 관련 설정"><a class="button secondary" href="/?view=3d">매장에서 확인 ↗</a><a class="button secondary" href="/admin/promotions">공지·이벤트 안내</a><a class="button secondary" href="/admin/npc-events">작업 시간표</a></nav>
+<p class="muted">열려 있는 매장에도 1분 안에 반영됩니다. 각 친구가 맡은 분야의 소식을 전합니다. 상품 선택 중에는 상품 안내를 우선합니다.</p>
+<form class="panel" method="post" action="/admin/character-info" id="character-info">
+ <input type="hidden" name="_csrf" value="<%= csrf %>"><h2>친구들이 전할 농장 소식</h2>
+ <label>주인장의 농장 소개<textarea name="intro" maxlength="300" placeholder="농장의 이야기, 재배 철학, 방문 안내 등을 적어주세요."><%= sceneInfo.intro %></textarea></label>
+ <label>현지 환경 소식<textarea name="environment" maxlength="300" placeholder="현재 밭의 모습, 수확 작업, 방문 시 참고할 사항 등을 적어주세요."><%= sceneInfo.environment %></textarea></label>
+ <label>공통 배송 안내<textarea name="shipping" maxlength="300" placeholder="출고 요일, 마감 시간 등 실제 운영 기준을 적어주세요."><%= sceneInfo.shipping %></textarea></label>
+ <h3>날씨 기준 지역</h3><p><a class="button secondary" href="/admin/weather">기상청 인증키 · 연결 상태 →</a></p><label class="check"><input type="checkbox" name="weatherEnabled" value="yes" <%= sceneInfo.weatherEnabled?'checked':'' %>>지역 날씨 자동 안내</label>
+ <label>고객에게 표시할 지역<input name="location" maxlength="100" value="<%= sceneInfo.location %>" placeholder="의성군 안평면 신안2길 일대"></label>
+ <details><summary>날씨 기준 위치 조정</summary><p>도로 일대의 예보 지점입니다. 농장의 정확한 주소나 방문자의 위치를 수집하지 않습니다.</p><div class="two-col"><label>위도<input type="number" name="latitude" min="-90" max="90" step="0.0001" value="<%= sceneInfo.latitude??'' %>"></label><label>경도<input type="number" name="longitude" min="-180" max="180" step="0.0001" value="<%= sceneInfo.longitude??'' %>"></label></div></details>
+ <p class="muted">기상청 초단기실황으로 지역의 기온·습도·바람·강수를 안내합니다. <a href="/admin/weather">기상청 인증키 등록</a> 후 자동으로 연결되며 관측 기준 시각도 함께 표시합니다. 지역 대표 관측값으로 농장 현장 상태와 차이가 날 수 있습니다.</p>
+ <p><a href="/admin/products">상품별 제철 안내 월과 재고 설정 →</a></p><button class="button">농장 소식 설정 저장</button>
+</form><div class="character-admin-grid">
+ <% characters.forEach((character,index)=>{ %>
+ <form class="panel character-card" method="post" action="/admin/characters" id="character-<%= character.id %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="id" value="<%= character.id %>">
+  <div class="character-card-heading"><img src="/assets/models/characters/v1/<%= character.id %>.webp" width="144" height="144" alt="<%= characterDefaults[index].name %> 캐릭터"><div><span class="eyebrow green">매장의 친구 <%= index+1 %></span><h2><%= characterDefaults[index].name %></h2></div></div>
+  <label>담당 역할<select name="role"><% for(const [value,label] of Object.entries(characterRoles)){ %><option value="<%= value %>" <%= character.role===value?'selected':'' %>><%= label %></option><% } %></select></label><label>매장에서 부를 이름<input name="name" maxlength="20" value="<%= character.name %>" required></label>
+  <div class="character-switches"><label class="check"><input type="checkbox" name="enabled" value="yes" <%= character.enabled?'checked':'' %>>매장에 표시</label><label class="check"><input type="checkbox" name="moving" value="yes" <%= character.moving?'checked':'' %>>자동 이동·동작</label><label class="check"><input type="checkbox" name="announcements" value="yes" <%= character.announcements?'checked':'' %>>말풍선 안내 참여</label></div>
+  <label>캐릭터 크기<select name="size"><% for(const [value,label] of [['small','작게'],['normal','기본 크기'],['large','조금 크게']]){ %><option value="<%= value %>" <%= character.size===value?'selected':'' %>><%= label %></option><% } %></select></label>
+  <label>환영 인사 문구<input name="greeting" maxlength="100" value="<%= character.greeting %>" placeholder="어서 오세요! 반가워요."></label>
+  <label>담당 역할에 덧붙일 안내<textarea name="message" maxlength="100" placeholder="비워두면 담당 분야의 소식을 전해요."><%= character.message %></textarea></label>
+  <button class="button" type="submit"><%= characterDefaults[index].name %> 설정 저장</button>
+ </form>
+ <% }); %>
+</div>
+<section class="notice"><h2>역할을 하나씩 더해가요</h2><p>지금은 대기·손 흔들기와 매장 이동, 안내 말풍선을 연결했습니다. 청소·외출 등은 작업 시간표에서 지정할 수 있어요. 세부 역할과 전용 동작은 이후 확장할 수 있습니다.</p></section>

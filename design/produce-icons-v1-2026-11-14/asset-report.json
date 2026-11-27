@@ -1,0 +1,162 @@
+[
+  {
+    "id": "plum",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2459998,
+    "webBytes": 271160
+  },
+  {
+    "id": "peach",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2489449,
+    "webBytes": 252568
+  },
+  {
+    "id": "sinbi_peach",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2266938,
+    "webBytes": 234476
+  },
+  {
+    "id": "nectarine",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2491172,
+    "webBytes": 280640
+  },
+  {
+    "id": "blueberry",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2347752,
+    "webBytes": 251134
+  },
+  {
+    "id": "apple",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2304992,
+    "webBytes": 223266
+  },
+  {
+    "id": "pear",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2386213,
+    "webBytes": 252050
+  },
+  {
+    "id": "citrus",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2255392,
+    "webBytes": 232072
+  },
+  {
+    "id": "grapes",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2635095,
+    "webBytes": 326334
+  },
+  {
+    "id": "leafy",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2508099,
+    "webBytes": 286872
+  },
+  {
+    "id": "carrot",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2541325,
+    "webBytes": 323448
+  },
+  {
+    "id": "potato",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2299021,
+    "webBytes": 229892
+  },
+  {
+    "id": "sweet_potato",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2403043,
+    "webBytes": 292696
+  },
+  {
+    "id": "cucumber",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2495991,
+    "webBytes": 298360
+  },
+  {
+    "id": "eggplant",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2168637,
+    "webBytes": 226926
+  },
+  {
+    "id": "jar",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "originalBytes": 2330204,
+    "webBytes": 257676
+  },
+  {
+    "id": "dried_chili",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true,
+    "originalBytes": 2352803,
+    "webBytes": 314822
+  },
+  {
+    "id": "garlic_braid",
+    "width": 1208,
+    "height": 1302,
+    "alpha": true,
+    "originalBytes": 1611511,
+    "webBytes": 317394
+  },
+  {
+    "id": "dried_persimmon",
+    "width": 1086,
+    "height": 1448,
+    "alpha": true,
+    "originalBytes": 1198272,
+    "webBytes": 290000
+  },
+  {
+    "id": "dried_greens",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true,
+    "originalBytes": 2035571,
+    "webBytes": 368034
+  }
+]

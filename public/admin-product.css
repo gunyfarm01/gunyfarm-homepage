@@ -1,0 +1,8 @@
+.product-publication{margin-top:28px;padding-top:24px;border-top:1px dashed #cfd6bf;scroll-margin-top:24px}
+.publication-controls{margin:20px 0;padding:20px;border:1px solid #d6dec9;border-radius:16px;background:#f4f6eb}
+.publication-controls .check{margin-bottom:16px;align-items:flex-start}.publication-controls .check input{flex-shrink:0;margin-top:3px}.publication-review{padding-top:17px;border-top:1px dashed #ced7bc}.publication-review strong{font-size:16px}.publication-review small{display:block;margin-top:3px;font-size:13px;color:#667256}
+#publication-help{font-size:13px;color:#5d6a52;margin:0 0 14px;line-height:1.8}
+.publication-status{margin:0;padding:10px 12px;border-radius:9px;background:#e6ecd9;color:#4f6345;font-size:13px;font-weight:700}
+.publication-feedback{margin-top:16px;padding:16px;border:1px solid #d7ac69;border-radius:12px;background:#fff4da;color:#795629;font-size:14px;line-height:1.8}.publication-feedback[hidden]{display:none}.publication-feedback ul{padding-left:22px;margin:10px 0}.publication-feedback p{margin:7px 0 0;font-size:12px}.publication-feedback a{color:inherit}
+.product-save-feedback{margin-bottom:22px;padding:16px 20px;border:1px solid #d7ac69;border-radius:14px;background:#fff4da;color:#795629}.product-save-feedback p{margin:5px 0;font-size:14px}.product-save-feedback a{font-size:14px;font-weight:700}
+@media(max-width:700px){.publication-controls{padding:16px 13px}.publication-review strong{font-size:15px}.publication-feedback{padding:13px;font-size:13px}}

@@ -1,0 +1,138 @@
+<section class="three-shop" aria-labelledby="three-shop-title">
+ <div class="scene-stage farm-screen" id="scene-stage" data-arrival="<%= typeof arrival!=='undefined'&&arrival?'true':'false' %>">
+  <header class="farm-topbar">
+   <a class="brand farm-brand" href="/" aria-label="<%= settings.farm_name || 'Guny Farm' %> 농장 장터"><img class="farm-logo farm-logo-landscape" src="/assets/brand/gunyfarm-landscape-v2.png" width="1774" height="887" alt="" aria-hidden="true" decoding="async"><span class="brand-copy"><strong><%= settings.farm_name || 'Guny Farm' %></strong><small id="three-shop-title">작은 농장, 다정한 장터</small></span></a>
+
+   <div class="farm-toolbar">
+    <div class="farm-search-row">
+    <form id="catalog-search" class="catalog-search" action="/" method="get" role="search">
+     <input type="hidden" name="catalog" value="<%= catalog %>"><input type="hidden" name="category" value="<%= category %>">
+     <% if(catalogView){ %><input type="hidden" name="view" value="<%= catalogView %>"><% } %>
+     <label for="catalog-q" class="sr-only">상품명 검색</label><input id="catalog-q" name="q" type="search" maxlength="80" placeholder="상품 검색" value="<%= q %>">
+     <button type="submit">검색</button><a href="/?catalog=<%= catalog %>" data-category-reset>초기화</a>
+    </form>
+     <button type="button" id="farm-filter-toggle" aria-expanded="true" aria-controls="farm-filter-body" aria-label="상품 분류 접기" hidden>분류 ⌃</button>
+    </div>
+    <div id="farm-filter-body">
+    <nav class="category-tabs" aria-label="상품 분류">
+     <% for(const [key,label] of [['all','전체'],['fruit','과일'],['other','기타 농산물']]){ %><a href="/?<%= new URLSearchParams({catalog,category:key,...(q?{q}:{}),...(catalogView?{view:catalogView}:{})}).toString() %>" data-category="<%= key %>" <%- category===key?'aria-current="page"':'' %>><%= label %><span><%= counts[key] %></span></a><% } %>
+    </nav>
+   <div class="farm-context-row">
+    <p id="category-status" role="status" aria-live="polite"><%= category==='all'?'전체':category==='fruit'?'과일':'기타 농산물' %> · <%= products.length %>개 상품<%= q?' · “'+q+'” 검색 결과':'' %></p>
+   </div>
+    </div>
+   </div>
+   <div class="farm-top-actions">
+    <% if(c.mode==='demo'){ %><span class="farm-demo-badge">체험용 농장</span><% } %>
+    <a class="header-link farm-account" href="<%= user ? '/orders' : '/login' %>"><%= user ? user.name+'님' : '로그인' %></a>
+   </div>
+  </header>
+  <div class="farm-sidebar" aria-label="농장 날씨, 시각과 층 이동">
+    <button type="button" class="farm-weather-card" data-farm-dialog="farm-weather" aria-haspopup="dialog" aria-controls="farm-weather">
+     <span class="farm-weather-icon"><%- include('farm-icon',{icon:'weather'}) %></span><span class="farm-weather-copy"><strong>농장 날씨</strong><span data-weather-location title="<%= sceneInfo.location %>"><%= sceneInfo.location||'농장 지역' %></span><small data-weather-caption>날씨 확인 중</small></span><span class="farm-weather-temperature" data-weather-temperature>—</span>
+    </button>
+   <div class="farm-day-card" aria-label="한국 날짜와 시각"><%- include('farm-icon',{icon:'clock'}) %><span><time id="farm-date"><%= new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'}).format(new Date(serverNow)) %></time><small><time id="farm-clock"><%= new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(serverNow)) %></time><span class="farm-time-zone"> · 한국시간</span></small><span class="farm-season-label" data-season-label><%= season.label %></span></span></div>
+    <div class="store-floor-bar" role="group" aria-label="층 이동">
+     <button type="button" id="scene-prev" class="floor-step" aria-label="아래층으로">↓</button>
+     <label class="floor-choice"><span class="sr-only">이동할 층</span><select id="store-floor"><option value="1">1층</option></select></label>
+     <span class="floor-guide"><img id="floor-guide-image" width="32" height="32" alt=""><span><small>이 층의 안내</small><strong id="floor-guide-name">준비 중</strong></span></span>
+     <button type="button" id="scene-next" class="floor-step" aria-label="위층으로">↑</button>
+     <button type="button" id="floor-effect-toggle" class="floor-effect-toggle" aria-pressed="true" aria-label="층 이동 효과" hidden><span>이동 효과</span><strong data-floor-effect-label>켬</strong></button>
+    </div>
+    <span id="floor-effect-feedback" class="sr-only" role="status"></span>
+    <button type="button" id="scene-tools-toggle" class="scene-tools-toggle" aria-expanded="false" aria-controls="scene-tools-panel" hidden><span aria-hidden="true">⛶</span><span>화면 조절</span></button>
+    <button type="button" class="farm-background-trigger" data-farm-dialog="farm-background" aria-haspopup="dialog" aria-controls="farm-background"><span class="background-preview background-preview-farm" data-background-preview aria-hidden="true"></span><span>배경</span></button>
+  </div>
+  <div class="farm-play-area">
+   <div id="three-experience" hidden>
+    <div id="shop2d-viewport" tabindex="0" role="region" aria-label="정면으로 보는 2D 농장 매장" aria-describedby="scene-help">
+     <div id="shop2d-frame"><div id="shop2d-world">
+      <img id="shop2d-backdrop" src="/assets/images/shop2d-v1/shop-<%= season.id %>.png" width="1536" height="1024" alt="넓은 창과 크림색 벽, 나무 매대가 있는 농장 가게" draggable="false" fetchpriority="high">
+      <span id="shop2d-floor-plaque" aria-hidden="true">1F</span><div id="shop2d-products"></div><div id="shop2d-characters"></div>
+      <button type="button" id="customer-board-link" data-open-board aria-label="책 위 고객 게시판 열기"><span class="shop2d-sign"><%- include('farm-icon',{icon:'book'}) %><span>고객 게시판</span></span></button>
+      <button type="button" id="checkout-counter-link" data-open-cart title="계산대 · 장바구니 열기"><span class="cashier-sign" lang="en">Casher</span><span class="sr-only">계산대 장바구니 열기 · 담은 상품 <b data-cart-count>0</b></span></button>
+      <button type="button" id="shop2d-crates" aria-label="장바구니" hidden></button>
+      <div id="shop2d-empty" hidden><strong>지금은 진열을 준비하고 있어요</strong><a href="/?category=all" data-category-reset>전체 상품 보기 →</a></div>
+     </div></div>
+    </div>
+    <p class="shop2d-pan-hint">← 좌우로 움직여 매장을 둘러보세요 →</p>
+    <div id="shop2d-speech" hidden aria-live="off"><strong></strong><span></span></div>
+    <svg id="selection-tether" aria-hidden="true" hidden><polygon></polygon></svg>
+    <dialog id="product-popover" class="product-popover" aria-modal="false" aria-label="선택 상품 안내" tabindex="-1" hidden></dialog>
+
+    <span id="scene-page" class="sr-only" role="status" aria-live="polite"></span>
+    <div id="floor-transition" class="floor-elevator" aria-hidden="true" hidden>
+     <%- include('seasonal-gate',{gateKind:'elevator'}) %>
+     <div class="gate-trip"><span data-elevator-route></span><span data-elevator-message>문이 닫히고 있어요</span></div>
+    </div>
+    <section id="scene-tools-panel" class="scene-tools-panel" aria-label="화면 조절" hidden>
+    <div class="scene-tools-heading"><strong>화면 조절</strong><button type="button" id="scene-tools-close" aria-label="화면 조절 닫기">닫기 ×</button></div>
+    <div class="scene-views" role="group" aria-label="매장 둘러보기"><button type="button" data-store-view="near" aria-pressed="true">매대 보기</button><button type="button" data-store-view="wall" aria-pressed="false">벽면 보기</button><button type="button" data-store-view="all" aria-pressed="false">전체 보기</button></div>
+    <div class="scene-controls" role="group" aria-label="매장 조작"><button type="button" id="npc-pause" aria-pressed="false">캐릭터 움직임 멈춤</button><button type="button" id="turn-left" aria-label="매장 왼쪽 보기">←</button><button type="button" id="reset-view">전체 매장</button><button type="button" id="turn-right" aria-label="매장 오른쪽 보기">→</button><button type="button" id="zoom-in" aria-label="가까이 보기">＋</button><button type="button" id="zoom-out" aria-label="멀리 보기">－</button></div>
+    <p class="scene-tools-tip">좌우로 밀어 둘러보고, ＋ 버튼으로 상품을 크게 볼 수 있어요.</p>
+    </section>
+    <p id="npc-motion-status" class="sr-only" role="status"></p><p id="scene-help" class="sr-only">화면을 드래그하거나 방향키로 둘러보세요. 상품을 누르면 상세 안내가 열립니다. 화면 조절에서 시점과 캐릭터 움직임을 조절할 수 있습니다.</p>
+   </div>
+   <div id="stall-list" class="accessible-products" aria-label="전체 상품목록" tabindex="0">
+    <div class="scene-data" hidden data-insights="<%= JSON.stringify(insights) %>" data-characters="<%= JSON.stringify(characters) %>" data-events="<%= JSON.stringify(events) %>" data-server-now="<%= serverNow %>" data-promotions="<%= JSON.stringify(promotions) %>" data-state="<%= JSON.stringify({page,view:catalogView}) %>" data-products="<%= JSON.stringify(products.map(p=>({id:p.id,name:p.name,category:p.category,option:p.option_label,price:p.price,stock:p.stock,photo:p.photo,display_page:p.display_page,display_slot:p.display_slot,model:p.model_type,options:p.options,shipping:p.shipping,intro:p.short_intro,pitch:p.sales_message}))) %>"></div>
+    <% products.forEach(p=>{ %><a class="game-product list-product" href="<%= p.sample?'/?catalog=registered':'/products/'+p.id %>"><div class="list-picture"><% if(p.photo){ %><img src="/uploads/<%= p.photo %>" alt="<%= p.name %>" loading="lazy"><% }else{ %><%- include('produce-art',{p}) %><small>진열 그림</small><% } %></div><div><h2><%= p.name %></h2><p><%= p.option_label %></p><strong><%= p.sample?'주문 불가':money(p.price) %><% if(!p.sample){ %><small>부터</small><% } %></strong><span><%= p.sample?'예시 · 주문 불가':p.stock===0?'품절 · 상세 보기':'자세히 보고 주문하기' %> →</span></div></a><% }) %>
+    <% if(!products.length){ %><div class="counter-empty"><h2><%= q?'검색한 상품이 없어요':'이 분류의 상품은 준비 중이에요' %></h2><a href="/?catalog=<%= catalog %>&category=all" data-category-reset>전체 상품 보기</a></div><% } %>
+   </div>
+  </div>
+  <div class="farm-bottom-bar">
+   <p id="scene-status" class="scene-status" role="status">상품목록에서 바로 주문할 수 있어요. 매장 화면을 준비하고 있습니다.</p>
+   <nav class="farm-dock" aria-label="주요 메뉴">
+    <a href="/" aria-current="page"><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'shop'}) %></span><span>농장 장터</span></a>
+    <a href="#farm-news" data-farm-dialog="farm-news"><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'friends'}) %></span><span>친구들 소식</span></a><a href="/about" data-farm-dialog="farm-about"><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'map'}) %></span><span>농장 소개</span></a>
+    <a href="/cart" data-open-cart><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'basket'}) %></span><span>장바구니 <b class="cart-count" data-cart-count>0</b></span></a><a href="/orders"><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'parcel'}) %></span><span>내 주문</span></a>
+    <a href="<%= user?.role==='admin'?'/admin':user?'/account':'/login' %>"><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'home'}) %></span><span><%= user?.role==='admin'?'농장 관리':'내 계정' %></span></a>
+    <a href="/?board=open" data-open-board><span class="farm-menu-icon" aria-hidden="true"><%- include('farm-icon',{icon:'book'}) %></span><span>고객 게시판</span></a>
+    <div class="view-switch dock-view-switch" role="group" aria-label="상품 보기 방식"><button type="button" id="mode-3d" aria-label="2D 매장" aria-pressed="false" disabled><span class="view-label-wide">2D 매장</span><span class="view-label-small" aria-hidden="true">2D</span></button><button type="button" id="mode-list" aria-label="상품목록" aria-pressed="true"><span class="view-label-wide">상품목록</span><span class="view-label-small" aria-hidden="true">목록</span></button></div>
+   </nav>
+  </div>
+  <%- include('customer-board') %>
+  <dialog id="farm-background" class="farm-dialog farm-background-dialog" aria-labelledby="farm-background-title">
+   <div class="farm-dialog-heading"><h2 id="farm-background-title">매장 분위기</h2><button type="button" data-close-farm-dialog aria-label="배경 설정 닫기">닫기 ×</button></div>
+   <div class="farm-dialog-content"><p>창밖 풍경은 매달 계절에 맞게 바뀝니다. 좋아하는 조명을 골라보세요.</p><div class="farm-background-picker" role="group" aria-label="매장 배경 선택">
+    <button type="button" data-farm-background="farm" aria-pressed="true"><span class="background-preview background-preview-farm" aria-hidden="true"></span><strong>햇살 가득</strong><small>계절 풍경이 환하게 들어오는 매장</small><span class="background-choice-state" aria-hidden="true">선택됨 ✓</span></button>
+    <button type="button" data-farm-background="window" aria-pressed="false"><span class="background-preview background-preview-window" aria-hidden="true"></span><strong>포근한 조명</strong><small>따뜻한 빛이 감도는 아늑한 매장</small><span class="background-choice-state" aria-hidden="true">선택됨 ✓</span></button>
+   </div><p id="farm-background-status" class="sr-only" role="status"></p><button type="button" class="button secondary full" data-replay-arrival>새 입구 둘러보기</button></div>
+  </dialog>
+  <dialog id="farm-weather" class="farm-dialog farm-weather-dialog" aria-labelledby="farm-weather-title">
+   <div class="farm-dialog-heading"><h2 id="farm-weather-title">농장 날씨</h2><button type="button" data-close-farm-dialog aria-label="농장 날씨 닫기">닫기 ×</button></div>
+   <div class="farm-dialog-content"><p class="weather-place" data-weather-detail-location><%= sceneInfo.location||'농장 지역' %></p><div class="weather-current"><span class="farm-weather-icon"><%- include('farm-icon',{icon:'weather'}) %></span><strong data-weather-detail-temperature>—</strong><span data-weather-condition>날씨를 확인하고 있어요.</span></div>
+    <dl class="weather-measurements"><div><dt>습도</dt><dd data-weather-humidity>—</dd></div><div><dt>바람</dt><dd data-weather-wind>—</dd></div><div><dt>1시간 강수량</dt><dd data-weather-rainfall>—</dd></div></dl>
+    <p class="weather-observation" data-weather-observation role="status">날씨 정보를 불러오고 있어요.</p><p class="weather-source" data-weather-source></p><p class="weather-note" data-weather-note>농장 기준 지역의 날씨를 안내해드려요.</p>
+   </div>
+  </dialog>
+  <dialog id="farm-cart" class="farm-dialog" aria-labelledby="farm-cart-title"><div class="farm-dialog-heading"><h2 id="farm-cart-title">계산대 · 장바구니</h2><button type="button" data-close-cart aria-label="장바구니 닫기">닫기 ×</button></div><div class="farm-dialog-content"><p>주문 대기 중인 상품이에요. 수량과 금액을 확인해주세요.</p><p class="farm-cart-status" role="status" data-cart-status></p><div class="farm-cart-content" data-cart-content></div><div class="farm-cart-actions"><a class="button secondary" href="/cart">장바구니 페이지</a><a class="button" href="/cart/checkout" data-cart-checkout>주문서 작성</a></div></div></dialog>
+  <dialog id="farm-news" class="farm-dialog" aria-labelledby="farm-news-title"><div class="farm-dialog-heading"><h2 id="farm-news-title">친구들이 전하는 농장 소식</h2><button type="button" data-close-farm-dialog aria-label="친구들 소식 닫기">닫기 ×</button></div><div class="farm-dialog-content"><p class="muted" id="character-news-updated">매장 소식을 확인하고 있어요.</p><div id="character-news-cards"></div><p class="muted" id="weather-credit" hidden></p><button type="button" class="button full" data-close-farm-dialog>장터로 돌아가기</button></div></dialog>
+  <dialog id="farm-about" class="farm-dialog" aria-labelledby="farm-about-title">
+   <div class="farm-dialog-heading"><h2 id="farm-about-title">농장 소개</h2><button type="button" data-close-farm-dialog aria-label="농장 소개 닫기">닫기 ×</button></div>
+   <div class="farm-dialog-content">
+    <p class="muted" data-profile-status role="status" hidden></p>
+    <div data-farm-profile><%- include('farm-profile') %></div>
+    <% if(user?.role==='admin'){ %><nav class="farm-admin-links" aria-label="관리 메뉴"><a href="/admin">관리 홈</a><a href="/admin/products">상품</a><a href="/admin/orders">주문</a><a href="/admin/notifications">알림</a><a href="/admin/characters">캐릭터</a><a href="/admin/settings">설정</a><a href="/account/password">비밀번호 변경</a></nav><% } %>
+    <% if(user){ %><form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="text-button">로그아웃</button></form><% } %>
+    <button type="button" class="button full" data-close-farm-dialog>장터로 돌아가기</button>
+   </div>
+  </dialog>
+  <dialog id="farm-guide" class="farm-dialog" aria-labelledby="farm-guide-title">
+   <div class="farm-dialog-heading"><h2 id="farm-guide-title">이용 안내</h2><button type="button" data-close-farm-dialog aria-label="이용 안내 닫기">닫기 ×</button></div>
+   <div class="farm-dialog-content">
+    <% if(c.mode==='demo'){ %><p class="notice">체험용 농장 · 실제 결제·문자 전송 없음</p><% } %>
+    <h3>장터 둘러보기</h3><p>화면을 드래그해 둘러보고 상품을 눌러보세요. 상단에서 상품을 검색하거나 분류를 선택할 수 있어요. 상품목록 버튼을 누르면 목록으로도 볼 수 있습니다.</p><p>회원가입 후 계좌이체로 주문합니다. 상품 안내 그림은 실제 크기·품질을 나타내지 않아요. 상품 사진과 정보는 상세에서 확인해주세요.</p>
+    <button type="button" class="button secondary full" id="replay-arrival" hidden>농장 입장 장면 다시 보기</button>
+    <details class="farm-policy"><summary>개인정보·배송·교환 안내</summary><%- include('policy') %></details><button type="button" class="button full" data-close-farm-dialog>장터로 돌아가기</button>
+   </div>
+  </dialog>
+ </div>
+ <dialog id="farm-arrival" class="farm-arrival" aria-labelledby="arrival-title">
+  <div class="arrival-landscape" aria-hidden="true"></div><div class="arrival-shade" aria-hidden="true"></div>
+  <div class="arrival-welcome"><span class="arrival-location">GUNY FARM · 과수원 길</span><h2 id="arrival-title"><%= user ? user.name+'님,' : '어서 오세요,' %><br>농장에 도착했어요.</h2><p>오늘의 수확을 만나러 매장으로 들어가요.</p></div>
+  <div class="arrival-gate-scene"><%- include('seasonal-gate',{gateKind:'arrival'}) %></div>
+  <div class="arrival-motes" aria-hidden="true"><% for(let i=0;i<16;i++){ %><span></span><% } %></div><div class="arrival-light" aria-hidden="true"></div>
+  <div class="arrival-actions"><p id="arrival-status" role="status">문 너머, 작은 농장 세상으로.</p><button type="button" id="arrival-enter">매장으로 들어가기 <span aria-hidden="true">→</span></button></div><button type="button" id="arrival-skip">바로 입장</button>
+ </dialog>
+ <noscript><p class="farm-noscript">상품목록에서 바로 주문할 수 있습니다. 검색과 분류도 이용할 수 있어요.</p></noscript>
+</section><script type="module" src="/assets/shop2d.js"></script>

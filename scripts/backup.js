@@ -1,0 +1,10 @@
+import {config} from '../src/config.js';
+import {openDb} from '../src/db.js';
+import fs from 'node:fs';
+import path from 'node:path';
+const c=config();if(c.databaseProvider!=='sqlite')throw Error('MongoDB 백업은 Atlas 백업 또는 mongodump를 사용하세요. DEPLOY.md를 참고하세요.');
+const db=openDb(c.dataDir),dir=path.join(c.dataDir,'backups',new Date().toISOString().replaceAll(':','-'));
+fs.mkdirSync(dir,{recursive:true});
+db.prepare('VACUUM INTO ?').run(path.join(dir,'farm.sqlite'));
+fs.cpSync(path.join(c.dataDir,'uploads'),path.join(dir,'uploads'),{recursive:true});
+db.close();console.log('백업 완료:',dir);console.log('같은 디스크 백업입니다. 별도 안전한 저장소로 복사해야 디스크 손실에 대비할 수 있습니다.');

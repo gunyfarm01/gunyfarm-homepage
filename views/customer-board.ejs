@@ -1,0 +1,20 @@
+<dialog id="customer-board" class="farm-dialog customer-board" aria-labelledby="customer-board-title">
+ <div class="farm-dialog-heading"><div class="board-heading"><span aria-hidden="true"><%- include('farm-icon',{icon:'book'}) %></span><div><small>GUNY FARM · 이야기 수첩</small><h2 id="customer-board-title">고객 게시판</h2></div></div><button type="button" data-close-board aria-label="고객 게시판 닫기">닫기 ×</button></div>
+ <div class="farm-dialog-content board-content">
+  <div class="board-welcome"><span aria-hidden="true"><%- include('farm-icon',{icon:'leaf'}) %></span><p><strong>함께 채우는 작은 농장 이야기</strong><span>궁금한 점도, 맛있게 드신 이야기도 편하게 남겨주세요.</span></p></div>
+  <p id="board-status" class="board-status" role="status" aria-live="polite"></p>
+  <div id="board-login" class="board-login" hidden>글쓰기는 로그인 후 이용할 수 있어요. <a href="/login">로그인하기 →</a></div>
+  <section id="board-browse" aria-label="게시글 목록">
+   <div class="board-toolbar"><div class="board-categories" role="group" aria-label="게시글 분류"><% for(const [value,label] of [['all','전체'],['문의','문의'],['후기','후기'],['이야기','이야기']]){ %><button type="button" data-board-category="<%= value %>" aria-pressed="<%= value==='all' %>"><%= label %></button><% } %></div><button type="button" class="button" data-board-compose>글 남기기 <span aria-hidden="true">＋</span></button></div>
+   <button type="button" class="board-hidden-toggle" id="board-hidden-toggle" aria-pressed="false" hidden>숨긴 글 보기</button>
+   <div id="board-posts" class="board-posts" aria-live="polite"></div>
+   <div class="board-more"><button type="button" id="board-retry" hidden>다시 불러오기</button><button type="button" id="board-more" hidden>이전 글 더 보기 ↓</button></div>
+  </section>
+  <section id="board-compose" hidden aria-labelledby="board-compose-title">
+   <button class="board-back" type="button" data-board-list>← 글 목록으로</button><h3 id="board-compose-title">농장에 글 남기기</h3>
+   <form id="board-post-form"><label>글 분류<select name="category"><option>문의</option><option>후기</option><option>이야기</option></select></label><label>제목<input name="title" maxlength="100" required placeholder="어떤 이야기를 들려주실 건가요?"></label><label>내용<textarea name="body" rows="6" maxlength="3000" required placeholder="농장에 궁금한 점이나 나누고 싶은 이야기를 적어주세요."></textarea></label><p class="board-writing-note">다른 방문객도 읽을 수 있는 공개 글입니다. 연락처·주소·주문번호는 적지 말아주세요. 작성자 이름은 일부만 표시됩니다.</p><button type="submit" class="button full">게시글 등록하기</button></form>
+  </section>
+  <section id="board-detail" hidden aria-label="게시글 읽기"><button class="board-back" type="button" data-board-list>← 글 목록으로</button><div id="board-detail-content"></div><form id="board-reply-form" hidden><label>주인장 답변<textarea name="reply" rows="4" maxlength="3000" required placeholder="고객에게 전할 답변을 적어주세요."></textarea></label><button class="button" type="submit">답변 저장</button></form><button type="button" id="board-visibility" class="board-hidden-toggle" hidden>이 글 숨기기</button></section>
+  <div class="board-footer"><a href="/policy" data-farm-dialog="farm-guide" data-board-guide>배송·교환 이용 안내</a><button type="button" data-close-board>매장으로 돌아가기 →</button></div>
+ </div>
+</dialog>

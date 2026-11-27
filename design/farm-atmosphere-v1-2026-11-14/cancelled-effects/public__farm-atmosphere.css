@@ -1,0 +1,56 @@
+/* All weather is drawn behind products and clipped to glass panes. */
+.farm-atmosphere{position:absolute;inset:0;width:1536px;height:1024px;pointer-events:none;z-index:1;overflow:hidden}
+.farm-outside-image{filter:brightness(var(--outside-exposure,1)) saturate(.85);transition:filter 2s ease}
+.farm-sky-tint{fill:#d9ebf7;opacity:0;transition:fill 2s,opacity 2s}
+[data-daypart=night] .farm-sky-tint{fill:#213b6c;opacity:.37}
+[data-daypart=dawn] .farm-sky-tint{fill:#f3b7a1;opacity:.2}
+[data-daypart=dusk] .farm-sky-tint{fill:#ed995d;opacity:.25}
+[data-sky=fog] .farm-sky-tint{fill:#dbe3e4;opacity:.4}
+.farm-moon,.farm-stars,.farm-rain,.farm-snow,.farm-wind{display:none}
+[data-daypart=night][data-precipitation=none] .farm-moon{display:block;opacity:.78}
+[data-daypart=night][data-sky=clear] .farm-stars{display:block}
+[data-sky=cloudy] .farm-moon,[data-sky=fog] .farm-moon{opacity:.18}
+[data-precipitation=rain] .farm-rain,[data-precipitation=sleet] .farm-rain{display:block;opacity:.65;animation:farm-rain-fall .85s linear infinite}
+[data-precipitation=snow] .farm-snow,[data-precipitation=sleet] .farm-snow{display:block;animation:farm-snow-fall 8s linear infinite}
+.farm-snow.farm-snow-1{animation-duration:12s;animation-delay:-5s}
+[data-wind=breeze] .farm-wind,[data-wind=strong] .farm-wind{display:block}
+.farm-wind-piece{transform:translate(var(--wind-x),var(--wind-y));opacity:.8;animation:farm-wind-pass var(--wind-duration) var(--wind-delay) linear infinite}
+[data-wind=strong] .farm-wind-piece{animation-duration:5s}
+.farm-wind-leaf{fill:#b87c35}
+[data-season=spring] .farm-wind-leaf{fill:#f5c2cb}
+[data-season=summer] .farm-wind-leaf{fill:#83a553}
+[data-season=winter] .farm-wind-leaf{fill:#c7bd96;opacity:.55}
+.farm-warm-lights{opacity:.1;transition:opacity 2s;mix-blend-mode:screen}
+[data-daypart=night] .farm-warm-lights{opacity:.85}
+[data-daypart=dusk] .farm-warm-lights,[data-daypart=dawn] .farm-warm-lights{opacity:.45}
+.farm-home #scene-stage .farm-play-area:before{filter:blur(14px) brightness(var(--outside-backdrop-exposure,.95));transition:filter 2s}
+.farm-home .farm-sidebar{grid-template-columns:minmax(290px,1fr) minmax(252px,1fr) 64px 48px;grid-template-areas:"weather floors tools background"}
+.farm-home .farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-columns:minmax(290px,1fr) 48px;grid-template-areas:"weather background"}
+.farm-home .farm-sidebar .farm-weather-card{height:52px;min-height:52px;gap:8px;padding:5px 10px}
+.farm-home .farm-sidebar .farm-weather-icon{display:grid;width:31px;height:34px;border-radius:11px;background:#efe4c7;padding:2px}
+.farm-home [data-daypart=night] .farm-sidebar .farm-weather-icon{background:#3d5075}
+.farm-home .farm-weather-copy{flex:1;min-width:0;line-height:1.45}
+.farm-home .farm-weather-copy strong{font-size:10px;color:#877146}
+.farm-home .farm-weather-copy [data-atmosphere-summary]{display:block;font-size:11px;font-weight:700;color:#586d4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.farm-home .farm-weather-copy [data-weather-location]{display:none}
+.farm-home .farm-weather-temperature{font-size:22px;margin:0}
+.farm-weather-clock{display:flex;flex:0 0 auto;flex-direction:column;gap:3px;padding-left:12px;border-left:1px solid #dfd0a8;text-align:right;color:#685d43;line-height:1.2}
+.farm-weather-clock #farm-clock{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.farm-weather-clock #farm-date{font-size:9px;color:#8b795b;white-space:nowrap}
+.weather-atmosphere-note{padding:12px 15px;border:1px solid #e2d2a8;border-radius:15px;background:#f5efd9;color:#6d674a;font-size:12px;line-height:1.7}
+.weather-atmosphere-note strong{display:block;font-size:14px;color:#5e704b;margin-bottom:3px}
+.weather-atmosphere-note span{display:block}
+@keyframes farm-rain-fall{from{transform:translate(14px,-150px)}to{transform:translate(0,0)}}
+@keyframes farm-snow-fall{from{transform:translate(-24px,-180px)}to{transform:translate(18px,120px)}}
+@keyframes farm-wind-pass{0%{transform:translate(-120px,var(--wind-y)) rotate(-12deg);opacity:0}8%{opacity:.85}45%{transform:translate(700px,calc(var(--wind-y) + 28px)) rotate(12deg)}92%{opacity:.85}100%{transform:translate(1700px,calc(var(--wind-y) - 10px)) rotate(-18deg);opacity:0}}
+[data-atmosphere-motion=paused] .farm-atmosphere *{animation-play-state:paused!important}
+.farm-screen:not([data-view="3d"]) .farm-atmosphere *{animation-play-state:paused!important}
+@media(max-width:1000px){.farm-home .farm-sidebar{grid-template-columns:minmax(265px,1fr) minmax(246px,1fr) 54px 44px}.farm-home .farm-sidebar .farm-weather-card{padding-inline:7px;gap:6px}.farm-weather-clock{padding-left:8px}}
+@media(max-width:700px){
+ .farm-home .farm-sidebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px 44px;grid-template-areas:"weather weather weather weather" "floors floors tools background"}
+ .farm-home .farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"weather background"}
+ .farm-home .farm-sidebar .farm-weather-card{height:48px;min-height:48px;border-radius:13px;gap:8px;padding:4px 9px;background:#fff9eaf5}
+ .farm-home .farm-weather-copy [data-atmosphere-summary]{font-size:11px}.farm-home .farm-weather-temperature{font-size:21px}.farm-weather-clock #farm-clock{font-size:12px}
+}
+@media(max-width:360px){.farm-home .farm-sidebar .farm-weather-icon{width:26px;height:30px}.farm-home .farm-weather-copy [data-atmosphere-summary]{font-size:10px}.farm-home .farm-weather-temperature{font-size:18px}.farm-weather-clock{padding-left:6px}.farm-weather-clock #farm-clock{font-size:11px}.farm-home .farm-sidebar .farm-weather-card{gap:5px;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){.farm-atmosphere *{animation:none!important;transition:none!important}}

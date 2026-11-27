@@ -1,0 +1,7 @@
+{
+  "mode": "builtin image_gen",
+  "reference": "public/images/doorway-v3/gate-autumn.png",
+  "initial": "Use case: stylized-concept. Asset type: seamless repeating wood material for a real-time 3D cozy farm shop. Reference supplied is the approved warm walnut elevator frame. Generate a square flat orthographic top-down texture of that warm medium honey-walnut wood, soft hand-painted 3D storybook look, rich flowing wavy vertical wood grain, subtle broad undulations and tiny knot swirls, warm medium brown caramel palette. One uninterrupted surface, NOT planks, no seams, no border, no objects, no text, no perspective, no directional highlights or cast shadows. Even diffuse albedo lighting suitable to wrap furniture and rounded window frames. Fine readable grain but not noisy. All four edges should tile seamlessly. Output square 1024x1024.",
+  "refinement": "Edit this material texture. Keep its square seamless full-frame wood grain, but substantially reduce orange/red saturation and grain contrast. It must be a softly painted muted natural walnut BROWN with a taupe/brown base (#967858, #a58a69), soft pale tan grain, not orange, not copper, not mahogany. Grain must be fine and subtle not loud, no strong stripes. Matte naturally weathered storybook walnut suitable for small-scale rounded furniture. Flat even diffuse albedo only, no illumination, no shine, no objects, no text. Full bleed seamless tile.",
+  "output": "public/images/storybook-v4/walnut-grain.png"
+}

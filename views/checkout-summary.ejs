@@ -1,0 +1,3 @@
+<% if(cart){ %><h2>담은 상품 <%= cart.items.length %>종</h2><% cart.items.forEach(item=>{ %><h3><%= item.name %></h3><p><%= item.label %> · <%= item.quantity %>개 · <%= money(item.price*item.quantity) %></p><% }); %><% }else{ %><h2><%= p.name %></h2><p><%= o.label %> · <%= quantity %>개</p><% } %>
+<dl><dt>상품 금액</dt><dd><%= money(cart?cart.subtotal:o.price*quantity) %></dd><dt>배송비</dt><dd><%= money(cart?cart.shipping:p.shipping) %></dd><dt><b>총 결제 금액</b></dt><dd><b><%= money(cart?cart.total:o.price*quantity+p.shipping) %></b></dd><dt>결제방식</dt><dd>계좌이체</dd></dl>
+<% if(cart){ %><p class="muted">배송비는 상품별로 한 번씩 합산합니다.</p><% } %>

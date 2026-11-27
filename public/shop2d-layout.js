@@ -1,0 +1,27 @@
+// Coordinates in the approved 1536 × 1024 front-facing shop illustration.
+// Slot IDs remain identical to the administrator's placement editor.
+export const sceneSize={width:1536,height:1024};
+export const shopSlots=[
+ [550,520,170],[768,520,170],[986,520,170],
+ [145,555,164],[1390,555,164],[240,462,150],[1230,462,150],
+ [514,646,158],[684,646,158],[854,646,158],[1024,646,158],
+ [515,315,100],[1022,315,100],[530,455,100],[1005,455,100],[770,470,100]
+].map(([x,y,width],id)=>({id,x,y,width,wall:id>=11}));
+export const occupiedFloors=products=>[...new Set(products.map(p=>Number(p.display_page)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
+export function resolveFloor(products,requested=1){const floors=occupiedFloors(products);return floors.find(f=>f>=Number(requested))??floors.at(-1)??1;}
+export function floorProducts(products,floor){return products.filter(p=>Number(p.display_page)===floor&&shopSlots[p.display_slot]);}
+export function roomDimensions(width,height,zoom=1){
+ const compact=width<700;
+ const fit=compact?Math.max(width/1536,Math.min(height,600)/1024):Math.min(width/1536,height/1024);
+ const scale=Math.max(.2,fit)*Math.max(1,Math.min(1.8,zoom));
+ return {scale,width:1536*scale,height:1024*scale};
+}
+// Separate clear sections of the foreground aisle. No routes cross furniture or
+// another resident's section; the bee has its own short route by the checkout.
+export const actorLanes={bee:[460,505],blueberry:[680,725],peach:[900,945],plum:[1120,1165]};
+export function actorPosition(id,time,moving=true){
+ const [left,right]=actorLanes[id]||actorLanes.blueberry;
+ const cycle=(time/1000)%64;
+ const progress=!moving?0:id==='bee'?(cycle<44?0:(1-Math.cos((cycle-44)/20*Math.PI*2))/2):(1-Math.cos(time/16000))/2;
+ return {x:left+(right-left)*progress,y:984,lift:id==='bee'&&progress>.02?18+Math.sin(time/220)*3:0,walking:moving&&(id!=='bee'||progress>.02)};
+}

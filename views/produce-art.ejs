@@ -1,0 +1,4 @@
+<% const illustrationModels=["plum","peach","sinbi_peach","nectarine","blueberry","apple","pear","citrus","grapes","leafy","carrot","potato","sweet_potato","cucumber","eggplant","jar","dried_chili","garlic_braid","dried_persimmon","dried_greens"]; const illustrationModel=p.model_type||p.model; %>
+<% if(illustrationModels.includes(illustrationModel)){ %>
+<img class="produce-art produce-illustration" src="/assets/images/produce-v1/<%= illustrationModel %>.webp" alt="" loading="lazy" decoding="async">
+<% }else{ %><%- include('produce-fallback',{p}) %><% } %>

@@ -1,0 +1,17 @@
+<section class="product-publication" id="publication-section" aria-labelledby="publication-title" data-option-count="<%= p.options.length %>">
+ <h2 id="publication-title">2. 고객에게 보여줄 소개</h2>
+ <label>최종 소개 문구<textarea id="description" name="description" rows="8" maxlength="5000" <%= p.id&&p.published?'required':'' %>><%= p.description %></textarea></label>
+ <% if(p.id){ %>
+  <div class="publication-controls">
+   <label class="check"><input id="publish-product" name="publish" type="checkbox" value="yes" <%= p.published?'checked':'' %>><span>상품을 고객 화면에 게시합니다.</span></label>
+   <label class="check publication-review"><input id="publish-reviewed" name="reviewed" type="checkbox" value="yes" <%= typeof reviewed!=='undefined'&&reviewed?'checked':'' %> <%= p.published?'required':'' %> aria-describedby="publication-help"><span><strong>소개 내용을 직접 확인했습니다.</strong><small>원산지·가격·인증 등 상품 소개의 사실을 확인해주세요.</small></span></label>
+   <p id="publication-help">관리자 로그인과 별도로 게시할 내용을 확인하는 항목입니다. 게시 상태로 저장할 때 선택해주세요.</p>
+   <p class="publication-status" id="publication-status" role="status"><%= p.published?'게시하려면 최종 소개, 판매 옵션, 내용 확인 체크가 모두 필요합니다.':'비공개로 저장할 때는 내용 확인 체크가 필요하지 않습니다.' %></p>
+   <div id="publication-feedback" class="publication-feedback" role="alert" <%= typeof publicationErrors==='undefined'?'hidden':'' %>>
+    <strong>아직 저장되지 않았어요. 아래 항목을 확인해주세요.</strong>
+    <ul><% if(typeof publicationErrors!=='undefined'){ for(const error of publicationErrors){ %><li><a href="#<%= error.field %>"><%= error.message %></a></li><% } } %></ul>
+    <p>입력한 내용은 이 화면에 유지되어 있습니다.</p>
+   </div>
+  </div>
+ <% } %>
+</section>

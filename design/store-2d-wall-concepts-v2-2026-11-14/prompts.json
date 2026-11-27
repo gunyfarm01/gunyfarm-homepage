@@ -1,0 +1,37 @@
+{
+  "mode": "builtin image_gen",
+  "intent": "Replace the central doors with a continuous cream wall in each of the five existing frontal shop concepts.",
+  "prompt": "Use case: precise-object-edit.\nInput image is the FULL SCENE EDIT TARGET, not merely a style reference. Make one tightly localized architectural correction, keeping all other pixels and composition as faithful as possible.\nPRIMARY CHANGE: The large cream double-door area on the back wall, behind the honeycomb farm logo, must become ONE SINGLE SOLID UNINTERRUPTED CREAM PLASTER FEATURE WALL. Join the entire former left and right door leaves into one continuous wall plane. Completely REMOVE the vertical center seam including above and below the logo, both gold door handles, hinges if visible, the two lower rectangular door panel outlines, the horizontal door-panel divider, inner inset door-leaf borders and any door threshold. There must be NO visual suggestion of a door, two leaves, or an opening. Fill all erased features with seamless continuous softly textured warm cream plaster, with coherent ambient shading. A single broad decorative plaster niche within the existing rounded architectural surround is desired.\nKEEP the large outer arch and side columns as architectural wall framing. KEEP the gentle botanical embossed leaf motifs on the wall if present, but no rectangular door panel detailing. KEEP the existing honeycomb farm emblem mounted at exactly the same size and position, including the smiling elderly couple, bee, fruits and existing Korean typography. Preserve the logo artwork without redesigning or adding text. KEEP the small 1F plaque above the wall and the warm side lamps.\nALL OTHER ELEMENTS MUST STAY UNCHANGED: original overall style and palette, straight-on frontal camera, dimensions and crop, U-shaped counters, central island with its original number of tiers, all fruit baskets in their original locations, checkout at foreground left, customer book shelf at foreground right, floor and rug if present, windows, orchard landscape, foliage, lighting and shadows. Do not rearrange the shop, add objects, alter products, or change the cabinet drawer handles (remove ONLY the two handles on the former central wall doors). Do not add people or UI.\nOutput a single full landscape scene matching the source 1536x1024 composition, not a collage, not a cropped wall detail.",
+  "variants": [
+    {
+      "n": 1,
+      "file": "01-sage-orchard-wall.png",
+      "source": "E:/12.nodeJS/GunyFarm/design/store-2d-front-concepts-2026-11-14/01-sage-orchard.png",
+      "name": "세이지 온실형"
+    },
+    {
+      "n": 2,
+      "file": "02-walnut-cottage-wall.png",
+      "source": "E:/12.nodeJS/GunyFarm/design/store-2d-front-concepts-2026-11-14/02-walnut-cottage.png",
+      "name": "원목 농가형"
+    },
+    {
+      "n": 3,
+      "file": "03-ivory-garden-wall.png",
+      "source": "E:/12.nodeJS/GunyFarm/design/store-2d-front-concepts-2026-11-14/03-ivory-garden.png",
+      "name": "아이보리 정원형"
+    },
+    {
+      "n": 4,
+      "file": "04-harvest-market-wall.png",
+      "source": "E:/12.nodeJS/GunyFarm/design/store-2d-front-concepts-2026-11-14/04-harvest-market.png",
+      "name": "풍성한 수확 장터형"
+    },
+    {
+      "n": 5,
+      "file": "05-storybook-boutique-wall.png",
+      "source": "E:/12.nodeJS/GunyFarm/design/store-2d-front-concepts-2026-11-14/05-storybook-boutique.png",
+      "name": "동화 속 농장 상점형"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "public/images/shop2d-v1/peach.png",
+  "basePrompt": "Use case: stylized-concept. Asset type: single 2D farm-shop mascot concept sprite. Reference image is STYLE AND BODY PROPORTION REFERENCE ONLY: match gentle painterly gouache texture, warm cream highlights, short chubby arms and feet, tiny dark glossy eyes, friendly rosy cheeks, simple readable silhouette. Create an entirely new original produce uncle, NOT a peach. Full body, three-quarter front view facing slightly viewer right, centered 80% of a square canvas, limbs and hat inside generous padding. Cozy Korean orchard market storybook charm, funny and affectionate. 2D handpainted, not a 3D render, no photorealism. True transparency, no floor or cast shadow outside figure. Exactly ONE character, no words, captions, labels, speech bubbles, watermark, scene or extra props. Bright readable colors next to peach.",
+  "concepts": [
+    {
+      "file": "01-pear.png",
+      "name": "배 아재",
+      "personality": "능청스러운 동네 이야기꾼",
+      "subject": "A golden Korean pear uncle: leaf stem, brown flat cap, small moustache, kind crescent eyes, green checked neckerchief, one raised finger, proud pun-telling smile.",
+      "originalSource": "exec-23e1852a-9aa3-420f-a463-e0063ca6baa0.png"
+    },
+    {
+      "file": "02-chestnut.png",
+      "name": "밤톨 삼촌",
+      "personality": "자기 농담에 먼저 웃는 유쾌한 삼촌",
+      "subject": "A round chestnut uncle: brown upper shell, beige belly, tiny round glasses, thick eyebrows, moustache, sage knitted vest, hands at sides, laughing at his own joke.",
+      "originalSource": "exec-63ebface-ce67-46b8-abda-e53cc8c8daeb.png"
+    },
+    {
+      "file": "03-peanut.png",
+      "name": "땅콩 부장",
+      "personality": "윙크와 말장난이 특기인 수다쟁이",
+      "subject": "A short two-lobed peanut uncle: textured tan shell, oversized brown round glasses, green bowtie, brown suspenders, one hand on belly and one gesturing, friendly wink.",
+      "originalSource": "exec-058a4f9f-36d0-49dc-abdc-f9d6cfd4679d.png"
+    },
+    {
+      "file": "04-potato.png",
+      "name": "감자 아저씨",
+      "personality": "툭 던지는 농담이 매력인 농장 이웃",
+      "subject": "A plump beige potato uncle: freckles, olive bucket hat with leaf, broad brows, tiny moustache, green scarf, palm raised, mischievous grin.",
+      "originalSource": "exec-eab57343-d2fd-4841-a9ae-a6b1f4669e80.png"
+    },
+    {
+      "file": "05-mushroom.png",
+      "name": "표고 선생",
+      "personality": "진지한 표정으로 엉뚱한 농담 한마디",
+      "subject": "A shiitake mushroom teacher: broad rounded brown cap with cream crack pattern, stout cream stem, gold round glasses, russet bowtie, one hand adjusting glasses, mock-serious pun face.",
+      "originalSource": "exec-59f10d60-afa7-4031-ae24-a329fc0dfc1c.png"
+    }
+  ]
+}

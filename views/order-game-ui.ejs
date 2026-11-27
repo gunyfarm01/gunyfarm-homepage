@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="/assets/order-game.css">
+<script src="/assets/order-game.js" defer></script>
+<div class="order-game-ui" hidden>
+ <div class="order-game-backdrop" aria-hidden="true"></div>
+ <div class="order-game-topbar" role="banner">
+  <a class="brand order-game-brand" href="/"><%- include('farm-logo') %><span class="brand-copy"><strong><%= settings.farm_name||'Guny Farm' %></strong><small>정성을 담아, 우리 집까지</small></span></a>
+  <div class="order-game-title"><h1>내 꾸러미의 여행</h1><span data-season-label><%= season.label %></span></div>
+  <div class="order-game-account"><% if(c.mode==='demo'){ %><small>체험용 농장</small><% } %><span><%= user.name %>님</span></div>
+ </div>
+ <button type="button" class="order-game-guide" data-open-order-panel="summary" aria-haspopup="dialog"><img src="/assets/models/characters/v1/<%= (characters.find(c=>c.role==='delivery'&&c.enabled)||characters.find(c=>c.id==='peach')).id %>.webp" alt=""><span><small>내 꾸러미 소식</small><strong data-game-status>작업장에 어서 오세요!</strong><span data-game-product>첫 꾸러미를 기다려요</span></span><b aria-hidden="true">›</b></button>
+ <nav class="order-game-dock" aria-label="주문 화면 메뉴">
+  <a href="/"><%- include('farm-icon',{icon:'shop'}) %><span>농장 장터</span></a>
+  <% if(view==='orders'){ %><button type="button" data-open-order-panel="parcels" aria-haspopup="dialog"><%- include('farm-icon',{icon:'parcel'}) %><span>주문 목록 <b data-game-count></b></span></button><% }else{ %><a href="/orders"><%- include('farm-icon',{icon:'parcel'}) %><span>주문 목록</span></a><% } %>
+  <button type="button" data-open-order-panel="summary" aria-haspopup="dialog"><%- include('farm-icon',{icon:'friends'}) %><span>배송 소식</span></button>
+  <button type="button" data-open-order-panel="history" aria-haspopup="dialog"><%- include('farm-icon',{icon:'map'}) %><span>배송 기록</span></button>
+  <button type="button" data-open-order-panel="details" aria-haspopup="dialog"><%- include('farm-icon',{icon:'book'}) %><span>주문 정보</span></button>
+ </nav>
+</div>
+<dialog id="order-game-dialog" aria-labelledby="order-game-dialog-title">
+ <div class="order-game-dialog-heading"><h2 id="order-game-dialog-title">내 꾸러미</h2><button type="button" data-close-order-panel aria-label="주문 창 닫기">닫기 ×</button></div>
+ <div class="order-game-dialog-content">
+  <section data-order-panel="parcels" hidden></section>
+  <section data-order-panel="summary" hidden></section>
+  <section data-order-panel="history" hidden><p data-game-history-empty>주문이 들어오면 준비부터 도착까지 기록을 남겨요.</p></section>
+  <section data-order-panel="details" hidden><p data-game-detail-status role="status" hidden></p><div data-game-detail-content></div><div data-game-detail-link><p>선택한 꾸러미의 상품, 결제 금액과 받으실 곳을 확인해요.</p><a class="button" data-game-order-link hidden>주문·입금 정보 확인 →</a><p data-game-no-order>아직 주문한 꾸러미가 없어요.</p><a class="button secondary" href="/">농장 장터 둘러보기</a></div></section>
+ </div>
+</dialog>

@@ -1,0 +1,27 @@
+<% const friend=characters.find(c=>c.role==='delivery'&&c.enabled)||characters.find(c=>c.id==='peach'); %>
+<section class="delivery-workshop stage-<%= parcel?.delivery.stage||'idle' %>" id="delivery-workshop" data-order-id="<%= parcel?.id||'' %>" aria-label="주문 준비와 배송 작업장">
+ <div class="workshop-scene">
+  <div class="journey-toolbar"><div class="workshop-sign"><%- include('farm-icon',{icon:'parcel'}) %><span>정성을 담는 작은 작업장<small>A LITTLE PARCEL JOURNEY</small></span></div><div class="journey-tools"><span class="season-chip" data-season-label><%= season.label %></span><button type="button" data-motion-toggle aria-pressed="false" hidden>움직임 멈춤</button><button type="button" id="delivery-expand" aria-haspopup="dialog" hidden>크게 보기 ⛶</button></div></div>
+  <div class="journey-mobile-nav" hidden>
+   <div class="journey-mobile-heading"><span data-mobile-delivery-status><%= parcel?.delivery.label||'첫 꾸러미를 기다려요' %></span><button type="button" data-journey-overview aria-pressed="false" aria-controls="delivery-journey-scroll">전체 풍경</button></div>
+   <div class="journey-stage-buttons" role="group" aria-label="배송 장면 선택"><% deliverySteps.forEach((step,index)=>{ %><button type="button" data-journey-stage="<%= step.id %>" aria-controls="delivery-journey-scroll" aria-label="<%= step.label %> 장면 보기" aria-pressed="false"><span><%= index+1 %></span><strong><%= ['상품 준비','우체국','배송 중','도착'][index] %></strong></button><% }) %></div>
+  </div>
+  <div class="delivery-journey-scroll" id="delivery-journey-scroll" role="region" aria-label="왼쪽부터 작업장, 우체국, 택배 차량, 고객님의 집 순서" tabindex="0"><div class="delivery-journey-track"><%- include('delivery-scene') %>
+ <ol class="delivery-steps" aria-label="배송 진행 단계"><% deliverySteps.forEach((step,index)=>{ %><li class="<%= parcel&&index<=parcel.delivery.index?'reached':'' %>" data-delivery-step="<%= step.id %>" <%- parcel?.delivery.stage===step.id?'aria-current="step"':'' %>><span><%= index+1 %></span><div><strong><%= step.label %></strong><small><%= step.short %></small></div></li><% }) %></ol>
+  </div></div>
+  <div class="journey-controls"><span class="scene-caption">작업장 → 우체국 → 택배 차량 → 고객님의 집</span><div class="journey-scroll-controls" hidden><button type="button" data-journey-scroll="prev" aria-label="이전 배송 장면 보기">←</button><span>옆으로 밀어 둘러보세요</span><button type="button" data-journey-scroll="next" aria-label="다음 배송 장면 보기">→</button></div></div>
+ </div>
+ <div class="delivery-notebook">
+  <div class="delivery-notebook-top"><span class="delivery-eyebrow">나의 배송 수첩</span><span class="postal-badge">우체국택배</span></div>
+  <div class="delivery-overview"><p class="parcel-title" id="parcel-title"><%= parcel?.product||'첫 주문을 기다리고 있어요' %></p>
+  <h2 id="delivery-stage" aria-live="polite" aria-atomic="true"><%= parcel?.delivery.label||'작업장에 어서 오세요!' %></h2>
+  <div class="delivery-friend"><img src="/assets/models/characters/v1/<%= friend.id %>.webp" alt=""><div><strong><%= friend.name %>의 배송 소식</strong><p id="delivery-message"><%= parcel?.delivery.message||'주문하신 상품이 생기면 준비부터 도착까지 여기서 알려드릴게요.' %></p></div></div>
+  </div><div class="delivery-details"><div id="delivery-record" <%= parcel?'':'hidden' %>><p class="delivery-origin" id="delivery-origin"><%= parcel?.delivery.source==='epost'?'우체국 조회 내역':'농장 확인 내역' %></p><p class="delivery-update" id="delivery-update">최근 처리 · <%= parcel?.delivery.updatedLabel||'' %></p><p class="delivery-update" id="delivery-checked"><%= parcel?.delivery.checked?'우체국 확인 · '+parcel.delivery.checkedLabel:'' %></p><p class="delivery-issue" id="delivery-issue" role="status"><%= parcel?.delivery.issue||'' %></p><p class="tracking-number" id="tracking-number"><%= parcel?.delivery.number?'등기번호 '+parcel.delivery.number:'등기번호 등록을 기다리고 있어요.' %></p></div>
+  <div class="delivery-actions"><button type="button" id="delivery-refresh" class="button" <%= parcel?'':'hidden' %>>새 소식 확인 ↻</button><a id="postal-tracking-link" class="button secondary" href="<%= parcel?.delivery.trackingUrl||'#' %>" target="_blank" rel="noopener noreferrer" <%= parcel?.delivery.trackingUrl?'':'hidden' %>>우체국 상세조회 ↗</a><a id="empty-shop-link" class="button" href="/" <%= parcel?'hidden':'' %>>농장 장터 둘러보기 →</a></div>
+  <p class="delivery-poll-note" id="delivery-poll-note"><%= parcel?'화면을 보는 동안 주문 상태를 자동으로 확인해요.':'작업장은 실제 주문이 들어오면 움직여요.' %></p>
+  </div><div class="delivery-postcard" aria-hidden="true"><div><small>FROM</small><span>우리 농장</span><i>··········· →</i><small>TO</small><span>고객님의 집</span></div><p>정성 한 상자를 담아 보내요.</p><span class="parcel-stamp"><%- include('farm-icon',{icon:'leaf'}) %><small>WITH CARE</small></span></div>
+ </div>
+
+</section>
+<dialog id="delivery-large-dialog" aria-label="배송 마을 크게 보기"><div class="delivery-large-header"><strong>내 꾸러미의 여행</strong><button type="button" data-close-delivery-large>닫기 ×</button></div><div data-delivery-large-mount></div></dialog>
+<section class="delivery-log panel" id="delivery-log" <%= parcel?'':'hidden' %>><div><h2>배송 발자국</h2><p>처리 기록이 생길 때마다 차곡차곡 남겨요.</p></div><ol id="delivery-events"><% if(parcel?.delivery.events.length){for(const event of parcel.delivery.events){ %><li><span class="event-dot"></span><div><strong><%= event.status %></strong><p><%= event.location %><%= event.location?' · ':'' %><%= event.when %></p><small><%= event.source==='epost'?'우체국 확인':'농장 확인' %></small></div></li><% }}else{ %><li class="event-empty">아직 배송 처리 기록이 없어요. 입금 확인 후 준비가 시작됩니다.</li><% } %></ol><p class="delivery-attribution">배송 정보 제공: 우정사업본부 · 작업장 그림은 배송 단계 안내이며 실제 차량 위치를 나타내지 않습니다.</p></section>

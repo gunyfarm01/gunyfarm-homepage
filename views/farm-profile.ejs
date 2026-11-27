@@ -1,0 +1,6 @@
+<img class="farm-profile-logo" src="/assets/brand/gunyfarm-honeycomb-v1.png" width="160" height="160" alt="꿀벌, 산과 과일, 다정한 노부부를 담은 농원 로고" decoding="async" loading="lazy">
+<span class="eyebrow green">땅의 정성을 식탁으로</span>
+<h3 data-farm-name><%= settings.farm_name || 'Guny Farm' %></h3>
+<p class="farm-introduction"><%= sceneInfo.intro || '정직하게 키우고, 정성껏 보내드립니다. 우리 농장의 제철 과일과 작물을 만나보세요.' %></p>
+<div class="notice"><p>농장 주소: <%= settings.farm_address || '농장 주소를 준비하고 있어요.' %><br>문의: <%= settings.contact || '문의 연락처를 준비하고 있어요.' %></p></div>
+<% if(settings.business_name){ %><p>상호 <%= settings.business_name %><% if(settings.business_number){ %><br>사업자번호 <%= settings.business_number %><% } %><% if(settings.sales_number){ %><br>통신판매업 신고 <%= settings.sales_number %><% } %></p><% } %>

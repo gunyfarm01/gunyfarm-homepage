@@ -1,0 +1,65 @@
+<%
+ const available = p.options.filter(o=>o.stock>0);
+ const selected = available[0] || p.options[0];
+ const soldOut = !available.length;
+ const floor = Math.max(1, Number(p.display_page)||1);
+ const shopUrl = '/?view=3d&page='+floor;
+ const host = characters.find(character=>character.enabled && character.role==='owner');
+%>
+<div class="product-path">
+ <a href="<%= shopUrl %>" class="product-back"><span aria-hidden="true">←</span> 매장으로 돌아가기</a>
+ <span class="product-notebook-label"><%- include('farm-icon',{icon:'book'}) %> 상품 수첩</span>
+</div>
+<article class="product-notebook" aria-labelledby="product-title">
+ <div class="product-showcase">
+  <div class="product-photo <%= p.photo?'has-photo':'has-illustration' %>">
+   <span class="product-floor"><%- include('farm-icon',{icon:'shop'}) %> <%= floor %>층 진열대</span>
+   <% if(p.photo){ %>
+    <img class="product-actual-photo" src="/uploads/<%= p.photo %>" alt="<%= p.name %>" fetchpriority="high">
+   <% }else{ %>
+    <div class="product-illustration"><%- include('produce-art',{p}) %></div>
+    <span class="product-photo-note">상품 사진 준비 중 · 진열 그림</span>
+   <% } %>
+  </div>
+  <div class="product-caption"><%- include('farm-icon',{icon:'leaf'}) %><span><%= settings.farm_name || 'Guny Farm' %><small>작은 농장, 다정한 장터</small></span></div>
+  <div class="product-friend">
+   <% if(host){ %><img src="/assets/models/characters/v1/<%= host.id %>.webp" alt="" width="88" height="88"><% } %>
+   <div><strong><%= host ? host.name+'의 한마디' : '장터 이용 안내' %></strong><p><%= soldOut ? '지금은 준비한 상품이 모두 나갔어요. 다른 진열대도 둘러보세요!' : '마음에 드셨나요? 옵션과 수량을 고르면 계산대 장바구니에 담아둘게요!' %></p></div>
+  </div>
+ </div>
+ <section class="product-purchase" aria-label="상품 선택">
+  <div class="product-labels"><span><%= p.category %></span><% if(soldOut){ %><span class="is-sold-out">품절</span><% } %><a href="#product-information">상품 정보 보기 ↘</a></div>
+  <h1 id="product-title"><%= p.name %></h1>
+  <% if(p.options.length){ %><p class="product-price"><%= money(Math.min(...p.options.map(o=>o.price))) %><% if(p.options.length>1){ %><small>부터 · 옵션별 가격</small><% } %></p><% } %>
+  <p class="product-intro pre"><%= p.description %></p>
+  <form action="/checkout" method="get" id="product-purchase-form" class="product-purchase-form">
+   <input type="hidden" name="_csrf" value="<%= csrf %>">
+   <label for="product-option">어떤 구성으로 담을까요?</label>
+   <select id="product-option" name="optionId" required <%= soldOut?'disabled':'' %>>
+    <% if(!p.options.length){ %><option value="">상품을 준비하고 있어요</option><% } %>
+    <% p.options.forEach(o=>{ %><option value="<%= o.id %>" data-price="<%= o.price %>" data-stock="<%= o.stock %>" <%= o.stock===0?'disabled':'' %> <%= o.id===selected?.id?'selected':'' %>><%= o.label %> · <%= money(o.price) %><%= o.stock===0?' · 품절':'' %></option><% }) %>
+   </select>
+   <div class="product-quantity-row">
+    <div><label for="product-quantity">담을 수량</label><small id="product-stock"><%= soldOut?'재입고를 기다리고 있어요':'재고 '+selected.stock+'개' %></small></div>
+    <div class="product-stepper">
+     <button type="button" data-quantity-step="-1" aria-label="수량 줄이기" hidden>−</button>
+     <input id="product-quantity" name="quantity" type="number" min="1" max="100" value="1" inputmode="numeric" required <%= soldOut?'disabled':'' %>>
+     <button type="button" data-quantity-step="1" aria-label="수량 늘리기" hidden>+</button>
+    </div>
+   </div>
+   <div class="product-tally" hidden data-product-tally><span>선택한 상품 금액<small>배송비 별도</small></span><output id="product-total" for="product-option product-quantity" aria-live="polite"><%= selected?money(selected.price):'—' %></output></div>
+   <div class="product-actions">
+    <button class="button product-cart-button" type="submit" formaction="/cart/items" formmethod="post" <%= soldOut?'disabled':'' %>><%- include('farm-icon',{icon:'basket'}) %> 장바구니 담기</button>
+    <button class="button product-order-button" type="submit" <%= soldOut?'disabled':'' %>><%= soldOut?'품절된 상품이에요':user?'주문서 작성':'로그인 후 주문하기' %><span aria-hidden="true">→</span></button>
+   </div>
+  </form>
+  <div class="product-delivery"><%- include('farm-icon',{icon:'parcel'}) %><p><strong><%= p.shipping===0?'무료 배송':'배송비 '+money(p.shipping) %></strong><span>계좌이체 · 주문 후 입금 계좌 안내</span></p></div>
+  <p class="product-member-note">배송지와 결제 정보는 로그인 후 주문서에서 확인해요.</p>
+ </section>
+</article>
+<section class="product-information" id="product-information" aria-labelledby="product-information-title">
+ <div class="product-information-heading"><span><%- include('farm-icon',{icon:'book'}) %></span><div><small>꼼꼼히 살펴보세요</small><h2 id="product-information-title">농장에서 적은 상품 이야기</h2></div></div>
+ <dl><dt>원산지</dt><dd><%= p.origin %></dd><dt>상품 정보</dt><dd class="pre"><%= p.facts || '등록된 추가 정보가 없습니다.' %></dd></dl>
+ <a href="/policy">배송·교환 안내 보기 <span aria-hidden="true">→</span></a>
+</section>
+<a class="product-continue" href="<%= shopUrl %>"><%- include('farm-icon',{icon:'shop'}) %> 다른 상품도 구경할까요? <span>매장으로 →</span></a>

@@ -1,0 +1,53 @@
+/* Shared layered scenery: architecture stays still, the two painted leaves slide.
+   The complete badge belongs to the left leaf and is never cut at the seam. */
+.seasonal-gate{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:3/2;transform:translate(-50%,-50%);isolation:isolate;container-type:inline-size;pointer-events:none}
+.gate-clip-defs{position:absolute;pointer-events:none}
+.gate-opening{position:absolute;left:18%;top:13%;width:64%;height:76.5%;overflow:hidden}
+#floor-transition .gate-opening{clip-path:url('#gate-opening-elevator')}
+#farm-arrival .gate-opening{clip-path:url('#gate-opening-arrival')}
+.gate-leaf{--gate-side:-1;position:absolute;top:0;bottom:0;width:50%;background:#c79a62;will-change:transform}
+.gate-leaf-left{left:0;z-index:2}.gate-leaf-right{--gate-side:1;right:0;z-index:1}
+.gate-painting{position:absolute;inset:0;overflow:hidden}
+.gate-art{position:absolute;top:-16.99346%;width:312.5%;height:130.71895%;max-width:none;object-fit:fill;user-select:none;pointer-events:none}
+.gate-leaf-left .gate-art{left:-56.25%}.gate-leaf-right .gate-art{left:-156.25%}
+.gate-leaf-left>.door-logo{position:absolute;left:100%;top:48%;width:102%;height:68%;max-height:none;transform:translate(-50%,-50%);filter:drop-shadow(0 7px 3px #51321b66)}
+.gate-surround{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:3;mask:url('/assets/gate-frame-mask.svg') center/100% 100%;-webkit-mask:url('/assets/gate-frame-mask.svg') center/100% 100%;pointer-events:none}
+.gate-plaque{position:absolute;top:3.5%;left:43.8%;width:12.4%;height:6%;display:flex;justify-content:center;align-items:center;gap:5%;z-index:4;color:#643815;text-shadow:0 1px #ffe7a4;font-family:Georgia,serif;font-size:clamp(18px,3.6vw,46px);font-weight:800;line-height:1}
+.gate-plaque>span{font-size:.55em}.gate-plaque strong{font-size:1em}
+#floor-transition{--gate-top:var(--farm-content-top,140px);--gate-bottom:var(--farm-dock-space,90px);background:none}
+#floor-transition .seasonal-gate:before{content:'';position:absolute;inset:0;box-shadow:0 0 0 100vmax #c8a67d;animation:gate-surround-in .18s ease both}
+#floor-transition .seasonal-gate{top:calc((100% + var(--gate-top) - var(--gate-bottom))/2);width:max(100%,calc((100dvh - var(--gate-top) - var(--gate-bottom))*1.35))}
+#floor-transition .gate-opening{background:transparent}
+#floor-transition .gate-leaf{transform:translateX(calc(var(--gate-side)*154%))}
+#floor-transition[data-phase=closing] .gate-leaf{animation:painted-gate-close .42s cubic-bezier(.35,0,.25,1) both}
+#floor-transition[data-phase=closed] .gate-leaf{transform:translateX(0)}
+#floor-transition[data-phase=opening] .gate-leaf{animation:painted-gate-open .46s cubic-bezier(.35,0,.25,1) both}
+#floor-transition[data-phase=opening] .seasonal-gate:before{animation:gate-surround-out .18s .28s ease both}
+#floor-transition[data-phase=opening] .gate-surround,#floor-transition[data-phase=opening] .gate-plaque{animation:gate-surround-out .18s .28s ease both}
+.gate-trip{position:absolute;left:50%;bottom:calc(var(--gate-bottom) + 12px);transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;max-width:90%;padding:8px 18px;border:1px solid #dab782;border-radius:20px;background:#fff8e6f2;color:#765131;font-size:12px;white-space:nowrap;box-shadow:0 3px 12px #51321b22}
+.gate-trip [data-elevator-route]{font-weight:800}
+#floor-transition[data-phase=opening] .gate-trip{animation:gate-surround-out .2s .15s both}
+@keyframes painted-gate-close{from{transform:translateX(calc(var(--gate-side)*154%))}to{transform:translateX(0)}}
+@keyframes painted-gate-open{from{transform:translateX(0)}to{transform:translateX(calc(var(--gate-side)*154%))}}
+@keyframes gate-surround-in{from{opacity:0}to{opacity:1}}
+@keyframes gate-surround-out{from{opacity:1}to{opacity:0}}
+/* Arrival uses the same artwork, aperture and badge. A soft glow leads into the room. */
+.farm-arrival .arrival-landscape{background:#ead2ad!important;transform:none}
+.farm-arrival .arrival-shade{background:radial-gradient(ellipse at center,#fff5d622,#75401c45)}
+.arrival-gate-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.arrival-gate-scene .seasonal-gate{width:max(100vw,96dvh);top:52%}
+.arrival-gate-scene .gate-plaque{font-size:clamp(10px,1.8cqw,24px);letter-spacing:.01em}
+.arrival-gate-scene .gate-glow{position:absolute;inset:0;background:radial-gradient(ellipse,#ffffed,#ffedba 55%,#e3c191);box-shadow:inset 0 0 50px #fff7da}
+.farm-arrival .arrival-welcome{top:3%;z-index:5;left:16px;right:16px;text-shadow:0 2px 10px #52361b}
+.farm-arrival .arrival-location{display:none}
+.farm-arrival .arrival-welcome h2{font-size:clamp(20px,3vw,34px);margin:0;line-height:1.35}
+.farm-arrival .arrival-welcome p{margin:4px 0;font-size:12px}
+.farm-arrival .arrival-actions{z-index:8;bottom:4%}
+.farm-arrival .arrival-actions p{display:inline-block;padding:6px 16px;border-radius:16px;background:#694222cc;text-shadow:none}
+.farm-arrival #arrival-enter{display:block;margin:auto;background:linear-gradient(#fff5d8,#f2d59d);color:#684425;border-color:#fff4d3;box-shadow:0 5px 0 #8b5835,0 8px 18px #5d351b40}
+.farm-arrival #arrival-skip{top:12px;right:12px;background:#fff3ddeb;color:#765132}
+.farm-arrival.is-entering[data-motion=full] .gate-leaf{transform:translateX(calc(var(--gate-side)*154%));transition:transform 1.5s cubic-bezier(.35,0,.25,1)}
+.farm-arrival.is-entering[data-motion=full] .arrival-gate-scene{transform:scale(1.65);opacity:0;transition:transform 3s cubic-bezier(.4,0,.2,1),opacity 1.4s 1.3s}
+.farm-arrival.is-entering[data-motion=gentle] .gate-leaf{transform:none;transition:none}
+@media(max-width:700px){.gate-plaque{font-size:clamp(18px,3.6cqw,29px)}.gate-trip{font-size:11px;gap:6px;padding:7px 12px}.farm-arrival .arrival-welcome{top:8%;left:30px;right:30px}.arrival-gate-scene .seasonal-gate{width:max(150vw,108dvh);top:56%}.farm-arrival .arrival-actions{bottom:6%}}
+@media(max-height:500px){#floor-transition .seasonal-gate{width:100%;max-width:760px}.farm-arrival .arrival-welcome{top:2%;left:8px;right:8px}.farm-arrival .arrival-welcome h2{font-size:18px}.farm-arrival .arrival-welcome h2 br{display:none}.farm-arrival .arrival-welcome p{display:none}.farm-arrival .arrival-actions{left:16px;right:16px;bottom:3%}.farm-arrival .arrival-actions p{display:none}.arrival-gate-scene .seasonal-gate{width:min(100vw,calc((100dvh - 100px)*1.5));top:50%}.gate-trip{bottom:calc(var(--gate-bottom) + 4px);padding:4px 12px;font-size:10px}}

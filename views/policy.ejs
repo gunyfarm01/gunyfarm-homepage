@@ -1,0 +1,7 @@
+<article class="policy-page"><span class="eyebrow green">OUR PROMISE</span><h1>농장 이용 안내</h1><p>농장과 고객이 함께 지키는 약속이에요.</p>
+ <nav class="policy-links" aria-label="이용 안내 목차"><a href="/policy#privacy"><strong>개인정보처리방침</strong></a><a href="/policy#terms">이용약관</a><a href="/policy#returns">배송·교환·환불</a></nav>
+ <section class="panel" aria-labelledby="operator-title"><h2 id="operator-title">운영자와 문의처</h2><dl class="operator-info">
+ <% for(const [label,value] of [['상호',settings.business_name||settings.farm_name],['대표자',settings.representative],['사업장 주소',settings.farm_address],['고객 문의',settings.contact],['전자우편',settings.business_email],['사업자등록번호',settings.business_number],['통신판매업 신고번호',settings.sales_number],['개인정보 담당',settings.privacy_officer||'농장 운영 담당'],['개인정보 문의',settings.privacy_contact||settings.contact]]){ %><div><dt><%= label %></dt><dd><%= value||'등록 준비 중' %></dd></div><% } %>
+ </dl></section>
+ <% for(const [key,label] of [['privacy','개인정보처리방침'],['terms','이용약관'],['returns','배송·교환·환불 안내']]){ %><section class="panel policy-section" id="<%= key %>" aria-labelledby="<%= key %>-title"><h2 id="<%= key %>-title"><%= label %></h2><% if(settings[key]){ %><p class="pre policy-copy"><%= settings[key] %></p><% }else{ %><p class="notice">안내 등록을 준비하고 있습니다. 자세한 사항은 농장 문의처로 연락해주세요.</p><% } %><%- include('policy-laws',{key}) %></section><% } %>
+</article>

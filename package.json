@@ -1,0 +1,58 @@
+{
+  "name": "guny-farm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0 <23"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node scripts/run-tests.js",
+    "test:mongodb": "node --test test/mongodb.test.js",
+    "migrate:atlas": "node scripts/migrate-to-atlas.js",
+    "storage:check": "node scripts/storage-check.js",
+    "admin:create": "node scripts/admin.js",
+    "demo:seed": "node scripts/seed.js",
+    "backup": "node scripts/backup.js",
+    "test:mobile": "node scripts/mobile-check.js",
+    "test:categories": "node scripts/category-check.js",
+    "test:3d": "node scripts/three-check.js",
+    "test:catalog": "node scripts/catalog-check.js",
+    "test:npc": "node scripts/npc-check.js",
+    "test:selection": "node scripts/selection-check.js",
+    "test:greeting": "node scripts/greeting-check.js",
+    "test:tether": "node scripts/tether-check.js",
+    "test:motion": "node scripts/work-check.js",
+    "test:outline": "node scripts/outline-check.js",
+    "test:work": "node scripts/work-check.js",
+    "test:scene-nav": "node scripts/scene-nav-check.js",
+    "test:island": "node scripts/island-check.js",
+    "test:head": "node scripts/head-background-check.js",
+    "test:modal": "node scripts/modal-check.js",
+    "test:controls": "node scripts/controls-check.js",
+    "test:wall": "node scripts/wall-check.js",
+    "test:schedule": "node scripts/schedule-check.js",
+    "test:produce": "node scripts/produce-check.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^7.0.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "fast-xml-parser": "^5.12.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^6.21.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.35.5",
+    "three": "^0.187.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.4.0",
+    "playwright": "^1.64.1",
+    "supertest": "^7.1.4"
+  }
+}

@@ -1,0 +1,10 @@
+<div class="seasonal-gate" aria-hidden="true">
+ <svg class="gate-clip-defs" width="0" height="0"><defs><clipPath id="gate-opening-<%= gateKind %>" clipPathUnits="objectBoundingBox"><path d="M0 1H1V.235294C1 .078431 .890625 0 .734375 0H.265625C.109375 0 0 .078431 0 .235294Z"/></clipPath></defs></svg>
+ <div class="gate-opening">
+  <div class="gate-glow"></div>
+  <div class="gate-leaf gate-leaf-left"><span class="gate-painting"><img class="gate-art" data-season-gate src="<%= season.gateImage %>" alt="" draggable="false"></span><%- include('door-logo') %></div>
+  <div class="gate-leaf gate-leaf-right"><span class="gate-painting"><img class="gate-art" data-season-gate src="<%= season.gateImage %>" alt="" draggable="false"></span></div>
+ </div>
+ <img class="gate-surround" data-season-gate src="<%= season.gateImage %>" alt="" draggable="false">
+ <div class="gate-plaque"><% if(gateKind==='elevator'){ %><span data-elevator-direction>↑</span> <strong data-elevator-floor>1F</strong><% }else{ %><strong>WELCOME</strong><% } %></div>
+</div>

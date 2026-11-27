@@ -1,0 +1,11 @@
+<div class="section-title"><div><span class="eyebrow green">OUR HARVEST</span><h1>상품 관리</h1><p>정성껏 키운 먹거리를 장터에 진열해요.</p></div><a class="button" href="/admin/products/new">＋ 상품 등록</a></div>
+<div class="admin-catalog-summary"><span>전체 <strong><%= products.length %></strong>개</span><span>게시 중 <strong><%= products.filter(p=>p.published).length %></strong>개</span><span>비공개 <strong><%= products.filter(p=>!p.published).length %></strong>개</span></div>
+<div class="admin-catalog-tools" data-catalog-tools hidden><label for="admin-product-search">상품 찾기<input id="admin-product-search" type="search" placeholder="상품명·카테고리·원산지 검색" autocomplete="off"></label><label for="admin-product-status">게시 상태<select id="admin-product-status"><option value="all">전체 상품</option><option value="published">게시 중</option><option value="draft">비공개 초안</option></select></label><p id="admin-product-count" role="status" aria-live="polite"><%= products.length %>개 상품</p></div>
+<div class="admin-product-list">
+ <% const models=['plum','peach','sinbi_peach','nectarine','blueberry','apple','pear','citrus','grapes','leafy','carrot','potato','sweet_potato','cucumber','eggplant','jar','dried_chili','garlic_braid','dried_persimmon','dried_greens']; %>
+ <% products.forEach(p=>{const model=models.includes(p.model_type)?p.model_type:'apple'; %>
+ <a class="panel admin-product-row" href="/admin/products/<%= p.id %>" data-admin-product data-search="<%= [p.name,p.category,p.origin].join(' ') %>" data-status="<%= p.published?'published':'draft' %>"><div class="admin-product-picture <%= p.photo?'has-photo':'' %>"><img src="<%= p.photo?'/uploads/'+p.photo:'/assets/images/produce-v1/'+model+'.webp' %>" width="96" height="96" alt="" loading="lazy"></div><div class="admin-product-info"><span class="badge <%= p.published?'':'light' %>"><%= p.published?'게시 중':'비공개 초안' %></span><h3><%= p.name %></h3><p><%= p.category %> · <%= p.origin||'원산지 미입력' %></p></div><span class="admin-product-edit">수정 <b aria-hidden="true">↗</b></span></a>
+ <% }) %>
+</div>
+<p class="empty" data-catalog-empty hidden>검색에 맞는 상품이 없어요. 검색어와 게시 상태를 바꿔보세요.</p>
+<% if(!products.length){ %><div class="empty"><h2>장터의 첫 먹거리를 기다려요</h2><p>사진과 상품 정보를 등록해 진열을 시작해보세요.</p><a class="button" href="/admin/products/new">＋ 첫 상품 등록</a></div><% } %>

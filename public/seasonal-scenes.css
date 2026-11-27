@@ -1,0 +1,10 @@
+:root{--farm-season-image:url('/assets/farm-background-3d-fb088a2a1581.webp');--season-paper:#eff1da;--season-accent:#6d8b56;--season-edge:#c4d3a9}
+:root[data-season=spring]{--farm-season-image:url('/assets/images/seasons/farm-spring.webp');--season-paper:#f5ece5;--season-accent:#8d7662;--season-edge:#e0c8c0}
+:root[data-season=autumn]{--farm-season-image:url('/assets/images/seasons/farm-autumn.webp');--season-paper:#f3e7ce;--season-accent:#956a39;--season-edge:#d6b78b}
+:root[data-season=winter]{--farm-season-image:url('/assets/images/seasons/farm-winter.webp');--season-paper:#e7eff0;--season-accent:#597985;--season-edge:#b7ccd0}
+.farm-play-area,.arrival-landscape{background-image:var(--farm-season-image)}
+.farm-screen[data-background=window][data-view=list] .farm-play-area:before{background-image:linear-gradient(90deg,transparent 49%,#b18d5c 49% 51%,transparent 51%),linear-gradient(transparent 49%,#b18d5c 49% 51%,transparent 51%),var(--farm-season-image)}
+.farm-season-label{display:block;font-size:10px;color:var(--season-accent);margin-top:3px;letter-spacing:0}
+.farm-orders{background-color:var(--season-paper)}
+.season-chip{font-size:11px;padding:7px 12px;background:var(--season-paper);color:var(--season-accent);border:1px solid var(--season-edge);border-radius:20px;white-space:nowrap}
+@media(max-width:700px){.farm-season-label{font-size:8px}.season-chip{font-size:10px;padding:6px 10px}}

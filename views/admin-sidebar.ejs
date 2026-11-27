@@ -1,0 +1,9 @@
+<aside class="admin-sidebar">
+ <nav class="admin-menu" aria-label="관리 메뉴">
+  <% const items=[['dashboard','/admin','home','관리 홈'],['products','/admin/products','basket','상품 관리'],['orders','/admin/orders','parcel','주문·배송'],['notifications','/admin/notifications','book','알림 기록'],['characters','/admin/characters','friends','매장 캐릭터'],['promotions','/admin/promotions','leaf','공지·이벤트'],['npc-events','/admin/npc-events','clock','작업 시간표'],['weather','/admin/weather','weather','농장 날씨'],['settings','/admin/settings','map','농장 설정']]; const current=view==='edit'?'products':view==='order'?'orders':view; %>
+  <span class="admin-menu-label">우리 농장 돌보기</span>
+  <% for(const [key,url,icon,label] of items){ %><a href="<%= url %>" <%- current===key?'aria-current="page"':'' %>><%- include('farm-icon',{icon}) %><span><%= label %></span><% if(current===key){ %><i aria-hidden="true">●</i><% } %></a><% } %>
+ </nav>
+ <div class="admin-sidebar-note"><img src="/assets/images/shop2d-v1/bee.png" width="78" height="78" alt=""><p>작은 정성이 모여<br><strong>다정한 장터가 돼요.</strong></p></div>
+ <div class="admin-utility"><a href="/?view=3d&board=open">고객 게시판 ↗</a><a href="/account/password">비밀번호 변경</a><form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="text-button">로그아웃</button></form></div>
+</aside>

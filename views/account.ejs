@@ -1,0 +1,13 @@
+<section class="account-panel"><a href="/" class="back">← 농장 장터</a><span class="eyebrow green">MY FARM HOME</span><h1><%= user.name %>님의 농장 수첩</h1><p>다음 꾸러미를 받을 주소를 관리해요.</p>
+ <% if(saved){ %><p class="notice" role="status">기본 배송지 정보를 저장했습니다. 이미 접수한 주문의 배송지는 바뀌지 않습니다.</p><% } %>
+ <% if(formError){ %><p class="notice error-text" role="alert"><%= formError %></p><% } %>
+ <div class="panel"><h2>회원 정보</h2><p><%= user.name %> · <%= user.phone %></p><a class="button secondary" href="/account/password">비밀번호 변경</a> <a class="button secondary" href="/orders">내 주문 보기</a></div>
+ <form action="/account/address" method="post" class="panel"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="privacy_version" value="<%= policyDocs.privacy.version %>"><h2>기본 배송지</h2><p>주문서에 자동으로 입력됩니다. 주문할 때 다른 주소로 변경할 수도 있어요.</p>
+  <%- include('address-fields',{shipping,requiredAddress:true}) %>
+  <details class="consent-detail"><summary>배송지 저장 안내</summary><p><%= addressCollection %></p><a href="/policy#privacy">개인정보처리방침</a></details>
+  <label class="check"><input type="checkbox" name="address_consent" value="yes" required><span>기본 배송지 저장을 위한 개인정보 수집·이용에 동의합니다.</span></label>
+  <button class="button full">기본 배송지 저장</button>
+ </form>
+ <form action="/account/address/delete" method="post" class="panel"><input type="hidden" name="_csrf" value="<%= csrf %>"><h2>배송지 저장 해제</h2><p>저장한 기본 배송지를 삭제하고 선택 동의를 철회합니다. 이전 주문의 배송 기록은 변경되지 않습니다.</p><button class="button secondary">기본 배송지 삭제</button></form>
+ <div class="panel"><h2>개인정보와 회원 탈퇴</h2><p>기타 회원정보 수정·열람, 동의 철회 또는 탈퇴를 원하시면 <%= settings.privacy_contact||settings.contact||'농장 문의처' %>로 연락해주세요. 본인 확인 후 처리합니다.</p><a href="/policy#privacy">개인정보처리방침</a></div>
+</section>

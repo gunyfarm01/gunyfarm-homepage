@@ -1,0 +1,4 @@
+<% if(!isAdmin){ %><%- include('order-workshop') %><% }else{ %>
+<div class="section-title"><div><span class="eyebrow green">FARM MANAGER</span><h1>주문 관리</h1></div></div>
+<% if(!orders.length){ %><div class="empty"><h2>아직 주문이 없어요</h2><a class="button" href="/">먹거리 둘러보기</a></div><% } %>
+<div class="stack"><% orders.forEach(o=>{const snap=JSON.parse(o.snapshot); %><a class="panel order-card" href="/admin/orders/<%= o.id %>"><div><span class="badge"><%= labels[o.payment_status] %></span><span class="badge light"><%= labels[o.fulfillment] %></span><small class="muted"><%= koreaTime(o.created) %> · <%= o.id.slice(0,8) %></small><h3><%= snap.product %></h3><p><%= snap.option %> · <%= snap.quantity %>개 / <%= o.recipient %></p></div><div><b><%= money(o.total) %></b><p>배송 작업 관리 →</p></div></a><% }) %></div><p class="muted">최근 300건을 표시합니다.</p><% } %>

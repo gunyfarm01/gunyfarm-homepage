@@ -1,0 +1,29 @@
+<% const joining=kind==='signup', values=joining?form:{}; %>
+<section class="auth-panel <%= joining?'signup-panel':'' %>">
+ <span class="eyebrow green">WELCOME TO OUR FARM</span><h1><%= joining?'농장 가족이 되어주세요':'다시 만나 반가워요' %></h1>
+ <p><%= joining?'회원 정보와 기본 배송지를 등록해두면 다음 주문이 편해져요.':'휴대폰 번호와 비밀번호로 시작하세요.' %></p>
+ <% if(!joining&&passwordChanged){ %><p class="notice" role="status">비밀번호를 변경했습니다. 새 비밀번호로 로그인해주세요.</p><% } %>
+ <% if(joining&&formError){ %><p class="notice error-text" role="alert"><%= formError %> 비밀번호와 동의 항목을 다시 확인해주세요.</p><% } %>
+ <form action="/<%= kind %>" method="post">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% if(joining){ %><input type="hidden" name="privacy_version" value="<%= policyDocs.privacy.version %>"><input type="hidden" name="terms_version" value="<%= policyDocs.terms.version %>"><h2>01 · 회원 정보</h2><label>이름<input name="name" value="<%= values.name||'' %>" autocomplete="name" minlength="2" maxlength="40" required></label><% } %>
+  <label>휴대폰 번호<input name="phone" value="<%= values.phone||'' %>" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" pattern="01[016789][0-9]{7,8}" required></label>
+  <label>비밀번호<input name="password" type="password" autocomplete="<%= joining?'new-password':'current-password' %>" minlength="10" maxlength="128" aria-describedby="password-help" required></label><p id="password-help" class="muted">10자 이상. 다른 사이트와 다른 비밀번호를 사용해주세요.</p>
+  <% if(joining){ %>
+   <p class="muted">휴대폰 번호는 로그인에 사용합니다. 번호 소유 확인은 현재 제공하지 않으니 정확하게 입력해주세요.</p>
+   <fieldset class="address-fieldset"><legend>02 · 기본 배송지 <small>선택</small></legend><p>지금 등록하거나, 주문할 때 입력해도 괜찮아요.</p>
+    <%- include('address-fields',{shipping:values,requiredAddress:false}) %>
+    <details class="consent-detail"><summary>배송지 저장 안내</summary><p><%= addressCollection %></p></details>
+    <label class="check"><input type="checkbox" name="address_consent" value="yes"><span>[선택] 기본 배송지 저장을 위한 개인정보 수집·이용에 동의합니다.</span></label>
+   </fieldset>
+   <h2>03 · 이용 동의</h2>
+   <label class="check"><input type="checkbox" name="age_confirmed" value="yes" required><span>[필수] 만 14세 이상입니다.</span></label>
+   <label class="check"><input type="checkbox" name="terms_consent" value="yes" required><span>[필수] <a href="/policy#terms" target="_blank" rel="noopener">이용약관</a>을 읽고 동의합니다.</span></label>
+   <div class="consent-detail"><p><%= memberCollection %></p></div>
+   <label class="check"><input type="checkbox" name="consent" value="yes" required><span>[필수] 위 회원가입 개인정보 수집·이용에 동의합니다. <a href="/policy#privacy" target="_blank" rel="noopener">개인정보처리방침 보기</a></span></label>
+  <% } %>
+  <button class="button full"><%= joining?'농장 가족으로 가입하기':'로그인' %></button>
+ </form>
+ <p class="center"><a href="/<%= joining?'login':'signup' %>"><%= joining?'이미 가입하셨나요? 로그인':'처음 오셨나요? 회원가입' %></a></p>
+ <p class="muted">로그인 후 내 계정에서 배송지와 비밀번호를 관리할 수 있습니다. 비밀번호를 잊으셨다면 농장 문의처로 연락해주세요.</p>
+</section>

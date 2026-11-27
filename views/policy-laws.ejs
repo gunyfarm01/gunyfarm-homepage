@@ -1,0 +1,11 @@
+<aside class="policy-laws" id="<%= key %>-laws" aria-labelledby="<%= key %>-laws-title">
+ <div class="policy-laws-heading"><h3 id="<%= key %>-laws-title">관계 법령</h3><span>국가법령정보센터</span></div>
+ <p class="policy-laws-note">아래 조문을 누르면 공식 원문이 새 창으로 열립니다. 확인일: <time datetime="<%= policyLawsCheckedAt %>"><%= policyLawsCheckedAt %></time></p>
+ <ul class="policy-laws-list">
+ <% for(const reference of policyLawReferences[key]||[]){ %>
+  <li><h4><%= reference.title %></h4><p><%= reference.summary %></p><div class="policy-laws-links">
+   <% for(const link of reference.links){ %><a href="<%= link.href %>" target="_blank" rel="noopener noreferrer"><span><%= link.label %></span><span aria-hidden="true">↗</span><span class="sr-only"> (새 창)</span></a><% } %>
+  </div></li>
+ <% } %>
+ </ul>
+</aside>

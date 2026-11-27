@@ -1,0 +1,49 @@
+{
+  "mode": "built-in image_gen",
+  "specs": [
+    {
+      "id": "shop-autumn",
+      "refs": [
+        "C:/Users/krogy/AppData/Local/Temp/codex-clipboard-0668c144-4bca-40f7-a5bc-0af32f24fc90.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Edit this selected 1536x1024 frontal 2D illustrated farm shop into a production background for an interactive storefront. Preserve camera, aspect ratio, ALL architecture and positions exactly: sage greenhouse windows, warm cream continuous plaster wall, honeycomb old couple farm badge, lanterns, U side cabinets, central two-tier island, checkout bottom left, open customer book bottom right, autumn orchard outside, warm sophisticated painterly storybook shading. REMOVE all fruit baskets and loose sale produce from countertops: central island both tiers entirely empty bare polished wooden top, left/right countertops empty except flowers, plants and ceramic vases may remain. Remove produce basket in foreground left if any. The counters must be clean for dynamic product sprites added by code. Keep book, checkout register, flowers, wall badge. Replace only the '1F' characters on top brass plaque with an empty brass plaque (no characters) for dynamic floor text. Maintain center continuous wall, NO door seam or door handles. Do not add text, cards, frames or character mascots. Keep original rich detailed image quality, warm autumn light, matching exact original composition. Output a single landscape background."
+    },
+    {
+      "id": "bee",
+      "refs": [
+        "E:/12.nodeJS/GunyFarm/public/models/characters/v1/bee.webp",
+        "C:/Users/krogy/AppData/Local/Temp/codex-clipboard-0668c144-4bca-40f7-a5bc-0af32f24fc90.png"
+      ],
+      "transparent": true,
+      "prompt": "Use case: style-transfer. Asset type: single transparent 2D game character sprite. Image 1 is this farm's existing mascot identity; image 2 is the target storefront illustration style only. Redraw the exact mascot from image 1 as a beautiful hand-painted 2D storybook illustration matching image 2. Golden honey bee, brown and gold striped plump body, two brown antennae, pale mint translucent wings, tiny brown mitten hands and shoes, rosy cheeks, bright open smile. Preserve identity, eye style and proportions. Friendly relaxed standing pose with one hand slightly raised as a shop guide, front facing, entire body and antennae/leaf/feet/wings visible. Soft painted color variation, subtle pencil contours, charming expressive eyes, rich but gentle color; visibly illustrated 2D, not a 3D render or clay sculpture. Single character centered filling 86% of canvas, square framing, transparent alpha background, no floor, no scenery, no text, no white rectangle, no multiple poses, no props. Crisp clean cutout silhouette and lightly painted details."
+    },
+    {
+      "id": "blueberry",
+      "refs": [
+        "E:/12.nodeJS/GunyFarm/public/models/characters/v1/blueberry.webp",
+        "C:/Users/krogy/AppData/Local/Temp/codex-clipboard-0668c144-4bca-40f7-a5bc-0af32f24fc90.png"
+      ],
+      "transparent": true,
+      "prompt": "Use case: style-transfer. Asset type: single transparent 2D game character sprite. Image 1 is this farm's existing mascot identity; image 2 is the target storefront illustration style only. Redraw the exact mascot from image 1 as a beautiful hand-painted 2D storybook illustration matching image 2. Round blueberry purple-blue body, little star-shaped calyx tuft on top, tiny matching purple arms and feet, rosy cheeks, cheerful open smile. Preserve identity, eye style and proportions. Friendly relaxed standing pose with one hand slightly raised as a shop guide, front facing, entire body and antennae/leaf/feet/wings visible. Soft painted color variation, subtle pencil contours, charming expressive eyes, rich but gentle color; visibly illustrated 2D, not a 3D render or clay sculpture. Single character centered filling 86% of canvas, square framing, transparent alpha background, no floor, no scenery, no text, no white rectangle, no multiple poses, no props. Crisp clean cutout silhouette and lightly painted details."
+    },
+    {
+      "id": "peach",
+      "refs": [
+        "E:/12.nodeJS/GunyFarm/public/models/characters/v1/peach.webp",
+        "C:/Users/krogy/AppData/Local/Temp/codex-clipboard-0668c144-4bca-40f7-a5bc-0af32f24fc90.png"
+      ],
+      "transparent": true,
+      "prompt": "Use case: style-transfer. Asset type: single transparent 2D game character sprite. Image 1 is this farm's existing mascot identity; image 2 is the target storefront illustration style only. Redraw the exact mascot from image 1 as a beautiful hand-painted 2D storybook illustration matching image 2. Round pale coral peach body with subtle central cleft, small brown stem and fresh green leaf on head, tiny peach arms and feet, rosy cheeks, friendly open smile. Preserve identity, eye style and proportions. Friendly relaxed standing pose with one hand slightly raised as a shop guide, front facing, entire body and antennae/leaf/feet/wings visible. Soft painted color variation, subtle pencil contours, charming expressive eyes, rich but gentle color; visibly illustrated 2D, not a 3D render or clay sculpture. Single character centered filling 86% of canvas, square framing, transparent alpha background, no floor, no scenery, no text, no white rectangle, no multiple poses, no props. Crisp clean cutout silhouette and lightly painted details."
+    },
+    {
+      "id": "plum",
+      "refs": [
+        "E:/12.nodeJS/GunyFarm/public/models/characters/v1/plum.webp",
+        "C:/Users/krogy/AppData/Local/Temp/codex-clipboard-0668c144-4bca-40f7-a5bc-0af32f24fc90.png"
+      ],
+      "transparent": true,
+      "prompt": "Use case: style-transfer. Asset type: single transparent 2D game character sprite. Image 1 is this farm's existing mascot identity; image 2 is the target storefront illustration style only. Redraw the exact mascot from image 1 as a beautiful hand-painted 2D storybook illustration matching image 2. Round rich magenta plum body, short stem and green leaf on head, tiny magenta arms and feet, rosy cheeks, happy open smile. Preserve identity, eye style and proportions. Friendly relaxed standing pose with one hand slightly raised as a shop guide, front facing, entire body and antennae/leaf/feet/wings visible. Soft painted color variation, subtle pencil contours, charming expressive eyes, rich but gentle color; visibly illustrated 2D, not a 3D render or clay sculpture. Single character centered filling 86% of canvas, square framing, transparent alpha background, no floor, no scenery, no text, no white rectangle, no multiple poses, no props. Crisp clean cutout silhouette and lightly painted details."
+    }
+  ]
+}

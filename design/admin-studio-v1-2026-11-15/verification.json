@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-15",
+  "admin": {
+    "integrationTests": 27,
+    "failed": 0,
+    "mobileWidths": [
+      320,
+      390
+    ],
+    "desktopWidth": 1440,
+    "checkedPages": [
+      "dashboard",
+      "products",
+      "edit",
+      "orders",
+      "order",
+      "characters",
+      "notifications",
+      "weather",
+      "settings",
+      "promotions",
+      "npc-events"
+    ],
+    "searchAndStatusFilter": "passed",
+    "liveDataChanged": false
+  },
+  "shop": {
+    "seasonBackgroundRestored": true,
+    "blurRemoved": true,
+    "weatherClockLayoutPreserved": true,
+    "weatherSceneEffects": false
+  }
+}

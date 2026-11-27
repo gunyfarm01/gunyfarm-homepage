@@ -1,0 +1,11 @@
+import {createRuntime} from './runtime.js';
+let runtime;try{runtime=await createRuntime();}catch(error){console.error('데이터 저장소 연결 실패:',error.name);process.exit(1);}
+const {app,db,c,data}=runtime;
+// Only stale claims are recovered, so a second instance cannot reset an active send.
+await data.update('notifications',{status:'sending',updated:{$lt:new Date(Date.now()-5*60000).toISOString().replace('T',' ').slice(0,19)}},{status:'unknown',detail:'이전 발송 결과 확인 후 재시도'});
+const server=app.listen(Number(process.env.PORT)||3000,'0.0.0.0',()=>console.log('GunyFarm: '+c.url+' ['+c.mode+']'));
+const {dispatch}=await import('./services.js');
+let busy=false;
+const timer=setInterval(async()=>{if(busy)return;busy=true;try{await dispatch(db,c);}catch(e){console.error('알림 작업 오류:',e.name);}finally{busy=false;}},10000);
+timer.unref();
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{clearInterval(timer);server.close(async()=>{await data.close();process.exit(0);});});

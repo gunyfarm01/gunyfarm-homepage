@@ -1,0 +1,12 @@
+<%- include('operating-readiness') %>
+<p><a class="button secondary" href="/admin/weather">기상청 날씨 연결 설정 →</a></p>
+<% if(saved){ %><p class="notice" role="status">농장 정보와 이용 안내를 저장했습니다. <a href="/policy">고객 안내 확인 →</a></p><% } %>
+<span class="eyebrow green">FARM SETTINGS</span><h1>농장·결제·이용 안내</h1><p>실제 정보를 등록해주세요. 계좌는 새 주문부터 적용되며, 이전 동의 문서는 별도로 보관합니다.</p>
+<form method="post" action="/admin/settings" class="panel"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<h2>공개 사업자 정보</h2>
+<% for(const [key,label] of [['farm_name','농장 이름'],['farm_address','농장 / 사업장 주소 (사이트에 공개)'],['contact','고객 문의 연락처'],['business_name','사업자 상호'],['representative','대표자 이름'],['business_number','사업자등록번호'],['sales_number','통신판매업 신고번호 (면제 대상이면 근거와 면제 사실)'],['business_email','고객 문의 전자우편'],['privacy_officer','개인정보 보호책임자 / 담당자'],['privacy_contact','개인정보 문의 연락처']]){ %><label><%= label %><input name="<%= key %>" value="<%= settings[key]||'' %>" maxlength="200"></label><% } %>
+<h2>계좌이체 입금 안내</h2><p class="notice">고객 배송지는 본인의 내 계정과 주문 처리 화면에서만 표시됩니다. 이 화면의 농장 주소는 고객에게 공개됩니다.</p>
+<% for(const [key,label] of [['bank','은행명'],['account','계좌번호'],['holder','예금주']]){ %><label><%= label %><input name="<%= key %>" value="<%= settings[key]||'' %>" maxlength="200"></label><% } %>
+<h2>이용 안내 문서</h2><p>문서를 수정할 때 시행일과 변경 내용을 함께 안내해주세요. 호스팅·MongoDB Atlas·문자 발송을 연결하기 전에 실제 업체, 위탁 업무, 서버 국가와 국외 이전 여부를 반영해야 합니다.</p>
+<% for(const [key,label] of [['privacy','개인정보처리방침'],['terms','이용약관'],['returns','배송·교환·환불 안내']]){ %><label><%= label %><textarea name="<%= key %>" rows="12" maxlength="15000"><%= settings[key]||'' %></textarea></label><% } %>
+<p class="muted">주소·연락처 등 사업자 정보는 고객 안내에 자동 반영됩니다. 개인정보 보유기간 점검, 탈퇴·파기 요청과 배송 위탁 계약 관리는 실제 운영 과정에서도 수행해주세요.</p><button class="button full">설정 저장</button></form>

@@ -1,0 +1,120 @@
+.farm-weather-card,.farm-background-trigger{border:2px solid #fffced;background:#fff9eaf7;color:#566c4d;border-radius:20px;box-shadow:0 4px 0 #b6a67d;min-height:78px}
+.farm-weather-card{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:10px;text-align:left;cursor:pointer}
+.farm-weather-icon{display:grid;place-items:center;flex-shrink:0;width:32px;height:36px;color:#7c8968}
+.farm-weather-icon svg{width:100%;height:100%}
+.farm-weather-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:2px;line-height:1.45}
+.farm-weather-copy strong{font-size:12px;font-weight:800;color:#526b48}
+.farm-weather-copy>span{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7b795c}
+.farm-weather-copy small{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7b795c}
+.farm-weather-temperature{font-size:25px;letter-spacing:-1px;font-weight:800;flex-shrink:0;color:#58714c}
+.farm-weather-card:hover,.farm-background-trigger:hover{background:#f1f5df}
+.farm-background-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:58px;flex-shrink:0;padding:7px;font-size:11px;font-weight:800;cursor:pointer}
+.farm-background-trigger .background-preview{width:29px;height:27px}
+.farm-background-dialog{width:min(480px,calc(100% - 28px))}
+.farm-background-dialog .farm-background-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;padding:0;margin:18px 0 4px}
+.farm-background-dialog .farm-background-picker button{position:relative;display:flex;flex-direction:column;gap:9px;white-space:normal;min-width:0;min-height:200px;padding:14px 10px;font-size:14px;border-width:2px;border-radius:18px;box-shadow:0 3px 0 #d5c7a0}
+.farm-background-dialog .background-preview{width:100%;height:90px;border-radius:12px;border-width:2px}
+.farm-background-dialog .background-preview-window{border:7px solid #b59462}
+.farm-background-dialog small{font-size:11px;line-height:1.5;color:#7b795c}
+.background-choice-state{visibility:hidden;font-size:11px;color:#547247}.farm-background-picker [aria-pressed=true] .background-choice-state{visibility:visible}
+.weather-place{margin:0 0 20px;color:#778163;font-size:14px}
+.weather-current{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.weather-current .farm-weather-icon{width:60px;height:64px}.weather-current>strong{font-size:44px;letter-spacing:-2px;color:#547247}.weather-current>span:last-child{font-size:15px}
+.weather-measurements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0 0 22px}
+.weather-measurements>div{background:#edf0dc;border:1px solid #dce2c7;border-radius:15px;padding:14px 6px;text-align:center}.weather-measurements dt{font-size:11px;color:#738361}.weather-measurements dd{margin:7px 0 0;font-weight:800;color:#526d49;font-size:17px;text-align:center}
+.weather-observation,.weather-source,.weather-note{font-size:12px;line-height:1.7;color:#7c7a5e}.weather-source a{color:#56714a;text-underline-offset:3px}.weather-note{padding-top:12px;border-top:1px dashed #dad8b9}
+.farm-bottom-bar{width:max-content;max-width:calc(100% - 32px)}
+.farm-dock{gap:5px;padding:7px 10px}
+.farm-dock>a{min-width:0;flex:1 1 82px;padding-inline:7px;white-space:nowrap}
+.farm-dock .dock-view-switch{display:flex;flex:0 0 94px;flex-direction:column;gap:3px;margin:0 0 0 4px;padding:3px;border:1px solid #ddd9ba;border-radius:17px;background:#ecebd4;align-self:stretch}
+.farm-dock .dock-view-switch button{flex:1;min-height:44px;padding:6px 9px;border:0;border-radius:12px;font-size:11px;color:#6b7050;white-space:nowrap}
+.farm-dock .dock-view-switch button[aria-pressed=true]{background:#7c9b71;color:#fffbea;box-shadow:inset 0 2px 0 #a4bd93,0 2px 0 #5d8056}
+.farm-dock .dock-view-switch button:disabled{opacity:.5;cursor:wait}
+.view-label-small{display:none}
+.farm-home #stall-list{bottom:var(--farm-dock-space,146px)}
+/* First row: brand and search. Second row: weather, clock, floor and scenery. */
+.farm-topbar{display:flex;align-items:center;gap:14px}
+.farm-topbar .farm-brand{flex:0 1 350px;max-width:34%;transform:none}
+.farm-topbar .farm-toolbar{position:static;inset:auto;flex:1;min-width:0;width:auto;margin:0;padding:10px 12px;border:2px solid #fffdf3;border-radius:21px;box-shadow:0 4px 0 #b6a67d;max-height:none;overflow:visible}
+.farm-topbar .farm-toolbar:before{display:none}
+.farm-topbar .farm-search-row{display:flex;flex-direction:row;gap:6px;align-items:center}
+.farm-topbar .catalog-search{display:flex;flex:1;min-width:0;flex-wrap:nowrap;gap:6px;padding:0}
+.farm-topbar .catalog-search input{flex:1;min-width:0;width:0;height:44px;font-size:13px}
+.farm-topbar .catalog-search button{min-width:44px;min-height:44px}
+.farm-topbar .catalog-search a{display:none;min-height:44px;align-items:center;justify-content:center;text-decoration:underline}
+.farm-topbar .catalog-search:has(input[type=search]:not(:placeholder-shown)) a{display:flex}
+.farm-topbar #farm-filter-body{margin-top:8px}
+.farm-topbar .category-tabs{width:100%;gap:5px}
+.farm-topbar .category-tabs a{min-height:36px;font-size:11px;padding:5px 9px}
+.farm-topbar .farm-context-row{margin-top:6px}
+.farm-topbar #category-status{font-size:10px}
+.farm-topbar #farm-filter-toggle{display:none}
+.farm-top-actions{max-width:115px}
+.farm-sidebar{position:absolute;top:var(--farm-hud-top,150px);left:24px;right:24px;width:auto;z-index:7;display:grid;grid-template-columns:minmax(200px,1fr) 180px minmax(290px,1.3fr) 56px;grid-template-areas:"weather clock floors background";gap:10px;align-items:stretch;pointer-events:none}
+.farm-sidebar>*{pointer-events:auto;min-width:0}
+.farm-sidebar .farm-weather-card{grid-area:weather;min-height:70px;padding:8px 10px}
+.farm-sidebar .farm-background-trigger{grid-area:background;width:100%;min-height:70px}
+.farm-sidebar .farm-day-card{grid-area:clock;display:flex;justify-content:center;transform:none;margin:0;padding:8px 10px;border-radius:20px;box-shadow:0 4px 0 #b6a67d;font-size:12px}
+.farm-sidebar .farm-day-card svg{width:29px;height:29px;flex-shrink:0}
+.farm-sidebar .farm-day-card small{font-size:10px}.farm-sidebar .farm-season-label{font-size:9px}
+.farm-screen .farm-sidebar .store-floor-bar{grid-area:floors;position:static;inset:auto;transform:none;width:auto;max-width:none;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;border-radius:20px;padding:6px 8px}
+.farm-sidebar .floor-choice{flex:0 0 auto}.farm-sidebar .floor-guide{min-width:0;flex:0 1 auto}.farm-sidebar .floor-guide>span{min-width:0}.farm-sidebar .floor-guide strong{max-width:95px}
+.farm-screen:not([data-view="3d"]) .farm-sidebar .store-floor-bar{display:none}
+.farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-columns:minmax(200px,1fr) 180px 56px;grid-template-areas:"weather clock background"}
+.farm-screen.is-arriving .farm-sidebar{opacity:0;pointer-events:none}.farm-screen.is-arriving .farm-sidebar *{pointer-events:none}
+.farm-home #scene-stage .scene-controls{top:var(--farm-content-top,240px);justify-content:flex-start;gap:6px;max-height:calc(100% - var(--farm-content-top,240px) - var(--farm-dock-space,146px))}
+.farm-home #scene-stage .scene-controls button,.farm-home #scene-stage .scene-controls #npc-pause{min-height:44px}
+.farm-home #stall-list{inset:var(--farm-content-top,240px) 24px var(--farm-dock-space,146px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.farm-welcome{top:var(--farm-content-top,240px)}
+
+@media(min-width:701px) and (max-width:1000px){
+ .farm-topbar{gap:10px}.farm-topbar .farm-brand{flex-basis:260px;max-width:34%;padding:12px}.farm-topbar .farm-brand strong{font-size:18px}.farm-topbar .farm-brand .brand-mark{width:38px;height:40px}
+ .farm-sidebar{grid-template-columns:minmax(175px,1fr) 150px minmax(255px,1.3fr) 48px;gap:8px}.farm-sidebar .farm-weather-icon{display:none}.farm-sidebar .farm-weather-temperature{font-size:23px}
+ .farm-sidebar .farm-day-card{padding:7px;gap:6px}.farm-sidebar .farm-day-card svg{width:23px}.farm-sidebar .farm-day-card small{font-size:9px}
+ .farm-sidebar .floor-guide strong{max-width:70px}.farm-sidebar .floor-guide img{width:25px}.farm-sidebar .floor-choice select{width:100px;font-size:12px}
+}
+@media(min-width:1101px){
+ .farm-topbar .farm-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(230px,1fr);align-items:center;gap:12px;min-height:86px}
+ .farm-topbar #farm-filter-body{margin-top:0}
+}
+@media(max-width:700px), (max-height:500px) and (max-width:1000px){
+ .farm-topbar{gap:8px;align-items:center}.farm-topbar .farm-brand{flex:0 0 112px;max-width:112px;gap:5px;padding:9px 7px;min-height:58px}
+ .farm-topbar .farm-brand strong{font-size:12px;letter-spacing:-.4px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.farm-topbar .farm-brand small{display:none}.farm-topbar .farm-brand .brand-mark{width:25px;height:29px;border-radius:10px}
+ .farm-top-actions{display:none}
+ .farm-topbar .farm-toolbar{padding:6px;min-height:58px;border-radius:17px;flex:1}
+ .farm-topbar .catalog-search{gap:4px}.farm-topbar .catalog-search input{font-size:16px;padding:7px}.farm-topbar .catalog-search button{padding:0 6px;font-size:11px}
+ .farm-topbar .catalog-search:has(input[type=search]:not(:placeholder-shown)) a{display:none}
+ .farm-topbar #farm-filter-toggle{display:block;min-width:36px;min-height:44px;padding:4px;border:0;border-radius:11px;background:#e8edd6;color:#596e48;font-size:10px;font-weight:700;margin:0;position:static;width:auto;box-shadow:none}
+ .farm-topbar #farm-filter-toggle[hidden]{display:none}
+ .farm-topbar #farm-filter-body{position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(100dvh - 250px);overflow:auto;padding:10px;margin:0;background:#fff9eafa;border:2px solid #fffced;border-radius:17px;box-shadow:0 4px 0 #b6a67d}
+ .farm-topbar .category-tabs a{min-height:44px}.farm-topbar .farm-context-row{padding-right:46px}
+ .farm-sidebar,.farm-screen:not([data-view="3d"]) .farm-sidebar{left:12px;right:12px;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;grid-template-areas:"weather clock clock" "floors floors background"}
+ .farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-areas:"weather clock background";grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px}
+ .farm-sidebar .farm-weather-card,.farm-sidebar .farm-background-trigger{min-height:58px;border-radius:16px;padding:6px;gap:5px}
+ .farm-sidebar .farm-weather-icon{display:none}.farm-sidebar .farm-weather-temperature{font-size:23px}.farm-weather-copy strong{font-size:11px}.farm-weather-copy>span{font-size:9px}.farm-weather-copy small{display:none}
+ .farm-sidebar .farm-day-card{min-height:58px;border-radius:16px;padding:6px;gap:7px;font-size:11px}.farm-sidebar .farm-day-card svg{width:26px;height:26px}.farm-sidebar .farm-day-card small{font-size:10px}.farm-sidebar .farm-season-label{display:none}
+ .farm-sidebar .farm-background-trigger{font-size:9px;gap:2px}.farm-sidebar .farm-background-trigger .background-preview{width:23px;height:22px}
+ .farm-screen .farm-sidebar .store-floor-bar{padding:4px 6px;min-height:56px;gap:4px;justify-content:space-between;border-radius:17px}.farm-sidebar .floor-choice select{width:100px}.farm-sidebar .floor-guide strong{max-width:65px}
+ .farm-screen .scene-views,.farm-screen.filters-collapsed .scene-views{left:50%;right:auto;top:var(--farm-content-top,220px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px)}
+ .farm-home #stall-list,.farm-home .filters-collapsed #stall-list{inset:var(--farm-content-top,220px) 12px var(--farm-dock-space,148px);grid-template-columns:1fr;padding:12px}
+ .farm-bottom-bar{width:calc(100% - 20px);max-width:calc(100% - 20px)}
+ .farm-dock{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(42px,1.15fr);gap:0;padding:4px 3px}
+ .farm-dock>a{padding:3px 0;white-space:normal;min-width:0;gap:4px;font-size:9px;text-align:center}.farm-dock>a>span:last-child{white-space:nowrap;letter-spacing:-.4px}
+ .farm-dock .dock-view-switch{min-width:0;margin:0 0 0 2px;padding:2px;gap:2px;border-radius:13px}.farm-dock .dock-view-switch button{padding:4px 0;min-width:0;font-size:10px;border-radius:9px}
+ .view-label-wide{display:none}.view-label-small{display:inline}
+ .farm-home #scene-stage .scene-controls,.farm-home #scene-stage.filters-collapsed .scene-controls{bottom:var(--farm-dock-space,148px);top:auto;max-height:none}
+ .farm-background-dialog .farm-background-picker{gap:8px}.farm-background-dialog .farm-background-picker button{min-height:190px;padding:12px 8px}.farm-background-dialog small{font-size:10px}
+}
+@media(max-width:370px){
+ .farm-topbar .farm-brand{flex-basis:80px;max-width:80px;padding:8px 5px}.farm-topbar .farm-brand .brand-mark{display:none}.farm-topbar .farm-brand strong{font-size:12px}
+ .farm-topbar .farm-toolbar{padding:5px}.farm-topbar .farm-search-row{gap:3px}.farm-topbar .catalog-search input{padding:6px;font-size:16px}.farm-topbar #farm-filter-toggle{min-width:31px}
+ .farm-sidebar .farm-weather-temperature{font-size:21px}.farm-sidebar .farm-day-card svg{display:none}.farm-sidebar .floor-guide{display:none}
+ .farm-dock>a{font-size:8px}.farm-dock>a>span:last-child{letter-spacing:-.6px}.farm-dock .farm-menu-icon{width:30px;height:31px}.farm-dock .farm-menu-icon svg{width:26px;height:27px}
+}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ .farm-topbar .farm-brand{flex-basis:225px;max-width:225px}.farm-topbar .farm-brand strong{font-size:18px}.farm-topbar .farm-brand .brand-mark{width:30px;height:30px}
+ .farm-sidebar,.farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-columns:minmax(150px,1fr) 150px minmax(255px,1.3fr) 46px;grid-template-areas:"weather clock floors background"}
+ .farm-screen:not([data-view="3d"]) .farm-sidebar{grid-template-columns:minmax(150px,1fr) 150px 46px;grid-template-areas:"weather clock background"}
+ .farm-screen .scene-views,.farm-screen.filters-collapsed .scene-views{left:12px;transform:none;max-width:244px}.farm-sidebar .floor-choice select{width:100px}
+ .farm-dock{grid-template-columns:repeat(7,minmax(0,1fr)) 118px;gap:2px}.farm-dock .dock-view-switch{flex-direction:row}.farm-dock .dock-view-switch button{padding:4px 7px}.farm-dock>a{flex-direction:column}.farm-bottom-bar{max-width:720px}
+}

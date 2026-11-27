@@ -1,0 +1,17 @@
+<section class="admin-welcome">
+ <div><span class="eyebrow">OUR LITTLE FARM OFFICE</span><h1>오늘도, 정성껏<br>농장을 돌봐요.</h1><p><%= user.name %>님, 반가워요.<br>장터에 도착한 주문과 농장 소식을 살펴보세요.</p><a class="button" href="/admin/products/new">＋ 새 상품 등록</a></div>
+ <div class="admin-welcome-window" aria-hidden="true"><img src="/assets/images/shop2d-v1/shop-<%= season.id %>.png" width="1536" height="1024" alt=""><span>우리 농장 관리실</span></div>
+</section>
+<div class="admin-section-heading"><div><span class="eyebrow green">TODAY'S FARM</span><h2>한눈에 보는 장터</h2></div><span>현재 등록된 내역 기준</span></div>
+<div class="stats admin-stats">
+ <% for(const [key,url,icon,label,note] of [['pending','/admin/orders','parcel','입금 확인 대기','입금 내역을 확인해주세요'],['shipping','/admin/orders','basket','발송 준비','정성껏 꾸러미를 준비해요'],['products','/admin/products','leaf','등록 상품','상품과 재고를 관리해요'],['alerts','/admin/notifications','book','알림 확인 필요','발송 결과를 살펴보세요']]){ %>
+ <a href="<%= url %>" class="admin-stat"><span class="admin-stat-icon"><%- include('farm-icon',{icon}) %></span><span><%= label %></span><strong><%= counts[key] %><small><%= key==='products'?'개':'건' %></small></strong><small><%= note %> <span aria-hidden="true">↗</span></small></a>
+ <% } %>
+</div>
+<div class="admin-section-heading"><div><span class="eyebrow green">A LITTLE CARE, EVERY DAY</span><h2>어떤 일을 해볼까요?</h2></div></div>
+<div class="admin-quick-grid">
+ <% for(const [url,icon,title,description] of [['/admin/products','basket','상품 진열하기','상품 정보부터 판매 옵션·재고까지'],['/admin/orders','parcel','꾸러미 보내기','입금 확인부터 고객에게 전달하기까지'],['/admin/characters','friends','친구들 돌보기','캐릭터의 인사말과 움직임 설정'],['/admin/promotions','book','농장 소식 전하기','손님에게 알릴 공지와 이벤트']]){ %>
+ <a class="panel admin-quick-card" href="<%= url %>"><span class="admin-quick-icon"><%- include('farm-icon',{icon}) %></span><div><h3><%= title %></h3><p><%= description %></p></div><b aria-hidden="true">→</b></a>
+ <% } %>
+</div>
+<details class="admin-readiness" <%= !orderReadiness.ready?'open':'' %>><summary>농장 운영 정보 확인 <span><%= orderReadiness.ready?'등록 정보 확인':'필수 정보 확인 필요' %></span></summary><%- include('operating-readiness') %><p><a href="/admin/settings">농장·입금 계좌·이용 안내 설정 →</a></p></details>

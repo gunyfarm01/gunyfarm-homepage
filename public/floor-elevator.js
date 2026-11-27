@@ -1,6 +1,7 @@
 // Change the room only while the doors are shut. Cancelling invalidates old work.
 export const FLOOR_EFFECT_KEY='guny-farm-floor-effect-v1';
-export const floorEffectsEnabled=(saved,reducedMotion)=>saved==='on'||(saved!=='off'&&!reducedMotion);
+// Motion reduction changes the animation style, not the visitor's on/off choice.
+export const floorEffectsEnabled=saved=>saved!=='off';
 
 export function createFloorElevator({onPhase=()=>{},onBusy=()=>{},schedule=setTimeout,unschedule=clearTimeout}={}){
  let active=null,timer;

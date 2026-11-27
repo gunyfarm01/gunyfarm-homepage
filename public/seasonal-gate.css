@@ -49,5 +49,12 @@
 .farm-arrival.is-entering[data-motion=full] .gate-leaf{transform:translateX(calc(var(--gate-side)*154%));transition:transform 1.5s cubic-bezier(.35,0,.25,1)}
 .farm-arrival.is-entering[data-motion=full] .arrival-gate-scene{transform:scale(1.65);opacity:0;transition:transform 3s cubic-bezier(.4,0,.2,1),opacity 1.4s 1.3s}
 .farm-arrival.is-entering[data-motion=gentle] .gate-leaf{transform:none;transition:none}
+.arrival-effect-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ced6b6;border-radius:12px;background:#e5eccf;color:#586d47;cursor:pointer}
+.arrival-effect-toggle[hidden]{display:none}.arrival-effect-toggle[aria-pressed=false]{background:#f1ecdf;color:#8a806a}
+@media(prefers-reduced-motion:reduce){
+ #floor-transition .gate-leaf,#floor-transition[data-phase] .gate-leaf{animation:none;transform:none}
+ #floor-transition[data-phase=closing]{animation:gate-surround-in .2s ease both}
+ #floor-transition[data-phase=opening]{animation:gate-surround-out .3s ease both}
+}
 @media(max-width:700px){.gate-plaque{font-size:clamp(18px,3.6cqw,29px)}.gate-trip{font-size:11px;gap:6px;padding:7px 12px}.farm-arrival .arrival-welcome{top:8%;left:30px;right:30px}.arrival-gate-scene .seasonal-gate{width:max(150vw,108dvh);top:56%}.farm-arrival .arrival-actions{bottom:6%}}
 @media(max-height:500px){#floor-transition .seasonal-gate{width:100%;max-width:760px}.farm-arrival .arrival-welcome{top:2%;left:8px;right:8px}.farm-arrival .arrival-welcome h2{font-size:18px}.farm-arrival .arrival-welcome h2 br{display:none}.farm-arrival .arrival-welcome p{display:none}.farm-arrival .arrival-actions{left:16px;right:16px;bottom:3%}.farm-arrival .arrival-actions p{display:none}.arrival-gate-scene .seasonal-gate{width:min(100vw,calc((100dvh - 100px)*1.5));top:50%}.gate-trip{bottom:calc(var(--gate-bottom) + 4px);padding:4px 12px;font-size:10px}}

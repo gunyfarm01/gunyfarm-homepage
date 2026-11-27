@@ -65,7 +65,7 @@ function syncEffect(){
  effectOn=floorEffectsEnabled(savedEffect,motion.matches);const toggle=$('#floor-effect-toggle');toggle.hidden=false;toggle.setAttribute('aria-pressed',String(effectOn));toggle.setAttribute('aria-label','층 이동 효과 '+(effectOn?'켜짐':'꺼짐'));toggle.querySelector('strong').textContent=effectOn?'켬':'끔';if(!effectOn)elevator.finish();
 }
 $('#floor-effect-toggle').addEventListener('click',()=>{savedEffect=effectOn?'off':'on';try{localStorage.setItem(FLOOR_EFFECT_KEY,savedEffect);}catch{}syncEffect();$('#floor-effect-feedback').textContent='층 이동 효과를 '+(effectOn?'켰어요.':'껐어요.');});
-window.addEventListener('storage',e=>{if(e.key===FLOOR_EFFECT_KEY){savedEffect=e.newValue;syncEffect();}});
+window.addEventListener('storage',e=>{if(e.key===FLOOR_EFFECT_KEY||e.key===null){savedEffect=e.newValue;syncEffect();}});
 function saveLocation(push=false){const url=new URL(location.href);url.searchParams.set('view',mode==='list'?'list':'3d');url.searchParams.set('page',String(floor));history[push?'pushState':'replaceState']({},'',url);}
 function updateFloorControls(){
  const floors=occupiedFloors(products),picker=$('#store-floor');picker.replaceChildren();
@@ -226,7 +226,7 @@ function setMode(next,push=false){
  $('#mode-3d').setAttribute('aria-pressed',String(mode==='shop'));$('#mode-list').setAttribute('aria-pressed',String(mode==='list'));
  if(mode==='shop'){sizeRoom(true);run();}else cancelAnimationFrame(animation);if(push)saveLocation(true);
 }
-$('#mode-3d').disabled=false;$('#mode-3d').addEventListener('click',()=>setMode('shop',true));$('#mode-list').addEventListener('click',()=>setMode('list',true));
+$('#mode-3d').disabled=false;$('#mode-3d').addEventListener('click',()=>{setMode('shop',true);maybeShowArrival();});$('#mode-list').addEventListener('click',()=>setMode('list',true));
 function readCatalog(refresh=false){
  elevator.cancel();products=readProducts();characters=characterSettings(data().characters);guest.settings(JSON.parse(data().dadJokes||'null'),JSON.parse(data().dadJokeEvent||'null'),elapsed);news.settings(characters);floor=resolveFloor(products,new URL(location.href).searchParams.get('page')||1);renderRoom();setMode(new URL(location.href).searchParams.get('view')==='list'?'list':'shop');if(refresh)status.textContent='관리자가 저장한 최신 상품과 재고를 반영했어요.';
 }
@@ -236,11 +236,22 @@ async function refreshNews(){if(document.hidden)return;try{const response=await 
 let newsTimer=setInterval(refreshNews,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){elevator.finish();cancelAnimationFrame(animation);}else{refreshNews();run();}});
 
-const arrival=$('#farm-arrival');let arrivalTimer;
+const arrival=$('#farm-arrival'),arrivalToggle=$('#arrival-effect-toggle');
+const ARRIVAL_EFFECT_KEY='guny-farm-arrival-effect-v1',ARRIVAL_VISIT_KEY='guny-farm-arrival-seen-v1';
+let arrivalTimer,savedArrival,arrivalSeen=false;
+try{savedArrival=localStorage.getItem(ARRIVAL_EFFECT_KEY);}catch{}
+try{arrivalSeen=sessionStorage.getItem(ARRIVAL_VISIT_KEY)==='yes';}catch{}
+function syncArrivalEffect(){
+ const enabled=savedArrival!=='off';arrivalToggle.hidden=false;arrivalToggle.setAttribute('aria-pressed',String(enabled));arrivalToggle.setAttribute('aria-label','입장 효과 '+(enabled?'켜짐':'꺼짐'));arrivalToggle.querySelector('strong').textContent=enabled?'켬':'끔';
+ if(!enabled&&arrival.open)finishArrival();
+}
+arrivalToggle.addEventListener('click',()=>{savedArrival=savedArrival==='off'?'on':'off';try{localStorage.setItem(ARRIVAL_EFFECT_KEY,savedArrival);}catch{}syncArrivalEffect();status.textContent='입장 효과를 '+(savedArrival==='off'?'껐어요.':'켰어요.');});
+window.addEventListener('storage',e=>{if(e.key===ARRIVAL_EFFECT_KEY||e.key===null){savedArrival=e.newValue;syncArrivalEffect();}});
+function maybeShowArrival(){if(savedArrival!=='off'&&mode==='shop'&&(!arrivalSeen||stage.dataset.arrival==='true'))showArrival();}
 function finishArrival(){clearTimeout(arrivalTimer);arrival.close();arrival.classList.remove('is-entering');stage.classList.remove('is-arriving');viewport.focus({preventScroll:true});}
 function beginArrival(){if(!arrival.open||arrival.classList.contains('is-entering'))return;clearTimeout(arrivalTimer);arrival.dataset.motion=motion.matches?'gentle':'full';arrival.classList.add('is-entering');$('#arrival-enter').disabled=true;$('#arrival-skip').focus({preventScroll:true});arrivalTimer=setTimeout(finishArrival,motion.matches?900:3250);}
-function showArrival(){document.querySelectorAll('.farm-dialog[open]').forEach(d=>d.close());closeProduct();setMode('shop');arrival.classList.remove('is-entering');stage.classList.add('is-arriving');$('#arrival-enter').disabled=false;arrival.showModal();$('#arrival-enter').focus({preventScroll:true});clearTimeout(arrivalTimer);arrivalTimer=setTimeout(beginArrival,1800);}
+function showArrival(){arrivalSeen=true;stage.dataset.arrival='false';try{sessionStorage.setItem(ARRIVAL_VISIT_KEY,'yes');}catch{}document.querySelectorAll('.farm-dialog[open]').forEach(d=>d.close());closeProduct();setMode('shop');arrival.classList.remove('is-entering');stage.classList.add('is-arriving');$('#arrival-enter').disabled=false;arrival.showModal();$('#arrival-enter').focus({preventScroll:true});clearTimeout(arrivalTimer);arrivalTimer=setTimeout(beginArrival,1800);}
 $('#arrival-enter').addEventListener('click',beginArrival);$('#arrival-skip').addEventListener('click',finishArrival);arrival.addEventListener('cancel',e=>{e.preventDefault();finishArrival();});$('#replay-arrival').hidden=false;$('#replay-arrival').addEventListener('click',showArrival);document.querySelectorAll('[data-replay-arrival]').forEach(b=>b.addEventListener('click',showArrival));
 window.addEventListener('pagehide',()=>{elevator.cancel();clearInterval(newsTimer);clearTimeout(arrivalTimer);cancelAnimationFrame(animation);if(arrival.open)finishArrival();});window.addEventListener('pageshow',e=>{if(e.persisted){clearInterval(newsTimer);newsTimer=setInterval(refreshNews,60000);refreshNews();run();}});
-syncEffect();applySeason();renderRoom();updateMotion();setMode(new URL(location.href).searchParams.get('view')==='list'?'list':'shop');news.refresh();
-if(stage.dataset.arrival==='true')showArrival();
+syncEffect();syncArrivalEffect();applySeason();renderRoom();updateMotion();setMode(new URL(location.href).searchParams.get('view')==='list'?'list':'shop');news.refresh();
+maybeShowArrival();

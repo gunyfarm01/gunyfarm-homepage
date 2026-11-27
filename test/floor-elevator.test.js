@@ -29,7 +29,11 @@ test('rapid repeated floor selection does not queue extra trips',()=>{
 test('cancelled timer cannot affect a later trip',()=>{
  const r=rig({leaveCancelledTimers:true});let destination=1;r.elevator.start({from:1,to:2,commit:()=>destination=2});r.tick(200);r.elevator.cancel();r.elevator.start({from:1,to:3,commit:()=>destination=3});r.tick(220);assert.equal(destination,1);r.tick(200);assert.equal(destination,3);r.tick(1000);assert.equal(r.elevator.busy,false);
 });
-test('system motion preference is default, explicit saved choice wins',()=>{
- assert.equal(floorEffectsEnabled(null,false),true);assert.equal(floorEffectsEnabled(null,true),false);
- assert.equal(floorEffectsEnabled('off',false),false);assert.equal(floorEffectsEnabled('on',true),true);assert.equal(floorEffectsEnabled('invalid',true),false);
+test('effects default to on; an explicit saved off choice survives either system motion setting',()=>{
+ for(const reducedMotion of [false,true]){
+  assert.equal(floorEffectsEnabled(null,reducedMotion),true);
+  assert.equal(floorEffectsEnabled('off',reducedMotion),false);
+  assert.equal(floorEffectsEnabled('on',reducedMotion),true);
+  assert.equal(floorEffectsEnabled('invalid',reducedMotion),true);
+ }
 });

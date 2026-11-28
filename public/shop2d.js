@@ -12,6 +12,7 @@ import {placeProductBubble} from './product-bubble.js';
 import {createFarmWeatherCard} from './farm-weather-card.js';
 import {createDadJokeGuest} from './dad-joke-guest.js';
 import {companionPosition} from './dad-jokes.js';
+import {ARRIVAL_TIMINGS,ARRIVAL_SOUND_KEY,createArrivalSound} from './arrival-effects.js';
 
 const $=s=>document.querySelector(s),el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const host=$('#three-experience'),stage=$('#scene-stage'),list=$('#stall-list'),viewport=$('#shop2d-viewport'),world=$('#shop2d-world'),frame=$('#shop2d-frame'),backdrop=$('#shop2d-backdrop'),pop=$('#product-popover'),status=$('#scene-status');
@@ -240,6 +241,19 @@ let newsTimer=setInterval(refreshNews,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){elevator.finish();cancelAnimationFrame(animation);}else{refreshNews();run();}});
 
 const arrival=$('#farm-arrival'),arrivalToggle=$('#arrival-effect-toggle');
+for(const [phase,ms]of Object.entries(ARRIVAL_TIMINGS))arrival.style.setProperty('--arrival-'+phase+'-duration',ms+'ms');
+let savedArrivalSound;try{savedArrivalSound=localStorage.getItem(ARRIVAL_SOUND_KEY);}catch{}
+const arrivalSound=createArrivalSound({audio:$('#farm-arrival-audio'),saved:savedArrivalSound,
+ remember:value=>{try{localStorage.setItem(ARRIVAL_SOUND_KEY,value);}catch{}},
+ onState(enabled){for(const button of document.querySelectorAll('[data-arrival-sound-toggle]')){button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label','입장음 '+(enabled?'켜짐':'꺼짐'));button.textContent=(enabled?'♪':'♩')+' 입장음 '+(enabled?'켬':'끔');}$('#arrival-status').textContent=enabled?'버튼을 누르면 입장음과 함께 문이 열려요.':'문 너머, 작은 농장 세상으로.';}
+});
+document.querySelectorAll('[data-arrival-sound-toggle]').forEach(button=>button.addEventListener('click',()=>{
+ arrivalSound.setEnabled(!arrivalSound.enabled);
+ if(arrivalSound.enabled&&arrival.open&&arrival.classList.contains('is-entering'))arrivalSound.start();
+}));
+document.addEventListener('click',event=>arrivalSound.retry(event));
+document.addEventListener('keydown',event=>arrivalSound.retry(event));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)arrivalSound.stop();});
 const ARRIVAL_EFFECT_KEY='guny-farm-arrival-effect-v1',ARRIVAL_VISIT_KEY='guny-farm-arrival-seen-v1';
 let arrivalTimer,savedArrival,arrivalSeen=false;
 try{savedArrival=localStorage.getItem(ARRIVAL_EFFECT_KEY);}catch{}
@@ -251,9 +265,14 @@ function syncArrivalEffect(){
 arrivalToggle.addEventListener('click',()=>{savedArrival=savedArrival==='off'?'on':'off';try{localStorage.setItem(ARRIVAL_EFFECT_KEY,savedArrival);}catch{}syncArrivalEffect();status.textContent='입장 효과를 '+(savedArrival==='off'?'껐어요.':'켰어요.');});
 window.addEventListener('storage',e=>{if(e.key===ARRIVAL_EFFECT_KEY||e.key===null){savedArrival=e.newValue;syncArrivalEffect();}});
 function maybeShowArrival(){if(savedArrival!=='off'&&mode==='shop'&&(!arrivalSeen||stage.dataset.arrival==='true'))showArrival();}
-function finishArrival(){clearTimeout(arrivalTimer);arrival.close();arrival.classList.remove('is-entering');stage.classList.remove('is-arriving');viewport.focus({preventScroll:true});}
-function beginArrival(){if(!arrival.open||arrival.classList.contains('is-entering'))return;clearTimeout(arrivalTimer);arrival.dataset.motion=motion.matches?'gentle':'full';arrival.classList.add('is-entering');$('#arrival-enter').disabled=true;$('#arrival-skip').focus({preventScroll:true});arrivalTimer=setTimeout(finishArrival,motion.matches?900:3250);}
-function showArrival(){arrivalSeen=true;stage.dataset.arrival='false';try{sessionStorage.setItem(ARRIVAL_VISIT_KEY,'yes');}catch{}document.querySelectorAll('.farm-dialog[open]').forEach(d=>d.close());closeProduct();setMode('shop');arrival.classList.remove('is-entering');stage.classList.add('is-arriving');$('#arrival-enter').disabled=false;arrival.showModal();$('#arrival-enter').focus({preventScroll:true});clearTimeout(arrivalTimer);arrivalTimer=setTimeout(beginArrival,1800);}
+function finishArrival(){clearTimeout(arrivalTimer);arrivalSound.stop();arrival.close();arrival.classList.remove('is-entering');delete arrival.dataset.phase;stage.classList.remove('is-arriving');viewport.focus({preventScroll:true});}
+function beginArrival(){
+ if(!arrival.open||arrival.classList.contains('is-entering'))return;
+ clearTimeout(arrivalTimer);arrival.dataset.motion='doors';arrival.dataset.phase='opening';arrival.classList.add('is-entering');
+ arrivalSound.start();$('#arrival-enter').disabled=true;$('#arrival-skip').focus({preventScroll:true});
+ arrivalTimer=setTimeout(()=>{arrival.dataset.phase='revealing';arrivalTimer=setTimeout(finishArrival,ARRIVAL_TIMINGS.revealing);},ARRIVAL_TIMINGS.opening);
+}
+function showArrival(){arrivalSound.stop();arrivalSeen=true;stage.dataset.arrival='false';try{sessionStorage.setItem(ARRIVAL_VISIT_KEY,'yes');}catch{}document.querySelectorAll('.farm-dialog[open]').forEach(d=>d.close());closeProduct();setMode('shop');arrival.classList.remove('is-entering');delete arrival.dataset.phase;stage.classList.add('is-arriving');$('#arrival-enter').disabled=false;arrival.showModal();$('#arrival-enter').focus({preventScroll:true});clearTimeout(arrivalTimer);arrivalTimer=setTimeout(beginArrival,ARRIVAL_TIMINGS.waiting);}
 $('#arrival-enter').addEventListener('click',beginArrival);$('#arrival-skip').addEventListener('click',finishArrival);arrival.addEventListener('cancel',e=>{e.preventDefault();finishArrival();});$('#replay-arrival').hidden=false;$('#replay-arrival').addEventListener('click',showArrival);document.querySelectorAll('[data-replay-arrival]').forEach(b=>b.addEventListener('click',showArrival));
 window.addEventListener('pagehide',()=>{elevator.cancel();clearInterval(newsTimer);clearTimeout(arrivalTimer);cancelAnimationFrame(animation);if(arrival.open)finishArrival();});window.addEventListener('pageshow',e=>{if(e.persisted){clearInterval(newsTimer);newsTimer=setInterval(refreshNews,60000);refreshNews();run();}});
 syncEffect();syncArrivalEffect();applySeason();renderRoom();updateMotion();

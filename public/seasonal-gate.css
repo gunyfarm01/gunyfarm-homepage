@@ -44,9 +44,15 @@
 .farm-arrival .arrival-actions p{display:inline-block;padding:6px 16px;border-radius:16px;background:#694222cc;text-shadow:none}
 .farm-arrival #arrival-enter{display:block;margin:auto;background:linear-gradient(#fff5d8,#f2d59d);color:#684425;border-color:#fff4d3;box-shadow:0 5px 0 #8b5835,0 8px 18px #5d351b40}
 .farm-arrival #arrival-skip{top:12px;right:12px;background:#fff3ddeb;color:#765132}
-.farm-arrival.is-entering[data-motion=full] .gate-leaf{transform:translateX(calc(var(--gate-side)*154%));transition:transform 1.5s cubic-bezier(.35,0,.25,1)}
-.farm-arrival.is-entering[data-motion=full] .arrival-gate-scene{transform:scale(1.65);opacity:0;transition:transform 3s cubic-bezier(.4,0,.2,1),opacity 1.4s 1.3s}
-.farm-arrival.is-entering[data-motion=gentle] .gate-leaf{transform:none;transition:none}
+.arrival-gate-scene .seasonal-gate:before{content:'';position:absolute;inset:0;box-shadow:0 0 0 100vmax #ead2ad}
+.farm-arrival.is-entering[data-motion=doors] .gate-leaf{animation:painted-gate-open var(--arrival-opening-duration,1500ms) cubic-bezier(.35,0,.25,1) both}
+.farm-arrival.is-entering[data-motion=doors] :is(.arrival-landscape,.arrival-shade,.gate-glow){visibility:hidden}
+.farm-arrival.is-entering[data-motion=doors] :is(.arrival-welcome,.arrival-actions){animation:gate-surround-out .2s ease both}
+.farm-arrival.is-entering[data-phase=revealing]{animation:gate-surround-out var(--arrival-revealing-duration,420ms) ease both}
+[data-arrival-sound-toggle]{min-height:44px;padding:7px 14px;border:1px solid #d1b382;border-radius:18px;background:#fff3df;color:#765132;cursor:pointer;font-size:12px}
+[data-arrival-sound-toggle][aria-pressed=false]{background:#ece7dc;color:#827969}
+#farm-arrival>[data-arrival-sound-toggle]{position:absolute;z-index:9;left:12px;top:12px}
+@media(max-width:700px){#farm-arrival .arrival-welcome{top:10%}}
 .arrival-effect-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ced6b6;border-radius:12px;background:#e5eccf;color:#586d47;cursor:pointer}
 .arrival-effect-toggle[hidden]{display:none}.arrival-effect-toggle[aria-pressed=false]{background:#f1ecdf;color:#8a806a}
 /* The explicit floor-effect switch keeps the door action available even with

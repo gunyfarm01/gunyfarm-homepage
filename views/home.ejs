@@ -131,6 +131,7 @@
     <div class="music-play-mode"><button type="button" data-music-shuffle aria-pressed="true">⇄ <span data-music-shuffle-label>랜덤 재생</span></button><span data-music-mode-description>10곡을 골고루 섞어 들려드려요</span></div>
     <p class="music-feedback" data-music-feedback role="status">입장하면 작은 소리로 음악을 시작해요. 언제든 끌 수 있어요.</p>
     <label class="music-volume-label" for="farm-music-volume">음량 <output id="farm-music-volume-value" for="farm-music-volume">20%</output></label><input id="farm-music-volume" type="range" min="0" max="100" step="1" value="20" aria-label="배경음악 음량">
+    <p><button type="button" data-arrival-sound-toggle aria-pressed="true" aria-label="입장음 켜짐">♪ 입장음 켬</button></p>
     <div class="music-list-heading"><h3>농장의 힐링 음악</h3><span>10곡 · 눌러서 바로 듣기</span></div><ol class="music-playlist" aria-label="배경음악 10곡" data-music-playlist></ol>
     <details class="music-credit"><summary>음악 출처 · Kevin MacLeod · CC BY 4.0</summary><p>“<span data-music-credit-title>Dream Culture</span>” — Kevin MacLeod (incompetech.com)<br><a data-music-source href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046" target="_blank" rel="noopener noreferrer">현재 곡 원본 ↗</a> · <a href="/assets/audio/LICENSE.txt" target="_blank" rel="noopener noreferrer">전체 10곡 출처</a></p><p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons: By Attribution 4.0</a><br>원곡을 사용하며 재생 음량을 부드럽게 조절합니다.</p></details>
    </div>
@@ -158,12 +159,14 @@
   </dialog>
  </div>
  <dialog id="farm-arrival" class="farm-arrival" aria-labelledby="arrival-title">
+  <button type="button" data-arrival-sound-toggle aria-pressed="true" aria-label="입장음 켜짐">♪ 입장음 켬</button>
   <div class="arrival-landscape" aria-hidden="true"></div><div class="arrival-shade" aria-hidden="true"></div>
   <div class="arrival-welcome"><span class="arrival-location">GUNY FARM · 과수원 길</span><h2 id="arrival-title"><%= user ? user.name+'님,' : '어서 오세요,' %><br>농장에 도착했어요.</h2><p>오늘의 수확을 만나러 매장으로 들어가요.</p></div>
   <div class="arrival-gate-scene"><%- include('seasonal-gate',{gateKind:'arrival'}) %></div>
   <div class="arrival-motes" aria-hidden="true"><% for(let i=0;i<16;i++){ %><span></span><% } %></div><div class="arrival-light" aria-hidden="true"></div>
-  <div class="arrival-actions"><p id="arrival-status" role="status">문 너머, 작은 농장 세상으로.</p><button type="button" id="arrival-enter">매장으로 들어가기 <span aria-hidden="true">→</span></button></div><button type="button" id="arrival-skip">바로 입장</button>
+  <div class="arrival-actions"><p id="arrival-status" role="status">버튼을 누르면 입장음과 함께 문이 열려요.</p><button type="button" id="arrival-enter">매장으로 들어가기 <span aria-hidden="true">→</span></button></div><button type="button" id="arrival-skip">바로 입장</button>
   <p class="arrival-preparing" role="status">매장을 준비하고 있어요…</p>
  </dialog>
+ <audio id="farm-arrival-audio" src="/assets/audio/farm-arrival-chime.wav" preload="auto" hidden></audio>
  <noscript><p class="farm-noscript">상품목록에서 바로 주문할 수 있습니다. 검색과 분류도 이용할 수 있어요.</p></noscript>
 </section><script type="module" src="/assets/product-inquiry.js"></script><script type="module" src="/assets/shop2d.js"></script><script type="module" src="/assets/farm-music.js"></script>

@@ -2,7 +2,7 @@
 html:is([data-shop-start=arrival],[data-shop-start=loading]) #scene-stage{visibility:hidden;pointer-events:none}
 /* Paint the actual closed entrance while the shop module and artwork load. */
 html[data-shop-start=arrival] #farm-arrival:not([open]){display:block;z-index:1000;pointer-events:none}
-html[data-shop-start=arrival] #farm-arrival .arrival-actions,html[data-shop-start=arrival] #farm-arrival #arrival-skip{visibility:hidden}
+html[data-shop-start=arrival] #farm-arrival .arrival-actions,html[data-shop-start=arrival] #farm-arrival #arrival-skip,html[data-shop-start=arrival] #farm-arrival [data-arrival-sound-toggle]{visibility:hidden}
 .arrival-preparing{display:none;position:absolute;z-index:9;bottom:5%;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:9px 20px;border:1px solid #f5dca8;border-radius:22px;background:#fff5df;color:#765132;text-align:center;font-size:14px}
 html[data-shop-start=arrival] .arrival-preparing{display:block}
 #shop-startup{display:none}

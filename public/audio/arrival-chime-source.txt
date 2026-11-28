@@ -1,0 +1,8 @@
+Guny Farm entrance chime
+
+File: farm-arrival-chime.wav
+Duration: 1.85 seconds
+Original synthesized three-note bell created for this site.
+No third-party recordings, samples or music are used.
+Reproducible source: scripts/create-arrival-chime.js in the site repository.
+This sound is separate from the ten licensed background-music tracks.

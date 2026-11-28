@@ -12,8 +12,8 @@ export const shopSlots=[
  [145,555,164],[1390,555,164],[240,462,150],[1230,462,150],
  [514,672,158],[684,672,158],[854,672,158],[1024,672,158],
  // Leave room for each wall item's caption before the next row or counter.
- [530,202,100],[1005,202,100],[530,326,100],[1005,326,100],[280,245,100]
-].map(([x,y,width],id)=>({id,x,y,width,wall:id>=11,labelAbove:id===5||id===6,label:slotLabels[id],code:(id>=11?'W':'S')+String(id>=11?id-10:id+1).padStart(2,'0')}));
+ [550,198,144],[985,198,144],[550,364,144],[985,364,144],[280,245,144]
+].map(([x,y,width],id)=>({id,x,y,width,artHeight:id>=11?104:90,wall:id>=11,labelAbove:id===5||id===6,label:slotLabels[id],code:(id>=11?'W':'S')+String(id>=11?id-10:id+1).padStart(2,'0')}));
 export const occupiedFloors=products=>[...new Set(products.map(p=>Number(p.display_page)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
 export function resolveFloor(products,requested=1){const floors=occupiedFloors(products);return floors.find(f=>f>=Number(requested))??floors.at(-1)??1;}
 export function floorProducts(products,floor){return products.filter(p=>Number(p.display_page)===floor&&shopSlots[p.display_slot]);}

@@ -130,6 +130,7 @@ function renderRoom(){
   const slot=shopSlots[p.display_slot],button=el('button',undefined,'shop2d-product');button.type='button';button.dataset.productId=String(p.id);button.dataset.model=p.model;button.dataset.placement=slot.wall?'wall':'counter';
   button.style.left=slot.x+'px';button.style.top=slot.y+'px';button.style.width=slot.width+'px';button.classList.toggle('is-hanging',slot.wall);button.classList.toggle('has-label-above',slot.labelAbove);button.setAttribute('aria-label',p.name+' · '+money(p.price)+(p.stock===0?' · 품절':'')+' · 상품 보기');button.setAttribute('aria-pressed','false');
   const art=el('span',undefined,'shop2d-product-art');
+  art.style.height=slot.artHeight+'px';
   productPicture(art,p,slot.wall);
   const tag=el('span',undefined,'shop2d-product-tag');tag.append(el('strong',p.name),el('small',p.stock===0?'품절 · 상세보기':money(p.price)+'부터'));
   button.append(art,tag);button.addEventListener('click',()=>openProduct(p,button));shelf.append(button);

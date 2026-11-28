@@ -12,8 +12,9 @@ export function config(overrides={}) {
  external:process.env.ALLOW_EXTERNAL_CALLS==='true', kmaAuthKey:process.env.KMA_AUTH_KEY||'', ...overrides};
  c.preview=c.mode==='preview';
  if(c.preview){
-  // Preview is opt-in and never opens DATA_DIR or a production MongoDB connection.
-  if(c.databaseProvider!=='sqlite'||c.ai!=='mock'||c.sms!=='mock'||c.external||c.epostEnabled)throw new ConfigurationError('테스트 모드는 SQLite, mock AI·문자, ALLOW_EXTERNAL_CALLS=false, EPOST_TRACKING_ENABLED=false가 필요합니다.');
+  // Preview stays opt-in and isolates test records from the production DB name.
+  if(c.ai!=='mock'||c.sms!=='mock'||c.external||c.epostEnabled)throw new ConfigurationError('테스트 모드는 mock AI·문자, ALLOW_EXTERNAL_CALLS=false, EPOST_TRACKING_ENABLED=false가 필요합니다.');
+  if(c.databaseProvider==='mongodb'&&!/^[A-Za-z0-9_-]+_preview$/.test(c.mongodbDatabase))throw new ConfigurationError('Atlas 테스트 모드는 MONGODB_DATABASE를 gunyfarm_preview처럼 _preview로 끝나는 별도 DB 이름으로 지정해주세요.');
   c.mode='demo';c.dataDir=path.resolve(overrides.previewDataDir||path.join(os.tmpdir(),'gunyfarm-preview'));
   c.kmaAuthKey='';c.epostKey='';c.credentialsKey='';
  }

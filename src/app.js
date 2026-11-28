@@ -35,7 +35,7 @@ import {randomUUID} from 'node:crypto';
 import {z,ZodError} from 'zod';
 import {config} from './config.js';
 import {openDb} from './db.js';
-import {csrf,auth,admin,signup,shippingAddress,hashPassword,verifyPassword,fail,productInput,text,money,password,phone} from './security.js';
+import {csrf,auth,admin,signup,shippingAddress,hashPassword,verifyPassword,fail,productInput,text,money,password,phone,loginId} from './security.js';
 import {placeOrder,changeOrder,generateDraft,dispatch} from './services.js';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export function createApp(overrides={}){
@@ -129,11 +129,11 @@ export function createApp(overrides={}){
  }
  });
  app.post('/login',limiter,async(req,res)=>{
- const v=z.object({phone,password}).parse(req.body);
- const u=(await data.one('users',{phone:v.phone}));
+ const v=z.object({phone:loginId,password}).parse(req.body);
+ const u=(await data.one('users',{phone:v.phone,...(v.phone==='admin'?{role:'admin'}:{})}));
  const dummy='00000000000000000000000000000000:'+ '00'.repeat(64);
  const valid=await verifyPassword(v.password,u?.hash||dummy);
- if(!u||!valid)throw fail('휴대폰 번호 또는 비밀번호를 확인해주세요.',401);
+ if(!u||!valid)throw fail('아이디 또는 비밀번호를 확인해주세요.',401);
  const returnTo=req.session.returnTo,cart=req.session.cart;
  await new Promise((resolve,reject)=>req.session.regenerate(e=>e?reject(e):resolve()));
  req.session.cart=cart||[];

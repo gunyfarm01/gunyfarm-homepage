@@ -5,6 +5,9 @@ const scrypt=promisify(rawScrypt);
 export async function hashPassword(p){const salt=randomBytes(16).toString('hex');return salt+':'+(await scrypt(p,salt,64)).toString('hex');}
 export async function verifyPassword(p,hash){const [salt,key]=hash.split(':');const b=await scrypt(p,salt,64);return timingSafeEqual(b,Buffer.from(key,'hex'));}
 export const phone=z.string().regex(/^01[016789]\d{7,8}$/,'휴대폰 번호를 숫자만 입력해주세요.');
+// The reserved non-phone identity is available only to administrator accounts.
+// Customer signup, recovery and delivery still require a real phone format.
+export const loginId=z.union([phone,z.literal('admin')]);
 export const password=z.string().min(10,'비밀번호는 10자 이상 입력해주세요.').max(128);
 export const text=(min,max)=>z.string().trim().min(min).max(max);
 export const money=z.coerce.number().int().min(0).max(10000000);

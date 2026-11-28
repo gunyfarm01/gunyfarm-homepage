@@ -5,11 +5,11 @@ import {config} from '../src/config.js';
 import {openDb} from '../src/db.js';
 import {repository} from '../src/storage/repository.js';
 import {connectMongo} from '../src/storage/mongodb.js';
-import {phone,password,text,hashPassword} from '../src/security.js';
+import {loginId,password,text,hashPassword} from '../src/security.js';
 const rl=createInterface({input:stdin,output:stdout});
 let data;
 try{
- const number=phone.parse(await rl.question('관리자 휴대폰 번호 (숫자만): '));
+ const number=loginId.parse(await rl.question('관리자 아이디 (admin 또는 휴대폰 번호): '));
  const name=text(2,40).parse(await rl.question('관리자 이름: '));
  // Avoid passwords in arguments, environment files, logs, or shell history.
  stdout.write('관리자 비밀번호 (10자 이상, 입력 숨김): ');

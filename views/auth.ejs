@@ -1,13 +1,13 @@
 <% const joining=kind==='signup', values=joining?form:{}; %>
 <section class="auth-panel <%= joining?'signup-panel':'' %>">
  <span class="eyebrow green">WELCOME TO OUR FARM</span><h1><%= joining?'농장 가족이 되어주세요':'다시 만나 반가워요' %></h1>
- <p><%= joining?'회원 정보와 기본 배송지를 등록해두면 다음 주문이 편해져요.':'휴대폰 번호와 비밀번호로 시작하세요.' %></p>
+ <p><%= joining?'회원 정보와 기본 배송지를 등록해두면 다음 주문이 편해져요.':'가입한 휴대폰 번호 또는 관리자 아이디로 로그인하세요.' %></p>
  <% if(!joining&&passwordChanged){ %><p class="notice" role="status">비밀번호를 변경했습니다. 새 비밀번호로 로그인해주세요.</p><% } %>
  <% if(joining&&formError){ %><p class="notice error-text" role="alert"><%= formError %> 비밀번호와 동의 항목을 다시 확인해주세요.</p><% } %>
  <form action="/<%= kind %>" method="post" <%- joining?'':'data-login-form' %>>
   <input type="hidden" name="_csrf" value="<%= csrf %>">
   <% if(joining){ %><input type="hidden" name="privacy_version" value="<%= policyDocs.privacy.version %>"><input type="hidden" name="terms_version" value="<%= policyDocs.terms.version %>"><h2>01 · 회원 정보</h2><label>이름<input name="name" value="<%= values.name||'' %>" autocomplete="name" minlength="2" maxlength="40" required></label><% } %>
-  <label><%= joining?'휴대폰 번호':'아이디 · 휴대폰 번호' %><input name="phone" value="<%= values.phone||'' %>" type="tel" inputmode="numeric" autocomplete="<%= joining?'tel':'username' %>" placeholder="01012345678" pattern="01[016789][0-9]{7,8}" required></label>
+  <label><%= joining?'휴대폰 번호':'아이디 · 휴대폰 번호' %><input name="phone" value="<%= values.phone||'' %>" type="<%= joining?'tel':'text' %>" <%- joining?'inputmode="numeric" pattern="01[016789][0-9]{7,8}"':'autocapitalize="none" spellcheck="false"' %> autocomplete="<%= joining?'tel':'username' %>" placeholder="<%= joining?'01012345678':'휴대폰 번호 또는 관리자 아이디' %>" maxlength="32" required></label>
   <label>비밀번호<input name="password" type="password" autocomplete="<%= joining?'new-password':'current-password' %>" minlength="10" maxlength="128" aria-describedby="password-help" required></label><p id="password-help" class="muted">10자 이상. 다른 사이트와 다른 비밀번호를 사용해주세요.</p>
   <% if(joining){ %>
    <p class="muted">휴대폰 번호는 로그인에 사용합니다. 번호 소유 확인은 현재 제공하지 않으니 정확하게 입력해주세요.</p>

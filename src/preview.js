@@ -1,5 +1,6 @@
 import {layoutProducts} from '../public/placement.js';
 import {ConfigurationError} from './config.js';
+import {hashPassword,password} from './security.js';
 
 const catalog=[
  ['자두','plum'],['백도 복숭아','peach'],['신비 복숭아','sinbi_peach'],['천도 복숭아','nectarine'],
@@ -16,7 +17,7 @@ async function seedPreviewWeather(data){
 }
 
 export async function seedPreview(data){
- if(data.kind!=='sqlite')throw new ConfigurationError('테스트 상품은 임시 SQLite에만 생성할 수 있습니다.');
+ if(!['sqlite','mongodb'].includes(data.kind))throw new ConfigurationError('지원하지 않는 테스트 저장소입니다.');
  if(await data.one('settings',{key:'preview_seed_v1'})){await seedPreviewWeather(data);return;}
  if(await data.count('products')||await data.count('users')||await data.count('orders'))throw new ConfigurationError('테스트 전용 저장소에 기존 데이터가 있어 자동 초기화를 중단했습니다. 기존 파일을 삭제하거나 덮어쓰지 않습니다.');
  await data.transaction(async()=>{
@@ -27,5 +28,19 @@ export async function seedPreview(data){
   }
   for(const [key,value] of Object.entries({farm_name:'천등산 건이네 농원 · 테스트',bank:'테스트용 · 입금하지 마세요',account:'실제 계좌 없음',holder:'테스트 농장',preview_seed_v1:'complete'}))await data.upsert('settings',{key},{key,value});
   await seedPreviewWeather(data);
+ });
+}
+
+export async function seedPreviewAdmin(data,secret){
+ // Only create an absent account. Never reset a password or promote a customer.
+ if(!secret)return;
+ password.parse(secret);
+ await data.transaction(async()=>{
+  const existing=await data.one('users',{phone:'admin'});
+  if(existing){
+   if(existing.role!=='admin')throw new ConfigurationError('admin 아이디가 이미 사용 중이라 관리자 자동 생성을 중단했습니다.');
+   return;
+  }
+  await data.insert('users',{phone:'admin',name:'농장 관리자',hash:await hashPassword(secret),role:'admin'});
  });
 }

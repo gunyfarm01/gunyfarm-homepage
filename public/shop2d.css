@@ -37,13 +37,23 @@
 .farm-home .shop2d-product.has-label-above .shop2d-product-tag{top:0}
 .shop2d-product:hover .shop2d-product-art,.shop2d-product[aria-pressed=true] .shop2d-product-art{filter:drop-shadow(0 0 8px #fff6b7)}
 .shop2d-product:focus-visible{outline:4px solid #fff5a9;outline-offset:4px}.shop2d-product[aria-pressed=true] .shop2d-product-tag{background:#fff3bc;border-color:#617d42}
-.farm-home #scene-stage #customer-board-link,.farm-home #scene-stage #checkout-counter-link{position:absolute;inset:auto;display:block;transform:translate(-50%,-50%);width:270px;height:185px;border:0;border-radius:25px;background:transparent;box-shadow:none;padding:0;z-index:3;opacity:1;pointer-events:auto;color:#74613c;font-size:24px}
-.farm-home #scene-stage #checkout-counter-link{left:182px;top:784px}
-.farm-home #scene-stage #customer-board-link{left:1362px;top:779.5px;width:270px;height:90px}
-.farm-home #scene-stage #checkout-counter-link .cashier-sign,.shop2d-sign{position:absolute;left:50%;top:-51px;transform:translateX(-50%);width:max-content;max-width:none;display:flex;align-items:center;gap:9px;padding:9px 19px;border:3px solid #f5dca3;border-radius:15px;background:linear-gradient(#fff8df,#eddbab);box-shadow:0 5px 0 #91714365,0 8px 10px #76512b30;color:#695c38;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:1px;text-shadow:0 1px #fff5d7;animation:shop-sign-float 4s ease-in-out infinite}
-.shop2d-sign svg{width:32px;height:32px}.shop2d-sign:after,.cashier-sign:after{content:"";position:absolute;top:100%;left:50%;width:0;height:0;border:8px solid transparent;border-top-color:#ead4a2}
-.farm-home #scene-stage #customer-board-link:after,.farm-home #scene-stage #checkout-counter-link:after{content:none}
-.farm-home #scene-stage #customer-board-link:focus-visible,.farm-home #scene-stage #checkout-counter-link:focus-visible{outline:5px solid #ffe2a1;outline-offset:4px;background:#fff5cb20}
+/* Fixed furniture plaques leave the till, open book and hosts unobstructed. */
+.farm-home #scene-stage :is(#customer-board-link,#product-inquiry-link,#checkout-counter-link){position:absolute;inset:auto;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);min-width:0;min-height:72px;border:0;border-radius:9px;background:transparent;box-shadow:none;padding:0;z-index:3;opacity:1;pointer-events:auto;animation:none;cursor:pointer}
+.farm-home #scene-stage #checkout-counter-link{left:224px;top:816px;width:198px;height:78px}
+.farm-home #scene-stage #customer-board-link{left:1358px;top:833px;width:232px;height:72px}
+.farm-home #scene-stage #product-inquiry-link{left:1358px;top:905px;width:232px;height:72px}
+/* The illustrated register and open book remain clickable as well as their plaques. */
+.farm-home #scene-stage #checkout-counter-link:before{content:"";position:absolute;left:-35px;top:-135px;width:185px;height:135px}
+.farm-home #scene-stage #customer-board-link:before{content:"";position:absolute;left:0;top:-90px;width:100%;height:90px}
+.shop2d-desk-plaque{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:55px;padding:8px 19px;border:2px solid #9b7543;border-radius:7px;background:linear-gradient(180deg,#f5e3b8,#e9cd96);box-shadow:inset 0 0 0 2px #fff1cf,inset 0 -4px 5px #ad7c3530,0 3px 0 #795631,0 5px 7px #54391c40;color:#5c482b;font-family:inherit;font-size:22px;font-weight:800;line-height:1.15;letter-spacing:0;white-space:nowrap;text-shadow:0 1px #fff2d3;transition:filter .15s}
+.shop2d-desk-plaque:before,.shop2d-desk-plaque:after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;border:1px solid #98713b;border-radius:50%;background:linear-gradient(135deg,#fff2be,#c18b3c);box-shadow:0 1px 1px #77532760}
+.shop2d-desk-plaque:before{left:6px}.shop2d-desk-plaque:after{right:6px}
+.farm-home #scene-stage .shop2d-desk-plaque svg{width:26px;height:26px;flex:none}
+.shop2d-checkout-plaque{height:66px;flex-direction:column;gap:4px;background:linear-gradient(#788451,#58663c);border-color:#9c7a45;box-shadow:inset 0 0 0 2px #d4bc7f,inset 0 -4px 5px #32432440,0 3px 0 #42502f,0 5px 7px #54391c40;color:#fff1c9;text-shadow:0 1px #384626}
+.shop2d-checkout-plaque strong{font-size:26px;font-weight:800;letter-spacing:3px}.shop2d-checkout-plaque small{font-size:17px;font-weight:500;letter-spacing:1px;color:#fff1c9}
+.farm-home #scene-stage :is(#customer-board-link,#product-inquiry-link,#checkout-counter-link):after{content:none}
+.farm-home #scene-stage :is(#customer-board-link,#product-inquiry-link,#checkout-counter-link):hover .shop2d-desk-plaque{filter:brightness(1.08)}
+.farm-home #scene-stage :is(#customer-board-link,#product-inquiry-link,#checkout-counter-link):focus-visible{outline:4px solid #fff1a0;outline-offset:3px}
 #shop2d-crates{position:absolute;left:130px;top:850px;width:190px;height:200px;min-width:0;min-height:0;padding:0;background:transparent;border:0;border-radius:20px;box-shadow:none;z-index:4;cursor:pointer;overflow:visible}
 .shop2d-crate-stack{position:absolute;inset:0;pointer-events:none}
 .shop2d-crate-stack:before{content:"";position:absolute;left:6px;right:0;bottom:1px;height:27px;border-radius:50%;background:radial-gradient(ellipse,#63391366,transparent 70%);transform:rotate(-5deg)}
@@ -104,7 +114,6 @@
 @media(max-width:370px){.farm-home .farm-weather-copy strong{white-space:nowrap;font-size:9px}}
 @keyframes shop-walk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes shop-hover{0%,100%{transform:translateY(var(--lift,0)) rotate(-2deg)}50%{transform:translateY(calc(var(--lift,0px) - 7px)) rotate(2deg)}}
-@keyframes shop-sign-float{0%,100%{margin-top:0}50%{margin-top:-5px}}
 @media(max-width:700px){#shop2d-speech{width:205px;font-size:11px}.farm-home #shop2d-viewport{scrollbar-width:none}.farm-home #product-popover{max-width:calc(100vw - 20px)}}
-@media(prefers-reduced-motion:reduce){.shop2d-character img,.farm-home #scene-stage #checkout-counter-link .cashier-sign,.shop2d-sign,.shop2d-crate.is-arriving{animation:none!important}.shop2d-product-art{transition:none}}
+@media(prefers-reduced-motion:reduce){.shop2d-character img,.shop2d-crate.is-arriving{animation:none!important}.shop2d-product-art,.shop2d-desk-plaque{transition:none}}
 .dad-joke-dialog{width:min(470px,calc(100% - 24px));background:#fff8e9;border-color:#f6dfb1}.dad-joke-dialog .farm-dialog-heading{background:linear-gradient(#edcea0,#dfbc84);border-bottom:2px solid #bd955e;color:#654a2e}.dad-joke-host{display:flex;align-items:center;gap:14px}.dad-joke-host img{width:125px;height:125px;object-fit:contain}.dad-joke-host h3{margin:6px 0;font-size:23px;color:#6c7e4d}.dad-joke-host p{font-size:12px;color:#8b7651}.dad-joke-host .eyebrow{font-size:10px;letter-spacing:0}.dad-joke-line{padding:18px;background:#f5ebd1;border:1px solid #e0ca9f;border-radius:18px;color:#79603c;font-size:16px;line-height:1.8;min-height:92px}.dad-joke-event{margin-top:22px;border:1px solid #c7d1ac;border-radius:15px;background:#edf1df;padding:16px}.dad-joke-event>span{font-size:11px;color:#8a754e}.dad-joke-event h3{margin:8px 0;color:#67784b}.dad-joke-event p{font-size:13px;line-height:1.7;white-space:pre-line}.dad-joke-event[hidden],.dad-joke-event [hidden]{display:none!important}.shop2d-character[data-character=dad-joke] .shop2d-character-name{background:#f5e4c0;border-color:#b68e53;color:#805d37}

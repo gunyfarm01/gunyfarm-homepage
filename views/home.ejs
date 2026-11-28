@@ -59,9 +59,9 @@
       <div class="shop2d-checkout-front" aria-hidden="true"><img id="shop2d-checkout-art" src="/assets/images/shop-panorama-v2/shop-<%= season.id %>.webp" alt="" draggable="false"></div>
       <button type="button" id="farm-grandfather" class="shop2d-farm-host" aria-label="농장 할아버지의 인사 듣기" title="농장 할아버지 · 어서 오세요"><img src="/assets/images/farm-grandparents-v4/grandfather.webp" width="720" height="720" alt="" draggable="false"></button>
       <div id="shop2d-products"></div><div id="shop2d-characters"></div>
-      <button type="button" id="customer-board-link" data-open-board aria-label="책 위 고객 게시판 열기"><span class="shop2d-sign"><%- include('farm-icon',{icon:'book'}) %><span>고객 게시판</span></span></button>
-      <button type="button" id="product-inquiry-link" data-open-inquiry aria-haspopup="dialog" aria-controls="product-inquiry"><%- include('farm-icon',{icon:'message'}) %><span>상품 문의·요청</span></button>
-      <button type="button" id="checkout-counter-link" data-open-cart title="계산대 · 장바구니 열기"><span class="cashier-sign" lang="en">Casher</span><span class="sr-only">계산대 장바구니 열기 · 담은 상품 <b data-cart-count>0</b></span></button>
+      <button type="button" id="customer-board-link" data-open-board aria-label="안내데스크 고객 게시판 열기" aria-haspopup="dialog" aria-controls="customer-board"><span class="shop2d-desk-plaque"><%- include('farm-icon',{icon:'book'}) %><span>고객 게시판</span></span></button>
+      <button type="button" id="product-inquiry-link" data-open-inquiry aria-haspopup="dialog" aria-controls="product-inquiry"><span class="shop2d-desk-plaque"><%- include('farm-icon',{icon:'message'}) %><span>상품 문의·요청</span></span></button>
+      <button type="button" id="checkout-counter-link" data-open-cart title="계산대 · 장바구니 열기" aria-haspopup="dialog" aria-controls="farm-cart"><span class="shop2d-desk-plaque shop2d-checkout-plaque" aria-hidden="true"><strong>계산대</strong><small>장바구니 보기</small></span><span class="sr-only">계산대 장바구니 열기 · 담은 상품 <b data-cart-count>0</b></span></button>
       <button type="button" id="shop2d-crates" aria-label="장바구니 열기" hidden><span class="shop2d-crate-stack" aria-hidden="true"></span><span class="shop2d-crate-label" aria-hidden="true">담은 상품 <b data-crate-count>0</b>개</span></button>
       <div id="shop2d-empty" hidden><strong>지금은 진열을 준비하고 있어요</strong><a href="/?category=all" data-category-reset>전체 상품 보기 →</a></div>
      </div></div>

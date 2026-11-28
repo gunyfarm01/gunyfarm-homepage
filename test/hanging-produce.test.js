@@ -40,7 +40,7 @@ test('all four reference types are supported by saved products and sample wall p
  for(const type of hangingTypes){
   assert.ok(modelTypes.includes(type),type+' accepted by admin validation');
   const sample=samples.find(p=>p.model_type===type);assert.ok(sample,type+' has a sample');
-  assert.ok(sample.display_slot>=11&&sample.display_slot<=15,type+' stays on wall');
+  assert.ok(sample.display_slot>=11&&sample.display_slot<=14,type+' stays on wall');
  }
  const persimmon=samples.find(p=>p.model_type==='dried_persimmon');
  assert.equal(persimmon.category,'과일');assert.equal(persimmon.sample,true);assert.equal(persimmon.stock,0);

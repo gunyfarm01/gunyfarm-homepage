@@ -28,7 +28,7 @@ if(editor){
   }
   const selected=radios.find(input=>input.checked)||auto;selected.checked=true;select.value=selected.value;
   if(selected===auto){
-   const keep=originalSlot!==''&&wall===(Number(originalSlot)>=11);
+   const keep=originalSlot!==''&&!!storeSlots[Number(originalSlot)]&&wall===(Number(originalSlot)>=11);
    choice.textContent=keep?originalPage+'층 · '+storeSlots[Number(originalSlot)].code+' 기존 자리 유지':'알맞은 빈자리에 자동 배정';
    note.textContent=keep?'현재 상품의 저장된 자리를 유지합니다. 이동하려면 그림에서 새 자리를 선택하세요.':'모든 층에서 모형에 맞는 첫 빈자리를 찾습니다. ‘정보 저장’을 눌러 적용하세요.';
   }else{

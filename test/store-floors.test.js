@@ -17,15 +17,15 @@ test('new product registration expands to three floors without losing reserved p
  const {app,db}=createApp({dataDir:dir,production:false,secret:'floors-test-session-secret'.repeat(3)});
  try{
   const insert=db.prepare('INSERT INTO products(name,category,origin,facts,description,model_type,display_page,display_slot,published) VALUES(?,?,?,?,?,?,?,?,1)');
-  for(let n=0;n<48;n++){
+  for(let n=0;n<45;n++){
    const model=n<33?'apple':'garlic_braid',position=placementFor(db,model,{display_slot:''});
    const id=insert.run('층 검사 '+n,'과일','검사','검사','검사',model,...position).lastInsertRowid;
    db.prepare('INSERT INTO options(product_id,label,price,stock) VALUES(?,?,1000,5)').run(id,'검사용');
   }
-  const rows=db.prepare('SELECT * FROM products').all();assert.equal(rows.length,48);
+  const rows=db.prepare('SELECT * FROM products').all();assert.equal(rows.length,45);
   for(const floor of [1,2,3]){
-   const items=rows.filter(p=>p.display_page===floor);assert.equal(items.length,16);
-   assert.equal(items.filter(p=>p.display_slot<11).length,11);assert.equal(items.filter(p=>p.display_slot>=11).length,5);
+   const items=rows.filter(p=>p.display_page===floor);assert.equal(items.length,15);
+   assert.equal(items.filter(p=>p.display_slot<11).length,11);assert.equal(items.filter(p=>p.display_slot>=11).length,4);
   }
   assert.deepEqual(placementFor(db,'apple',{display_slot:''}),[4,0]);
   const response=await request(app).get('/?view=3d&page=3');assert.equal(response.status,200);

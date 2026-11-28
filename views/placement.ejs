@@ -23,9 +23,9 @@
    </div>
   </div>
  </div>
- <div class="placement-selection" role="status" aria-live="polite"><span class="placement-selection-icon" aria-hidden="true">✓</span><div><strong id="placement-choice"><%= p.display_slot==null?'자동 배정':storeSlots[p.display_slot].code+' · '+storeSlots[p.display_slot].label %></strong><p id="placement-choice-note">자리를 고른 뒤 아래의 ‘정보 저장’을 누르면 매장에 적용됩니다.</p></div></div>
+ <div class="placement-selection" role="status" aria-live="polite"><span class="placement-selection-icon" aria-hidden="true">✓</span><div><strong id="placement-choice"><%= !storeSlots[p.display_slot]?'자동 배정':storeSlots[p.display_slot].code+' · '+storeSlots[p.display_slot].label %></strong><p id="placement-choice-note">자리를 고른 뒤 아래의 ‘정보 저장’을 누르면 매장에 적용됩니다.</p></div></div>
  <label class="placement-select-label" hidden>목록으로 위치 선택<select id="placement-select"><option value="">자동 배정 / 기존 자리 유지</option><% for(const slot of storeSlots){ %><option value="<%= slot.id %>"><%= slot.code+' · '+slot.label %></option><% } %></select></label>
  <details class="placement-occupancy"><summary>이 층에 놓인 상품 <span id="placement-count"><%= placements.filter(item=>item.display_page===(p.display_page||1)).length %></span>개</summary><ul id="placement-occupants"><% for(const item of placements.filter(item=>item.display_page===(p.display_page||1))){ %><li><b><%= storeSlots[item.display_slot]?.code %></b><span><%= item.name %></span><small><%= item.id===p.id?'현재 상품':item.published?'게시 중':'비공개 · 자리 예약' %></small></li><% } %></ul></details>
- <p class="placement-footnote">한 층에 매대 11자리 · 벽걸이 5자리. S01–S03은 중앙 윗단, S08–S11은 중앙 아랫단입니다. 자동 배정 시 알맞은 빈자리가 없으면 다음 층으로 이어집니다. 벽걸이 모형은 W 자리만 선택할 수 있어요. 비공개 상품도 자리를 예약합니다.</p>
+ <p class="placement-footnote">한 층에 매대 11자리 · 벽걸이 4자리. S01–S03은 중앙 윗단, S08–S11은 중앙 아랫단입니다. 자동 배정 시 알맞은 빈자리가 없으면 다음 층으로 이어집니다. 벽걸이 모형은 W01–W04 자리만 선택할 수 있어요. 비공개 상품도 자리를 예약합니다.</p>
  <noscript><p>층별 빈자리 안내를 바로 확인하려면 JavaScript를 켜주세요. 저장할 때도 자리 중복과 모형을 확인합니다.</p></noscript>
 </fieldset>

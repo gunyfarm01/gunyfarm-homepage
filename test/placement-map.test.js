@@ -7,6 +7,7 @@ import request from 'supertest';
 import {createApp} from '../src/app.js';
 import {hashPassword} from '../src/security.js';
 import {storeSlots,storeCounters} from '../public/store-layout.js';
+import {shopSlots,sceneSize} from '../public/shop2d-layout.js';
 
 test('그림 배치: 저장·재조회·고객 화면 위치, 점유/모형/동시 수정 보호',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-placement-map-'));
@@ -26,6 +27,14 @@ test('그림 배치: 저장·재조회·고객 화면 위치, 점유/모형/동�
   assert.match(form.text,/매장 그림에서 자리를 골라주세요/);assert.match(form.text,/&lt;img src=x onerror=alert\(1\)&gt;/);assert.doesNotMatch(form.text,/<img src=x/);
   assert.match(form.text,/<input type="radio" name="display_slot" value="0"\s+disabled/);
   assert.match(form.text,/비공개 · 자리 예약/);
+  assert.match(form.text,/shop-panorama-v2\/shop-(spring|summer|autumn|winter)\.webp/);
+  assert.doesNotMatch(form.text,/3D 진열 위치|W는 왼쪽 벽|<svg class="store-map-art"/);
+  for(const slot of shopSlots){
+   const pin=form.text.match(new RegExp('data-slot="'+slot.id+'"[^>]+'))?.[0];
+   assert.ok(pin?.includes('left:'+slot.x/sceneSize.width*100+'%'),'admin horizontal position must match the storefront');
+   assert.ok(pin?.includes('top:'+(slot.y+(slot.labelAbove?-119:22))/sceneSize.height*100+'%'),'caption position must follow the same shelf');
+   assert.ok(pin?.includes('data-label="'+slot.label+'"'));
+  }
   const payload={name:'이동할 사과',category:'과일',origin:'검사용',facts:'검사용 정보',description:'상품 소개',model_type:'apple',shipping:0,sort_order:0,version:1,publish:'yes',reviewed:'yes',display_page:2,display_slot:10};
   assert.equal((await post('/admin/products/1',payload)).status,302);
   assert.deepEqual({...db.prepare('SELECT display_page,display_slot,version FROM products WHERE id=1').get()},{display_page:2,display_slot:10,version:2});

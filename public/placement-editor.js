@@ -1,5 +1,6 @@
-import {storeSlots} from './store-layout.js';
+import {shopSlots as storeSlots} from './shop2d-layout.js';
 import {hangingTypes} from './placement.js';
+import {produceImagePath} from './shop2d-produce.js';
 
 const editor=document.querySelector('.placement-editor');
 if(editor){
@@ -22,6 +23,8 @@ if(editor){
    const label=slot.code+' · '+slot.label+' · '+state;
    input.setAttribute('aria-label',label);pin.title=label;
    const option=select.querySelector('option[value="'+slot.id+'"]');option.textContent=label;option.disabled=input.disabled;
+   const image=editor.querySelector('[data-product-slot="'+slot.id+'"] img'),source=owner&&produceImagePath(owner.id===id?model.value:owner.model_type);
+   image.hidden=!source;if(source)image.src=source;else image.removeAttribute('src');
   }
   const selected=radios.find(input=>input.checked)||auto;selected.checked=true;select.value=selected.value;
   if(selected===auto){
@@ -34,7 +37,8 @@ if(editor){
    note.textContent=same?'현재 상품이 놓인 자리입니다. 다른 자리를 눌러 이동할 수 있어요.':'선택한 위치는 아직 저장되지 않았습니다. 아래의 ‘정보 저장’을 눌러 적용하세요.';
   }
   if(!validPage()){choice.textContent='매장 층를 확인해주세요';note.textContent='1부터 10000까지의 정수를 입력해주세요.';}
-  editor.querySelector('.placement-preview').href='/?catalog=registered&view=3d&page='+(validPage()?page():1);
+  editor.querySelector('.placement-preview').href='/?view=3d&page='+(validPage()?page():1);
+  editor.querySelector('.placement-floor-plaque').textContent=validPage()?page()+'F':'—';
   editor.querySelectorAll('[data-page-step]').forEach(button=>button.disabled=!validPage()||(Number(button.dataset.pageStep)<0?page()<=1:page()>=10000));
   editor.querySelector('#placement-count').textContent=rows.length;
   const list=editor.querySelector('#placement-occupants');list.replaceChildren();

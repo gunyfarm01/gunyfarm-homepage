@@ -1,13 +1,19 @@
 // Coordinates in the approved 1536 × 1024 front-facing shop illustration.
 // Slot IDs remain identical to the administrator's placement editor.
 export const sceneSize={width:1536,height:1024};
+const slotLabels=[
+ '중앙 매대 · 윗단 왼쪽','중앙 매대 · 윗단 가운데','중앙 매대 · 윗단 오른쪽',
+ '왼쪽 매대 · 앞쪽','오른쪽 매대 · 앞쪽','왼쪽 매대 · 뒤쪽','오른쪽 매대 · 뒤쪽',
+ '중앙 매대 · 아랫단 첫째','중앙 매대 · 아랫단 둘째','중앙 매대 · 아랫단 셋째','중앙 매대 · 아랫단 넷째',
+ '정면 벽 · 왼쪽 위','정면 벽 · 오른쪽 위','정면 벽 · 왼쪽 아래','정면 벽 · 오른쪽 아래','왼쪽 창가 · 걸이'
+];
 export const shopSlots=[
  [550,520,170],[768,520,170],[986,520,170],
  [145,555,164],[1390,555,164],[240,462,150],[1230,462,150],
  [514,672,158],[684,672,158],[854,672,158],[1024,672,158],
  // Leave room for each wall item's caption before the next row or counter.
  [530,202,100],[1005,202,100],[530,326,100],[1005,326,100],[280,245,100]
-].map(([x,y,width],id)=>({id,x,y,width,wall:id>=11,labelAbove:id===5||id===6}));
+].map(([x,y,width],id)=>({id,x,y,width,wall:id>=11,labelAbove:id===5||id===6,label:slotLabels[id],code:(id>=11?'W':'S')+String(id>=11?id-10:id+1).padStart(2,'0')}));
 export const occupiedFloors=products=>[...new Set(products.map(p=>Number(p.display_page)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
 export function resolveFloor(products,requested=1){const floors=occupiedFloors(products);return floors.find(f=>f>=Number(requested))??floors.at(-1)??1;}
 export function floorProducts(products,floor){return products.filter(p=>Number(p.display_page)===floor&&shopSlots[p.display_slot]);}

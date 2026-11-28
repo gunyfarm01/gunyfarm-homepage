@@ -4,21 +4,21 @@
  <nav class="recovery-tabs" aria-label="계정 찾기"><a href="/account-recovery?kind=id" <%- kind==='id'?'aria-current="page"':'' %>>아이디 찾기</a><a href="/account-recovery?kind=password" <%- kind==='password'?'aria-current="page"':'' %>>비밀번호 찾기</a></nav>
  <% if(formError){ %><p class="notice error-text" role="alert"><%= formError %></p><% } %>
  <% if(step==='complete'){ %>
-  <p><%= infoOnly?'가입 정보가 일치합니다.':'본인 확인이 완료되었습니다.' %> 가입한 아이디는 휴대폰 번호입니다.</p><p class="recovery-result"><strong><%= foundPhone %></strong></p><a class="button full" href="/login">로그인하기</a>
+  <p>본인 확인이 완료되었습니다. 가입한 아이디는 휴대폰 번호입니다.</p><p class="recovery-result"><strong><%= foundPhone %></strong></p><a class="button full" href="/login">로그인하기</a>
  <% }else if(step==='verify'&&available){ %>
-  <% if(infoOnly){ %><p>가입 정보가 확인되었습니다. <strong>5분 이내</strong>에 새 비밀번호를 설정해주세요.</p><% }else{ %><p>가입 정보가 일치하면 등록된 휴대폰으로 인증번호가 전송됩니다. <strong>5분 이내</strong>에 입력해주세요.</p><% } %>
+  <p>가입 정보가 일치하면 등록된 휴대폰으로 인증번호가 전송됩니다. <strong>5분 이내</strong>에 입력해주세요.</p>
   <form action="/account-recovery/verify" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>">
-   <% if(!infoOnly){ %><label>인증번호<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label><% } %>
+   <label>인증번호<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
    <% if(kind==='password'){ %><label>새 비밀번호<input name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><label>새 비밀번호 확인<input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label><p class="muted">10자 이상 입력해주세요. 변경 후 모든 기기에서 다시 로그인합니다.</p><% } %>
    <button class="button full"><%= kind==='id'?'아이디 확인':'새 비밀번호로 변경' %></button>
-  </form><% if(!infoOnly){ %><p class="muted">문자가 오지 않으면 가입 당시 이름·휴대폰 번호와 스팸함을 확인해주세요. 인증번호는 5회까지 확인할 수 있습니다.</p><% } %><a href="/account-recovery?kind=<%= kind %>"><%= infoOnly?'가입 정보를 다시 확인하기':'정보를 다시 입력하고 인증번호 받기' %></a>
+  </form><p class="muted">문자가 오지 않으면 가입 당시 이름·휴대폰 번호와 스팸함을 확인해주세요. 인증번호는 5회까지 확인할 수 있습니다.</p><a href="/account-recovery?kind=<%= kind %>">정보를 다시 입력하고 인증번호 받기</a>
  <% }else{ %>
-  <p>아이디는 가입할 때 입력한 <strong>휴대폰 번호</strong>입니다. <%= infoOnly?'등록된 이름과 휴대폰 번호를 입력해주세요.':'가입한 이름과 휴대폰 번호로 본인을 확인해주세요.' %></p>
-  <% if(infoOnly){ %><p class="notice">테스트 매장에서는 인증번호 없이 가입 정보로 확인합니다.</p><% }else if(!available){ %><div class="notice" role="status"><strong>문자 인증 연결 준비 중</strong><p>문자 서비스 연결 후 아이디 확인과 비밀번호 재설정을 이용할 수 있습니다.</p><p>문의: <%= settings.contact||'농장 고객 게시판' %></p></div><% } %>
+  <p>아이디는 가입할 때 입력한 <strong>휴대폰 번호</strong>입니다. 가입한 이름과 휴대폰 번호로 본인을 확인해주세요.</p>
+  <% if(!available){ %><div class="notice" role="status"><strong>문자 인증 연결 준비 중</strong><p>문자 서비스 연결 후 아이디 확인과 비밀번호 재설정을 이용할 수 있습니다.</p><p>문의: <%= settings.contact||'농장 고객 게시판' %></p></div><% } %>
   <form action="/account-recovery/request" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="kind" value="<%= kind %>">
    <label>가입한 이름<input name="name" value="<%= form.name||'' %>" autocomplete="name" minlength="2" maxlength="40" required></label>
    <label>가입한 휴대폰 번호<input name="phone" value="<%= form.phone||'' %>" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" pattern="01[016789][0-9]{7,8}" required></label>
-   <button class="button full" <%- available?'':'disabled' %>><%= infoOnly?(kind==='id'?'아이디 확인':'가입 정보 확인'):'인증번호 받기' %></button>
+   <button class="button full" <%- available?'':'disabled' %>>인증번호 받기</button>
   </form><p class="muted">번호를 변경했거나 더 이상 사용할 수 없다면 농장 문의처로 연락해주세요.</p>
  <% } %>
  <p class="center"><a href="/login">로그인으로 돌아가기</a></p>

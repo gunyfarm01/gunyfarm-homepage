@@ -18,12 +18,12 @@ export async function placeOrder(db,userId,input,c){
  if(previous){if(previous.user_id!==userId||previous.request!==request)throw fail('이미 사용된 주문 요청입니다.',409);return previous.id;}
  const quote=await cartQuote(data,v.items||[{optionId:v.optionId,quantity:v.quantity}]);
  if(quote.items.some(i=>!i.available))throw fail('판매하지 않는 상품입니다.',404);
- if(c.mode==='live'&&quote.items.some(isSampleProduct))throw fail('예시·테스트 상품은 실제 주문할 수 없습니다.',409);
+ if(quote.items.some(isSampleProduct))throw fail('예시·테스트 상품은 실제 주문할 수 없습니다.',409);
  requireCart(quote);
  const s=await data.settings();
- if(c.mode==='live'&&!orderReadiness(s).ready)throw fail('농장 운영·배송 안내 및 입금 계좌 준비 중입니다. 농장에 문의해주세요.',409);
+ if(!orderReadiness(s).ready)throw fail('농장 운영·배송 안내 및 입금 계좌 준비 중입니다. 농장에 문의해주세요.',409);
  const docs=policyDocuments(s);
- if(c.mode==='live'&&Object.entries(docs).some(([key,doc])=>v[key+'_version']!==doc.version))throw fail('이용 안내가 변경되었습니다. 주문서를 다시 열어 내용을 확인해주세요.',409);
+ if(Object.entries(docs).some(([key,doc])=>v[key+'_version']!==doc.version))throw fail('이용 안내가 변경되었습니다. 주문서를 다시 열어 내용을 확인해주세요.',409);
  const id=randomUUID();
  const first=quote.items[0],snap={product:first.name+(quote.items.length>1?' 외 '+(quote.items.length-1)+'종':''),option:quote.items.length>1?'장바구니 주문':first.label,optionId:first.optionId,quantity:quote.count,price:first.price,bank:s.bank||'미등록',account:s.account||'미등록',holder:s.holder||'미등록'};
  snap.policies=Object.fromEntries(Object.entries(docs).filter(([,doc])=>doc.content).map(([key,doc])=>[key,doc.version]));snap.confirmed_at=new Date().toISOString();await rememberPolicies(data,docs);
@@ -75,7 +75,7 @@ export async function generateDraft(c,p,fetcher=fetch){
  return {source:'OpenAI / 관리자 검토 필요',text:result};
 }
 export async function sendSMS(c,to,message,fetcher=fetch){
- if(c.sms==='mock')return {status:'mock',detail:c.mode==='live'?'문자 미연결: 사이트 주문 기록만 저장, 문자 미전송':'데모 기록만 저장: 실제 문자는 전송되지 않음',providerId:''};
+ if(c.sms==='mock')return {status:'mock',detail:'문자 미연결: 사이트 주문 기록만 저장, 문자 미전송',providerId:''};
  if(!to)return {status:'failed',detail:'수신 번호 미설정',providerId:''};
  const date=new Date().toISOString(),salt=randomBytes(16).toString('hex');
  const signature=createHmac('sha256',process.env.SOLAPI_API_SECRET).update(date+salt).digest('hex');

@@ -1,3 +1,4 @@
+import {prepareStore,policyVersions} from './fixtures/store.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,15 +14,17 @@ import {config} from '../src/config.js';
 
 test('농장 통합 흐름 (외부 호출 없음)',async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-test-'));
- const {app,db,c}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock',secret:'test-only-secret-'.repeat(5)});
+ const {app,db,c}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock',secret:'test-only-secret-'.repeat(5)});
+ await prepareStore(db);
+ const versions=()=>policyVersions(Object.fromEntries(db.prepare('SELECT key,value FROM settings').all().map(row=>[row.key,row.value])));
  const admin=request.agent(app),customer=request.agent(app),other=request.agent(app);
  const pw='test-password-12345';
  let pid,oid,orderId,token,adminCsrf,customerCsrf;
  const getCsrf=async(agent,url='/login')=>{const r=await agent.get(url);assert.equal(r.status,200,r.text);return r.text.match(/name="csrf-token" content="([^"]+)"/)[1];};
- const post=async(agent,url,data)=>{const csrf=await getCsrf(agent);return agent.post(url).type('form').send({_csrf:csrf,...data});};
- const order=(overrides={})=>({token:randomUUID(),optionId:oid,quantity:2,recipient:'테스트 고객',phone:'01012345678',postcode:'12345',address:'테스트시 테스트로 123',address_detail:'101호',memo:'문 앞',consent:'yes',...overrides});
+ const post=async(agent,url,data)=>{const csrf=await getCsrf(agent);return agent.post(url).type('form').send({_csrf:csrf,...(url==='/signup'?{terms_consent:'yes',age_confirmed:'yes',...versions()}:{}),...data});};
+ const order=(overrides={})=>({...versions(),token:randomUUID(),optionId:oid,quantity:2,recipient:'테스트 고객',phone:'01012345678',postcode:'12345',address:'테스트시 테스트로 123',address_detail:'101호',memo:'문 앞',consent:'yes',...overrides});
  try{
- await t.test('공개 화면과 모바일 뷰포트 선언',async()=>{const r=await request(app).get('/');assert.equal(r.status,200);assert.match(r.text,/width=device-width/);assert.match(r.text,/실제 결제·문자 전송 없음/);assert.ok(r.headers['content-security-policy']);});
+ await t.test('공개 화면과 모바일 뷰포트 선언',async()=>{const r=await request(app).get('/');assert.equal(r.status,200);assert.match(r.text,/width=device-width/);assert.doesNotMatch(r.text,/실제 결제·문자 전송 없음|테스트 매장/);assert.ok(r.headers['content-security-policy']);});
  await t.test('인증되지 않은 관리자·주문 접근 차단',async()=>{assert.equal((await request(app).get('/admin')).status,302);assert.equal((await request(app).get('/orders')).status,302);});
  await t.test('CSRF 누락·비정상 유니코드 토큰 거부',async()=>{assert.equal((await customer.post('/signup').send({name:'시험'})).status,403);assert.equal((await customer.post('/signup').send({_csrf:'가'.repeat(64)})).status,403);});
  await t.test('회원가입 입력 오류 및 관리자 권한 상승 차단',async()=>{
@@ -99,7 +102,7 @@ test('농장 통합 흐름 (외부 호출 없음)',async t=>{
  const p=db.prepare('SELECT photo FROM products WHERE id=?').get(pid);assert.match(p.photo,/\.webp$/);assert.equal((await request(app).get('/uploads/'+p.photo)).status,200);
  });
  await t.test('주소·결제 표시와 잘못된 주문 입력',async()=>{
- const page=await customer.get('/checkout?optionId='+oid+'&quantity=2');assert.equal(page.status,200);assert.match(page.text,/배송지 주소/);assert.match(page.text,/계좌이체/);assert.match(page.text,/미등록/);
+ const page=await customer.get('/checkout?optionId='+oid+'&quantity=2');assert.equal(page.status,200);assert.match(page.text,/배송지 주소/);assert.match(page.text,/계좌이체/);assert.match(page.text,/검증용 은행/);
  token=page.text.match(/name="token" value="([^"]+)"/)[1];
  assert.equal((await post(customer,'/orders',order({postcode:'wrong'}))).status,400);
  });
@@ -155,7 +158,7 @@ test('농장 통합 흐름 (외부 호출 없음)',async t=>{
  await t.test('농장 공개 주소·계좌 설정 및 주문 스냅샷 보존',async()=>{
  assert.equal((await post(admin,'/admin/settings',{farm_address:'테스트 공개 농장 주소',bank:'테스트은행',account:'TEST-NOT-REAL',holder:'테스트예금주'})).status,302);
  assert.match((await request(app).get('/about')).text,/테스트 공개 농장 주소/);
- const old=JSON.parse(db.prepare('SELECT snapshot FROM orders WHERE id=?').get(orderId).snapshot);assert.equal(old.bank,'미등록');
+ const old=JSON.parse(db.prepare('SELECT snapshot FROM orders WHERE id=?').get(orderId).snapshot);assert.equal(old.bank,'검증용 은행');
  });
  await t.test('주요 관리자 템플릿 렌더링',async()=>{for(const url of ['/admin','/admin/products','/admin/products/new','/admin/products/'+pid,'/admin/orders','/admin/notifications','/admin/settings']){const r=await admin.get(url);assert.equal(r.status,200,url+' '+r.text);}});
  await t.test('동시 중복 요청과 마지막 재고 경쟁',async()=>{

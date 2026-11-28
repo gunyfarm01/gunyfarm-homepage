@@ -10,7 +10,7 @@ import {storeSlots,storeCounters} from '../public/store-layout.js';
 
 test('그림 배치: 저장·재조회·고객 화면 위치, 점유/모형/동시 수정 보호',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-placement-map-'));
- const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',secret:'placement-map-test-secret-'.repeat(3)});
+ const {app,db}=createApp({dataDir:dir,production:false,secret:'placement-map-test-secret-'.repeat(3)});
  const agent=request.agent(app),pw='placement-map-test-password';
  const token=async()=>{const r=await agent.get('/login');return r.text.match(/name="csrf-token" content="([^"]+)"/)[1];};
  const post=async(url,data)=>{const csrf=await token();return agent.post(url).type('form').send({_csrf:csrf,...data});};

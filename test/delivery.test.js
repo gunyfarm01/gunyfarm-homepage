@@ -34,7 +34,7 @@ test('delivery workshop: real order authorization, workflow, cached postal histo
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'guny-delivery-test-'));
  let time=Date.parse('2026-11-09T05:00:00Z'),calls=0,responseXml=xml(),fail=false;
  const fetcher=async url=>{calls++;assert.equal(url.protocol,'https:');assert.equal(url.hostname,'openapi.epost.go.kr');assert.equal(url.searchParams.get('rgist'),number);assert.equal(url.searchParams.get('serviceKey'),'test+key=');if(fail)throw Error('network '+url);return new Response(responseXml,{headers:{'content-type':'application/xml'}});};
- const config={dataDir:dir,databaseProvider:'sqlite',production:false,mode:'demo',ai:'mock',sms:'mock',secret:'delivery-test-only-'.repeat(5),epostEnabled:true,epostKey:'test%2Bkey%3D',epostFetch:fetcher,deliveryNow:()=>time};
+ const config={dataDir:dir,databaseProvider:'sqlite',production:false,ai:'mock',sms:'mock',secret:'delivery-test-only-'.repeat(5),epostEnabled:true,epostKey:'test%2Bkey%3D',epostFetch:fetcher,deliveryNow:()=>time};
  const {app,data}=createApp(config);
  try{
   const password='delivery-test-password',hash=await hashPassword(password);

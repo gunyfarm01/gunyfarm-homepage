@@ -1,3 +1,4 @@
+import {prepareStore,policyVersions} from './fixtures/store.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,11 +16,13 @@ import {beeHome,beeWorkTarget} from '../public/checkout-counter.js';
 
 test('administrator catalog/profile and cart stay connected through checkout and cancellation',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-cart-test-'));
- const {app,db,c}=createApp({dataDir:dir,production:false,mode:'demo',secret:'cart-test-secret'.repeat(5),showcase:true});
+ const {app,db,c}=createApp({dataDir:dir,production:false,secret:'cart-test-secret'.repeat(5),showcase:true});
+ await prepareStore(db);
+ const versions=()=>policyVersions(Object.fromEntries(db.prepare('SELECT key,value FROM settings').all().map(row=>[row.key,row.value])));
  const guest=request.agent(app),other=request.agent(app),admin=request.agent(app);
  const csrf=async agent=>(await agent.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
  const post=async(agent,url,data)=>{const token=await csrf(agent);return agent.post(url).type('form').send({_csrf:token,...data});};
- const orderData=()=>({token:randomUUID(),recipient:'검사 고객',phone:'01012345678',postcode:'12345',address:'검사용 주소 123',address_detail:'없음',memo:'',consent:'yes'});
+ const orderData=()=>({...versions(),token:randomUUID(),recipient:'검사 고객',phone:'01012345678',postcode:'12345',address:'검사용 주소 123',address_detail:'없음',memo:'',consent:'yes'});
  try{
   // Even a legacy showcase flag or bookmark must not supply synthetic products.
   let home=await guest.get('/?catalog=samples');assert.doesNotMatch(home.text,/data-product-id="sample|진열 예시 · 주문 불가/);assert.match(home.text,/data-products="\[\]"/);

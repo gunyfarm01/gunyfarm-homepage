@@ -14,7 +14,7 @@ import {placeProductBubble} from '../public/product-bubble.js';
 
 test('new product registration expands to three floors without losing reserved positions',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-floors-test-'));
- const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',secret:'floors-test-session-secret'.repeat(3)});
+ const {app,db}=createApp({dataDir:dir,production:false,secret:'floors-test-session-secret'.repeat(3)});
  try{
   const insert=db.prepare('INSERT INTO products(name,category,origin,facts,description,model_type,display_page,display_slot,published) VALUES(?,?,?,?,?,?,?,?,1)');
   for(let n=0;n<48;n++){

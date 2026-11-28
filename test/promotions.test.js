@@ -1,7 +1,7 @@
 
 import {test} from 'node:test';import assert from 'node:assert/strict';import request from 'supertest';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {createApp} from '../src/app.js';import {hashPassword} from '../src/security.js';
 test('NPC promotion schedule, validation and permissions',async()=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-promos-'));const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock'});const a=request.agent(app),user=request.agent(app);
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-promos-'));const {app,db}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock'});const a=request.agent(app),user=request.agent(app);
  const post=async(agent,url,body)=>{const r=await agent.get('/login');const csrf=r.text.match(/name="csrf-token" content="([^"]+)"/)[1];return agent.post(url).type('form').send({_csrf:csrf,...body});};
  try{
  for(const [phone,role] of [['01011112222','admin'],['01033334444','customer']])db.prepare('INSERT INTO users(name,phone,hash,role) VALUES(?,?,?,?)').run(role,phone,await hashPassword('test-password-12345'),role);

@@ -5,7 +5,7 @@
  <div class="order-game-topbar" role="banner">
   <a class="brand order-game-brand" href="/"><%- include('farm-logo') %><span class="brand-copy"><strong><%= settings.farm_name||'Guny Farm' %></strong><small>정성을 담아, 우리 집까지</small></span></a>
   <div class="order-game-title"><h1>내 꾸러미의 여행</h1><span data-season-label><%= season.label %></span></div>
-  <div class="order-game-account"><% if(c.mode==='demo'){ %><small>체험용 농장</small><% } %><span><%= user.name %>님</span></div>
+  <div class="order-game-account"><span><%= user.name %>님</span></div>
  </div>
  <button type="button" class="order-game-guide" data-open-order-panel="summary" aria-haspopup="dialog"><img src="/assets/models/characters/v1/<%= (characters.find(c=>c.role==='delivery'&&c.enabled)||characters.find(c=>c.id==='peach')).id %>.webp" alt=""><span><small>내 꾸러미 소식</small><strong data-game-status>작업장에 어서 오세요!</strong><span data-game-product>첫 꾸러미를 기다려요</span></span><b aria-hidden="true">›</b></button>
  <nav class="order-game-dock" aria-label="주문 화면 메뉴">

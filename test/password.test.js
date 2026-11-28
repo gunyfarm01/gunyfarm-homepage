@@ -9,7 +9,7 @@ import {hashPassword,verifyPassword} from '../src/security.js';
 
 test('비밀번호 변경: 본인 확인·입력 검증·모든 세션 해제·새 비밀번호 로그인',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-password-'));
- const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock',secret:'test-password-change-secret'.repeat(4)});
+ const {app,db}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock',secret:'test-password-change-secret'.repeat(4)});
  const admin=request.agent(app),otherSession=request.agent(app),customer=request.agent(app);
  const original='original-test-password',next='new-test-password-123';
  const csrf=async agent=>(await agent.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
@@ -47,7 +47,7 @@ test('비밀번호 변경: 본인 확인·입력 검증·모든 세션 해제·�
 
 test('비밀번호 변경의 반복 실패는 계정별로 제한',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-password-'));
- const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock'}),agent=request.agent(app);
+ const {app,db}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock'}),agent=request.agent(app);
  const getToken=async()=>(await agent.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
  try{
   db.prepare('INSERT INTO users(name,phone,hash,role) VALUES(?,?,?,?)').run('검증 계정','01000000083',await hashPassword('original-test-password'),'admin');

@@ -45,7 +45,7 @@ export function createApp(overrides={}){
  if(c.databaseProvider==='mongodb'&&data.kind!=='mongodb')throw Error('MongoDB 앱은 createRuntime으로 시작해주세요.');
  const kmaCredentials=data.kind==='mongodb'?mongoCredentials(data,c.kmaAuthKey,c.credentialsKey):createKmaCredentials(c.dataDir,c.kmaAuthKey);
  const weather=createWeatherService({keyProvider:kmaCredentials.read,dataDir:c.dataDir,fetcher:c.weatherFetch||fetch,now:c.now||Date.now,userAgent:process.env.WEATHER_USER_AGENT||'GunyFarm/0.1 '+c.url});
- app.disable('x-powered-by');if(c.preview)app.use((req,res,next)=>{res.set('X-Robots-Tag','noindex, nofollow');next();});if(c.production)app.set('trust proxy',1);
+ app.disable('x-powered-by');if(c.production)app.set('trust proxy',1);
  app.set('view engine','ejs');app.set('views',path.join(root,'views'));
  // Kakao matches the host page's protocol for its search frame. Public production stays HTTPS only.
  const secureHeaders=addressPage=>helmet({strictTransportSecurity:c.production?undefined:false,contentSecurityPolicy:{directives:{'upgrade-insecure-requests':c.production?[]:null,'script-src':["'self'",...(addressPage?['https://t1.kakaocdn.net']:[])],'frame-src':["'self'",...(addressPage?['https://postcode.map.kakao.com',...(!c.production?['http://postcode.map.kakao.com']:[])]:[])]}}});
@@ -67,12 +67,12 @@ export function createApp(overrides={}){
  res.locals.policyDocs=policyDocuments(publicSettings);res.locals.memberCollection=memberCollection;res.locals.addressCollection=addressCollection;
  res.locals.policyLawReferences=policyLawReferences;res.locals.policyLawsCheckedAt=policyLawsCheckedAt;
  res.locals.orderReadiness=orderReadiness(publicSettings);
- res.locals.characters=characterSettings(publicSettings.characters_v1);res.locals.characterDefaults=characterDefaults;res.locals.characterRoles=characterRoles;res.locals.sceneInfo=sceneInfoSettings(publicSettings.scene_info_v1);res.locals.user=req.user?{id:req.user.id,name:req.user.name,phone:req.user.phone,role:req.user.role}:null;res.locals.c={mode:c.mode,preview:c.preview,production:c.production,url:c.url,ai:c.ai,sms:c.sms};res.locals.settings=publicSettings;
+ res.locals.characters=characterSettings(publicSettings.characters_v1);res.locals.characterDefaults=characterDefaults;res.locals.characterRoles=characterRoles;res.locals.sceneInfo=sceneInfoSettings(publicSettings.scene_info_v1);res.locals.user=req.user?{id:req.user.id,name:req.user.name,phone:req.user.phone,role:req.user.role}:null;res.locals.c={production:c.production,url:c.url,ai:c.ai,sms:c.sms};res.locals.settings=publicSettings;
  res.locals.dadJokes=dadJokeSettings(publicSettings.dad_jokes_v1);res.locals.dadJokeCast=dadJokeCast;res.locals.dadJokeEvent=dadJokeEventSettings(publicSettings.dad_joke_event_v1);res.locals.activeDadJokeEvent=activeDadJokeEvent(res.locals.dadJokeEvent,c.now?c.now():Date.now());
  res.locals.money=n=>Number(n).toLocaleString('ko-KR')+'원';
  res.locals.koreaTime=koreaTime;res.locals.deliverySteps=delivery.steps;
  res.locals.seasonNow=c.now?c.now():Date.now();res.locals.season=seasonAt(res.locals.seasonNow);
- res.locals.labels={pending:'입금 대기',paid:'입금 확인',new:'발송 준비',shipped:'발송 완료',cancelled:'취소',mock:c.mode==='live'?'문자 미연결 · 미전송':'데모 · 미전송',accepted:'제공업체 접수',failed:'실패',unknown:'결과 확인 필요',sending:'전송 처리 중',customer:'고객',admin:'관리자',created:'주문 접수',cancel:'취소'};
+ res.locals.labels={pending:'입금 대기',paid:'입금 확인',new:'발송 준비',shipped:'발송 완료',cancelled:'취소',mock:'문자 미연결 · 미전송',accepted:'제공업체 접수',failed:'실패',unknown:'결과 확인 필요',sending:'전송 처리 중',customer:'고객',admin:'관리자',created:'주문 접수',cancel:'취소'};
  res.set('Cache-Control','no-store');next();
  });
  app.use(csrf);
@@ -88,7 +88,7 @@ export function createApp(overrides={}){
  app.get('/scene-insights',async(req,res)=>{const config=(await data.settings());res.json({...await sceneInsights(data,req.user,config,c.now?c.now():Date.now()),weather:await weather(sceneInfoSettings(config.scene_info_v1))});});
  app.get('/',async(req,res)=>{
  const category=z.enum(['all','fruit','other']).parse(req.query.category||'all');
- const rawRows=(await data.catalog()).filter(p=>c.mode!=='live'||!isSampleProduct(p));
+ const rawRows=(await data.catalog()).filter(p=>!isSampleProduct(p));
  const rows=layoutProducts(rawRows);
  const q=z.string().trim().max(80).parse(req.query.q||'');
  const all=rows.filter(p=>p.name.normalize('NFKC').toLocaleLowerCase().includes(q.normalize('NFKC').toLocaleLowerCase()));
@@ -103,17 +103,17 @@ export function createApp(overrides={}){
  app.get('/about',async(req,res)=>render(res,'about'));
  app.get('/farm-profile',async(req,res)=>res.render('farm-profile'));
  app.get('/policy',async(req,res)=>render(res,'policy'));
- app.get('/products/:id',async(req,res,next)=>{const p=(await data.product(req.params.id));if(!p||!p.published||c.mode==='live'&&isSampleProduct(p))return next(fail('상품을 찾을 수 없습니다.',404));render(res,'product',{p});});
+ app.get('/products/:id',async(req,res,next)=>{const p=(await data.product(req.params.id));if(!p||!p.published||isSampleProduct(p))return next(fail('상품을 찾을 수 없습니다.',404));render(res,'product',{p});});
  app.get('/signup',async(req,res)=>render(res,'auth',{kind:'signup',form:{},formError:''}));
  app.get('/login',async(req,res)=>render(res,'auth',{kind:'login',passwordChanged:req.query.passwordChanged==='1'}));
  mountAccountRecovery(app,data,c,render);
  app.post('/signup',limiter,async(req,res)=>{
  try{
  const docs=policyDocuments(await data.settings());
- if(c.mode==='live'&&(!docs.privacy.content||!docs.terms.content))throw fail('회원가입 준비 중입니다. 이용약관과 개인정보 안내 등록 후 이용할 수 있습니다.',409);
+ if((!docs.privacy.content||!docs.terms.content))throw fail('회원가입 준비 중입니다. 이용약관과 개인정보 안내 등록 후 이용할 수 있습니다.',409);
  const v=signup.parse(req.body);
- if(c.mode==='live'&&(v.terms_consent!=='yes'||v.age_confirmed!=='yes'))throw fail('이용약관 동의와 만 14세 이상 확인이 필요합니다.');
- if(c.mode==='live'&&(v.privacy_version!==docs.privacy.version||v.terms_version!==docs.terms.version))throw fail('이용 안내가 변경되었습니다. 최신 내용을 확인하고 다시 동의해주세요.',409);
+ if((v.terms_consent!=='yes'||v.age_confirmed!=='yes'))throw fail('이용약관 동의와 만 14세 이상 확인이 필요합니다.');
+ if((v.privacy_version!==docs.privacy.version||v.terms_version!==docs.terms.version))throw fail('이용 안내가 변경되었습니다. 최신 내용을 확인하고 다시 동의해주세요.',409);
  if((await data.one('users',{phone:v.phone})))throw fail('이미 가입된 번호입니다. 로그인하거나 농장에 문의해주세요.',409);
  const hash=await hashPassword(v.password);
  const now=new Date().toISOString();
@@ -204,7 +204,7 @@ export function createApp(overrides={}){
  app.get('/checkout',auth,async(req,res)=>{
  const optionId=z.coerce.number().int().positive().parse(req.query.optionId);
  const o=(await data.one('options',{id:optionId,active:1})),p=o?(await data.product(o.product_id)):null;
- if(!p?.published||c.mode==='live'&&isSampleProduct(p))throw fail('상품을 찾을 수 없습니다.',404);
+ if(!p?.published||isSampleProduct(p))throw fail('상품을 찾을 수 없습니다.',404);
  const quantity=z.coerce.number().int().min(1).max(100).parse(req.query.quantity||1);
  if(o.stock<quantity)throw fail('재고가 부족합니다.',409);
  render(res,'checkout',{p,o,quantity,cart:null,token:randomUUID(),shipping:savedAddress(req.user)});
@@ -314,7 +314,7 @@ export function createApp(overrides={}){
  const publish=req.body.publish==='yes';
  const publicationErrors=[];
  if(publish){
-  if(c.mode==='live'&&isSampleProduct(v))publicationErrors.push({field:'name',message:'실제 판매 상품명과 가격·재고·원산지·소개를 확인해주세요. 예시/테스트 이름으로는 운영 모드에서 게시할 수 없습니다.'});
+  if(isSampleProduct(v))publicationErrors.push({field:'name',message:'실제 판매 상품명과 가격·재고·원산지·소개를 확인해주세요. 예시/테스트 이름으로는 운영 모드에서 게시할 수 없습니다.'});
   if(!v.description)publicationErrors.push({field:'description',message:'고객에게 보여줄 최종 소개 문구를 입력해주세요.'});
   if(!p.options.length)publicationErrors.push({field:'options',message:'판매 중인 옵션이 없습니다. 게시 체크를 해제하고 정보를 먼저 저장한 뒤, 아래에서 판매 옵션을 추가해주세요.'});
   if(req.body.reviewed!=='yes')publicationErrors.push({field:'publish-reviewed',message:'저장 버튼 위의 ‘소개 내용을 직접 확인했습니다’ 항목에 체크해주세요. 관리자 로그인과 별도의 게시 확인 항목입니다.'});

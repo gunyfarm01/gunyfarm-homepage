@@ -14,7 +14,7 @@ import {hashPassword} from '../src/security.js';
 
 test('실제 운영: 회원 배송지, 동의 원문, 주문 및 예시 상품 보호',async t=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-member-'));
- const {app,db}=createApp({dataDir:dir,mode:'live',production:false,sms:'mock',ai:'mock',external:false,secret:'member-test-secret'.repeat(4)}),data=repository(db);
+ const {app,db}=createApp({dataDir:dir,production:false,sms:'mock',ai:'mock',external:false,secret:'member-test-secret'.repeat(4)}),data=repository(db);
  const customer=request.agent(app),other=request.agent(app),admin=request.agent(app),pw='test-only-password-123';
  const post=async(agent,url,payload)=>{const page=await agent.get('/login');return agent.post(url).type('form').send({_csrf:page.text.match(/name="csrf-token" content="([^"]+)"/)[1],...payload});};
  const versions=async()=>Object.fromEntries(Object.entries(policyDocuments(await data.settings())).map(([k,d])=>[k+'_version',d.version]));

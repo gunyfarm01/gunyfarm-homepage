@@ -15,8 +15,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: APP_MODE
-        value: live
       - key: NODE_VERSION
         value: ">=22.14.0 <23"
       - key: DATABASE_PROVIDER
@@ -24,7 +22,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: MONGODB_DATABASE
-        value: gunyfarm
+        value: gunyfarm_DB
       - key: CREDENTIALS_ENCRYPTION_KEY
         sync: false
       - key: DATA_DIR
@@ -36,9 +34,9 @@ services:
       - key: PERSISTENT_STORAGE_CONFIRMED
         sync: false
       - key: SMS_MODE
-        value: solapi
+        value: mock
       - key: ALLOW_EXTERNAL_CALLS
-        sync: false
+        value: "false"
       - key: SOLAPI_API_KEY
         sync: false
       - key: SOLAPI_API_SECRET

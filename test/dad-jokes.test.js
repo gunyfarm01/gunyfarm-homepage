@@ -41,7 +41,7 @@ test('예약·종료·캐릭터 대상과 안전한 이벤트 링크',()=>{
 });
 test('관리자 권한·CSRF·저장 검증, 공개 설정 갱신 및 비공개 예약 이벤트',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-dad-jokes-'));
- const {app,db}=createApp({dataDir:dir,databaseProvider:'sqlite',mode:'demo',production:false,ai:'mock',sms:'mock',secret:'dad-jokes-test-'.repeat(5)});
+ const {app,db}=createApp({dataDir:dir,databaseProvider:'sqlite',production:false,ai:'mock',sms:'mock',secret:'dad-jokes-test-'.repeat(5)});
  const admin=request.agent(app),customer=request.agent(app),post=async(agent,url,value)=>{const csrf=(await agent.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];return agent.post(url).type('form').send({_csrf:csrf,...value});};
  try{
   const password='dad-jokes-test-12345';for(const [phone,role]of [['01000000111','admin'],['01000000222','customer']])db.prepare('INSERT INTO users(name,phone,hash,role) VALUES(?,?,?,?)').run('테스트',phone,await hashPassword(password),role);

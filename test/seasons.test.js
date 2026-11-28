@@ -1,3 +1,4 @@
+import {prepareStore} from './fixtures/store.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -23,12 +24,12 @@ test('season changes at Korea midnight, including month and year boundaries',()=
 });
 test('server renders monthly season before scripts and applies the same season to home and orders',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'guny-season-test-'));let now=Date.parse('2026-11-30T14:59:59Z');
- const {app,data}=createApp({dataDir:dir,production:false,databaseProvider:'sqlite',mode:'demo',ai:'mock',sms:'mock',secret:'season-test'.repeat(8),now:()=>now});
+ const {app,data}=createApp({dataDir:dir,production:false,databaseProvider:'sqlite',ai:'mock',sms:'mock',secret:'season-test'.repeat(8),now:()=>now});
  try{
-  const client=request.agent(app);let home=await client.get('/');assert.equal(home.status,200);assert.match(home.text,/data-season="autumn" data-season-month="11"/);
+  const versions=await prepareStore(data);const client=request.agent(app);let home=await client.get('/');assert.equal(home.status,200);assert.match(home.text,/data-season="autumn" data-season-month="11"/);
   now+=1000;home=await client.get('/');assert.match(home.text,/data-season="winter" data-season-month="12"/);assert.match(home.text,/12월 · 눈 내리는 겨울/);
   const csrf=(await client.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
-  await client.post('/signup').type('form').send({_csrf:csrf,name:'검사',phone:'01000000901',password:'season-test-password',consent:'yes'});
+  await client.post('/signup').type('form').send({_csrf:csrf,...versions,terms_consent:'yes',age_confirmed:'yes',name:'검사',phone:'01000000901',password:'season-test-password',consent:'yes'});
   const token=(await client.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];await client.post('/login').type('form').send({_csrf:token,phone:'01000000901',password:'season-test-password'});
   const orders=await client.get('/orders');assert.equal(orders.status,200);assert.match(orders.text,/delivery-winter.webp/);assert.match(orders.text,/data-season="winter"/);
   assert.equal((orders.text.match(/data-delivery-step=/g)||[]).length,4);assert.match(orders.text,/id="delivery-large-dialog"/);

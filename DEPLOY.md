@@ -1,60 +1,30 @@
-# 사이트 테스트 및 운영 배포
+# 사이트 운영 배포
 
-## DB 결정 전: Render 테스트 모드
+사이트는 실사용 규칙으로만 실행합니다. preview/demo 전환, 가상 상품 자동 생성, 테스트 전용 회원 복구와 주문 우회는 제거했습니다. 기존 `APP_MODE`, `PREVIEW_ADMIN_PASSWORD` 환경변수는 삭제해도 됩니다. 기존 Atlas 자료를 자동 삭제하거나 변경하지 않습니다. `[예시]`·`[테스트]` 상품은 보존하되 고객 화면과 주문에서 제외합니다.
 
-운영 DB를 선택하기 전에 `APP_MODE=preview`로 화면과 기능을 시험할 수 있습니다. 임시 SQLite에 가상 상품 20개를 자동 준비합니다. 회원가입, 상품 상세, 장바구니, 주문, 게시판을 테스트할 수 있으며 실제 문자·AI·우체국 자동 조회는 사용하지 않습니다. 테스트 데이터는 운영 데이터로 이전하지 마세요.
+## 현재 Render · Atlas 구성
 
-기존 Render 서비스는 수정된 코드를 GitHub에 반영한 뒤 **Environment**에서 아래 환경변수를 저장하고 재배포합니다. 기존 서비스에 YAML 파일을 추가하는 것만으로 환경변수가 적용되지는 않습니다.
+회원·관리자·상품·주문·사진은 `gunyfarm_DB`에 저장합니다. Render Environment에서 다음 값을 사용합니다. 기존 서비스에 render.yaml을 추가하는 것만으로 환경변수가 바뀌지는 않습니다.
 
 ```dotenv
 NODE_ENV=production
-APP_MODE=preview
-DATABASE_PROVIDER=sqlite
-AI_MODE=mock
+DATABASE_PROVIDER=mongodb
+MONGODB_DATABASE=gunyfarm_DB
+PUBLIC_URL=https://gunyfarm.kr
+PERSISTENT_STORAGE_CONFIRMED=true
 SMS_MODE=mock
+AI_MODE=mock
 ALLOW_EXTERNAL_CALLS=false
 EPOST_TRACKING_ENABLED=false
 ```
 
-`PUBLIC_URL`을 생략하면 Render가 제공하는 `RENDER_EXTERNAL_URL`을 사용합니다. 이미 설정했다면 실제 HTTPS 주소로 바꾸세요. MongoDB 연결 문자열, SOLAPI 키, 영속 디스크 확인은 테스트 모드에 필요하지 않습니다. `SESSION_SECRET`을 생략하면 임시 보안키를 자동 생성하며 재시작 후 다시 로그인해야 합니다. 직접 지정한다면 48자 이상의 무작위 값을 사용합니다. HTTPS, 보안 쿠키, 로그인·관리자 권한, 요청 위조 방지는 테스트 모드에서도 유지됩니다.
+`MONGODB_URI`에는 기존 Atlas 연결 문자열을 유지합니다. `SESSION_SECRET`에는 48자 이상의 무작위 비밀값을 입력하고 재배포 시 유지합니다. `PERSISTENT_STORAGE_CONFIRMED=true`는 Atlas 연결 또는 영속 디스크 확인을 뜻하며 백업을 자동 구성하지 않습니다. 백업/복구는 아래 절차로 별도 준비합니다.
 
-SQLite 테스트 DB와 업로드 파일은 OS 임시 폴더의 `gunyfarm-preview`에 저장하며 기존 `DATA_DIR`와 분리합니다. 재시작·재배포 시 테스트 계정·주문·설정이 사라질 수 있으므로 **가상 정보만 입력**하세요. 빈 저장소에만 상품을 생성하고, 이미 생성된 테스트 상품은 재시작 때 중복 추가하거나 덮어쓰지 않습니다. 기존 데이터가 있는 미표시 저장소 또는 실제 문자·AI·배송 조회가 켜져 있으면 테스트 모드 시작을 거부합니다. Atlas를 사용할 때는 아래 설정을 따릅니다.
+첫 관리자 계정이 없다면 `INITIAL_ADMIN_PASSWORD`를 비밀 환경변수로 입력합니다(10~128자). 서버가 처음 시작할 때 `admin` 아이디를 생성하고 비밀번호는 해시로 저장합니다. 기존 계정의 비밀번호나 권한은 바꾸지 않습니다. 생성 확인 후 이 환경변수를 제거해도 계정은 유지됩니다. 터미널에서는 `npm run admin:create`도 사용할 수 있습니다.
 
-관리자 계정은 기본으로 생성하지 않습니다. 테스트 관리자 `admin`을 처음 만들려면 Render 비밀 환경변수 `PREVIEW_ADMIN_PASSWORD`에 10자 이상의 비밀번호를 입력합니다. 저장소에는 scrypt 해시만 저장하며 이미 있는 관리자 비밀번호는 변경하지 않습니다. 서버 터미널의 `npm run admin:create`로 `admin` 또는 관리자 휴대폰 번호를 직접 등록해도 됩니다. 가입한 일반 회원에게 관리자 권한을 자동 부여하지 않습니다.
+`SMS_MODE=mock`은 문자 미발송 설정입니다. 회원·상품·주문 저장은 정상 동작하며 주문은 관리자 화면에서 확인합니다. 문자 인증 기반 아이디·비밀번호 찾기는 문자 연결 전까지 사용할 수 없습니다. 실제 문자 발송이 필요할 때만 SOLAPI 정보와 `ALLOW_EXTERNAL_CALLS=true`를 설정합니다.
 
-새 테스트 서비스를 Blueprint로 만들 때는 `render.preview.yaml`을 선택합니다. 기존 `render.yaml`은 **Atlas를 선택했을 때의 운영 예시**입니다. DB를 아직 결정하지 않았다면 운영용 설정을 먼저 적용할 필요가 없습니다.
-
-확인 순서: 배포 로그의 `테스트 모드` 안내 → `/healthz`의 `ok: true` → 화면 상단 `테스트 매장` 표시 → 가상 정보로 가입·장바구니·주문 확인. 테스트 종료 후 운영 전환은 `APP_MODE=live`와 선택한 DB, 영속 저장소, HTTPS, 보안키, 문자 설정을 모두 준비한 다음 진행합니다. 설정이 부족한 운영 서버가 자동으로 테스트 모드로 바뀌지는 않습니다.
-
-[Render 환경변수](https://render.com/docs/environment-variables), [임시 파일시스템 및 영속 디스크](https://render.com/docs/disks)
-
-## 운영 DB로 MongoDB Atlas를 선택할 경우
-
-### Atlas를 쓰면서 테스트 모드 유지하기
-
-현재 Render 서비스의 **Environment → Edit / Add Environment Variable**에 다음을 함께 지정하고 저장·배포합니다.
-
-| 항목 | 값 |
-|---|---|
-| `APP_MODE` | `preview` |
-| `DATABASE_PROVIDER` | `mongodb` |
-| `MONGODB_URI` | Atlas의 Connect → Drivers에서 받은 연결 문자열. DB 사용자 비밀번호를 넣은 비밀값 |
-| `MONGODB_DATABASE` | `gunyfarm_DB` |
-| `PREVIEW_ADMIN_PASSWORD` | 선택: 처음 만들 `admin` 계정의 비밀번호. 소스·채팅·로그에 넣지 않음 |
-| `AI_MODE` / `SMS_MODE` | `mock` / `mock` 유지 |
-| `ALLOW_EXTERNAL_CALLS` / `EPOST_TRACKING_ENABLED` | `false` / `false` 유지 |
-
-Atlas Database Access에는 `gunyfarm_DB` DB에 readWrite 권한을 가진 DB 사용자를 준비하고, Network Access에는 Render 서비스의 Outbound IP 대역을 허용합니다. 웹사이트의 `admin` 계정과 Atlas DB 사용자는 별개입니다. URI 내 비밀번호의 특수문자는 URL 인코딩합니다. Render 입력란에는 `.env`와 달리 값을 감싸는 따옴표를 넣지 않습니다.
-
-테스트 모드는 `APP_MODE=preview`로 결정하며 DB 이름에 `_preview` 접미사를 붙일 필요는 없습니다. `gunyfarm_DB`처럼 지정한 홈페이지용 DB를 그대로 사용하고 `admin`, `config`, `local` 시스템 DB는 거부합니다. 새 빈 테스트 DB에는 가상 상품 20개를 생성합니다. 기존 테스트 데이터는 보존하고, 시험용 표시가 없는 기존 데이터가 있다면 덮어쓰지 않고 중단합니다. 현재 임시 SQLite의 계정·주문·설정은 Atlas로 자동 이전하지 않습니다. Atlas 전환 후 계정·상품·주문·사진은 선택한 DB에 저장되어 웹서비스 재배포 후에도 유지됩니다. 안정적인 로그인 세션 유지를 위해 기존 `SESSION_SECRET` 값을 유지하세요.
-
-`PREVIEW_ADMIN_PASSWORD`는 첫 계정 생성용입니다. Atlas에서 `admin` 로그인 확인 후 제거해도 해당 계정은 유지되고, 이후 비밀번호 변경은 `/account/password`에서 합니다. 기존 `admin` 계정이 있으면 환경변수 변경으로 비밀번호를 재설정하지 않습니다. 이 자동 생성 기능은 운영 모드에서는 동작하지 않습니다.
-
-### 실제 운영으로 전환하기
-
-현재 로컬 매장은 `DATABASE_PROVIDER=sqlite`로 유지됩니다. 코드는 Atlas 전환을 지원하지만 실제 운영 DB 선택과 데이터 이전은 별도로 진행합니다.
-
-연결 정보 입력 파일은 프로젝트 최상위의 `.env`입니다. 현재 PC 경로는 `E:\12.nodeJS\GunyFarm\.env`이며 웹서버, Atlas, 보안키, 문자, 날씨, AI 항목을 한글 주석으로 구분했습니다. `.env.example`은 비밀값 없는 배포용 양식입니다. 로컬 `.env`는 서버 재시작 후 적용되며, 호스팅에서는 아래 항목을 업체의 환경변수 설정에 등록합니다. GitHub에는 실제 `.env`를 올리지 않습니다. `DATABASE_PROVIDER` 변경만으로 기존 데이터가 자동 이전되지는 않으므로 아래 이전 순서를 먼저 따르세요.
+관리자에서 실제 상품, 농장·사업자 정보, 입금 계좌, 개인정보 안내·이용약관·배송/환불 안내를 등록하세요. 필수 안내가 비어 있으면 회원가입과 주문 접수를 시작하지 않습니다. 소스의 자동 검증은 임시 DB와 가상 입력을 사용하며 사이트 실행 모드와 별개입니다.
 
 ## 배포 구조
 
@@ -94,7 +64,7 @@ GitHub Actions의 `GunyFarm checks`는 Node.js 22에서 SQLite 회귀 검사와 
 | `DATABASE_PROVIDER` | `mongodb` |
 | `MONGODB_URI` | Atlas에서 받은 `mongodb+srv://…` 연결 문자열. 비밀값으로 저장 |
 | `MONGODB_DATABASE` | 대상 DB 이름, 기본 `gunyfarm` |
-| `NODE_ENV` / `APP_MODE` | 운영은 `production` / `live` |
+| `NODE_ENV` | `production` |
 | `PUBLIC_URL` | 실제 HTTPS 도메인, 끝의 `/` 제외 |
 | `SESSION_SECRET` | 고유한 랜덤 48자 이상. 재배포 때 유지 |
 | `CREDENTIALS_ENCRYPTION_KEY` | 랜덤 32바이트 base64. 기상청 키 저장 후 변경하면 복호화 불가하므로 안전하게 보관 |
@@ -103,13 +73,13 @@ GitHub Actions의 `GunyFarm checks`는 Node.js 22에서 SQLite 회귀 검사와 
 | `EPOST_SERVICE_KEY` | 공공데이터포털의 우정사업본부 국내우편 배송조회 서비스 인증키. 서버 비밀값으로 저장 |
 | `EPOST_ALLOW_HTTP` | 기본 `false`(HTTPS). 공식 구형 서비스가 HTTP만 지원하는 환경에서 전송 위험을 확인한 경우에만 `true` |
 | `DATA_DIR` | 임시 날씨 캐시 경로. 예: `/tmp/gunyfarm-cache` |
-| `PERSISTENT_STORAGE_CONFIRMED` | Atlas 연결과 백업/복구 방식을 확인한 뒤 `true` |
-| `SMS_MODE` | 기존 운영 정책에 따라 `solapi` |
+| `PERSISTENT_STORAGE_CONFIRMED` | Atlas 연결 또는 영속 디스크를 확인한 뒤 `true` |
+| `SMS_MODE` | 문자 미발송 `mock`, 실제 발송 `solapi` |
 | `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`, `SOLAPI_FROM`, `ADMIN_NOTIFY_PHONE` | 기존 주문 알림 설정 |
 | `ALLOW_EXTERNAL_CALLS` | 실제 문자 전송을 사용할 때 `true` |
 | `AI_MODE` | `mock`으로 시작 가능. 실제 AI는 별도 설정 |
 
-기존 운영 모드의 HTTPS·문자·필수 설정 검사는 유지했습니다. 값이 부족하면 서버를 시작하지 않습니다. 저장소 연결 실패 시 URI나 비밀번호를 로그에 출력하지 않습니다. 호스팅의 PORT를 사용하며 Render 외 서비스에서 프록시를 사용할 경우 `trust proxy` 구성도 확인하세요.
+HTTPS·세션 비밀값·영속 저장소 검사는 유지합니다. 필수 값이 부족하면 서버를 시작하지 않습니다. 문자 서비스를 연결하는 경우에만 실제 문자 설정을 검사합니다. 저장소 연결 실패 시 URI나 비밀번호를 로그에 출력하지 않습니다. 호스팅의 PORT를 사용하며 Render 외 서비스에서 프록시를 사용할 경우 `trust proxy` 구성도 확인하세요.
 
 ## 우체국 배송 조회
 
@@ -147,6 +117,6 @@ Atlas의 백업 기능 또는 MongoDB Database Tools로 DB 전체를 백업합�
 
 Atlas에서 쓰기를 시작하기 전에는 `DATABASE_PROVIDER=sqlite`와 보관한 원본 DB로 돌아갈 수 있습니다. Atlas에서 새 주문·고객·재고 변경이 발생한 뒤에는 옛 SQLite로 바로 바꾸면 그 변경이 유실됩니다. 그 경우에는 쓰기를 중단하고 추가 데이터를 먼저 조정해야 합니다. 역방향 자동 동기화는 제공하지 않습니다.
 
-현재 세션과 주문은 DB를 공유하는 여러 앱 인스턴스에서 검사했습니다. 로그인 시도 제한은 프로세스 메모리 기반이므로 운영 기본값은 1개 인스턴스입니다. 다중 인스턴스 확장 전에는 공유 요청 제한 저장소와 전체 운영 부하를 별도로 검증하세요. 실제 Atlas 클러스터와 호스팅 서비스의 배포, 네트워크, 청구, 외부 문자 발송은 연결 정보가 없어 아직 검증하지 않았습니다.
+현재 세션과 주문은 DB를 공유하는 여러 앱 인스턴스에서 검사했습니다. 로그인 시도 제한은 프로세스 메모리 기반이므로 운영 기본값은 1개 인스턴스입니다. 다중 인스턴스 확장 전에는 공유 요청 제한 저장소와 전체 운영 부하를 별도로 검증하세요. 실제 외부 문자 발송은 별도 연결이 필요합니다.
 
 참고: [MongoDB 트랜잭션](https://www.mongodb.com/docs/drivers/node/current/crud/transactions/), [GridFS](https://www.mongodb.com/docs/drivers/node/current/crud/gridfs/).

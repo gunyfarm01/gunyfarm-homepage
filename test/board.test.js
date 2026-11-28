@@ -10,7 +10,7 @@ import {migrationPlan} from '../src/storage/migrate.js';
 
 test('customer board: public reading, authenticated writing, owner replies and reversible moderation',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'guny-board-test-'));
- const {app,data}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock',secret:'board-test-only-'.repeat(5)});
+ const {app,data}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock',secret:'board-test-only-'.repeat(5)});
  try{
   const customer=request.agent(app),admin=request.agent(app),visitor=request.agent(app),password='board-test-only-password';
   const hash=await hashPassword(password);

@@ -1,3 +1,4 @@
+import {prepareStore} from './fixtures/store.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {MongoMemoryReplSet} from 'mongodb-memory-server';
@@ -20,16 +21,16 @@ import {policyDefaults,policyDocuments} from '../src/policies.js';
 test('MongoDB replica set: admin, photos, auth, shared sessions, orders and lossless import',{timeout:180000},async t=>{
  const repl=await MongoMemoryReplSet.create({replSet:{count:1,storageEngine:'wiredTiger'}});
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'guny-atlas-test-'));
- const c={databaseProvider:'mongodb',mongodbUri:repl.getUri(),mongodbDatabase:'guny_test',dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock',secret:'mongodb-test-secret'.repeat(4),credentialsKey:randomBytes(32).toString('base64')};
+ const c={databaseProvider:'mongodb',mongodbUri:repl.getUri(),mongodbDatabase:'guny_test',dataDir:dir,production:false,ai:'mock',sms:'mock',secret:'mongodb-test-secret'.repeat(4),credentialsKey:randomBytes(32).toString('base64')};
  let runtime,second,migrationStore;
  try{
-  runtime=await createRuntime(c);const {app,data}=runtime;
+  runtime=await createRuntime(c);const {app,data}=runtime;const versions=await prepareStore(data);
   const pw='test-only-password-123';
   const adminId=(await data.insert('users',{phone:'01011112222',name:'테스트 관리',hash:await hashPassword(pw),role:'admin'})).id;
   const admin=request.agent(app),customer=request.agent(app),stranger=request.agent(app);
-  const post=async(agent,url,payload)=>{const page=await agent.get('/login');assert.equal(page.status,200);const token=page.text.match(/name="csrf-token" content="([^"]+)"/)[1];return url.startsWith('/api/')?agent.post(url).set('x-csrf-token',token).send(payload):agent.post(url).type('form').send({_csrf:token,...payload});};
+  const post=async(agent,url,payload)=>{const page=await agent.get('/login');assert.equal(page.status,200);const token=page.text.match(/name="csrf-token" content="([^"]+)"/)[1];return url.startsWith('/api/')?agent.post(url).set('x-csrf-token',token).send(payload):agent.post(url).type('form').send({_csrf:token,...(url==='/signup'?{terms_consent:'yes',age_confirmed:'yes',...versions}:{}),...payload});};
   let pid,oid,userId,orderId;
-  const order=()=>({token:randomUUID(),optionId:oid,quantity:1,recipient:'검사 고객',phone:'01012345678',postcode:'12345',address:'검사 주소 123',address_detail:'1호',memo:'',consent:'yes'});
+  const order=()=>({...versions,token:randomUUID(),optionId:oid,quantity:1,recipient:'검사 고객',phone:'01012345678',postcode:'12345',address:'검사 주소 123',address_detail:'1호',memo:'',consent:'yes'});
   await t.test('real Mongo administrator registration and 3D placement/photo persistence',async()=>{
    assert.equal((await request(app).get('/healthz')).body.ok,true);
    assert.equal((await post(admin,'/login',{phone:'01011112222',password:pw})).status,302);

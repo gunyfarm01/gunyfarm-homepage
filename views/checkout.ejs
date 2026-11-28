@@ -1,5 +1,5 @@
 <a href="<%= cart?'/cart':'/products/'+p.id %>" class="back">← <%= cart?'장바구니로':'상품으로' %></a><h1>주문서 작성</h1><p>배송지와 결제 금액을 확인해주세요.</p>
-<% const accepting=c.mode!=='live'||orderReadiness.ready; %>
+<% const accepting=orderReadiness.ready; %>
 <% if(!accepting){ %><p class="notice" role="status">농장의 입금·운영 안내를 준비하고 있습니다. 주문 접수가 시작되면 이용해주세요.</p><% } %>
 <div class="checkout-grid"><form action="/orders" method="post" class="panel">
  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="token" value="<%= token %>">
@@ -12,4 +12,4 @@
  <div class="consent-detail"><p>주문 이행을 위해 받는 분의 이름·연락처·주소와 주문정보를 처리합니다. 배송은 우체국택배에 위탁하며 배송에 필요한 정보를 전달합니다. 계약·결제·배송 기록은 법령에 따라 5년 보관합니다.</p></div>
  <label class="check"><input type="checkbox" name="consent" value="yes" required><span>주문 상품·배송지·결제 금액과 <a href="/policy#terms" target="_blank" rel="noopener">이용약관</a>, <a href="/policy#returns" target="_blank" rel="noopener">배송·교환·환불 안내</a> 및 <a href="/policy#privacy" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했습니다.</span></label>
  <button class="button full" data-once <%= accepting?'':'disabled' %>><%= money(cart?cart.total:o.price*quantity+p.shipping) %> 주문 접수</button>
-</form><aside class="panel order-summary"><span class="eyebrow green">YOUR ORDER</span><%- include('checkout-summary') %><div class="notice"><b>입금 안내</b><p>은행: <%= settings.bank||'등록 준비 중' %><br>계좌번호: <%= settings.account||'등록 준비 중' %><br>예금주: <%= settings.holder||'등록 준비 중' %></p>주문 접수와 입금 확인은 별도입니다. 관리자가 입금 확인 후 발송합니다.</div><% if(c.mode==='demo'){ %><p class="error-text">데모 체험에서는 실제 입금하지 마세요.</p><% } %></aside></div>
+</form><aside class="panel order-summary"><span class="eyebrow green">YOUR ORDER</span><%- include('checkout-summary') %><div class="notice"><b>입금 안내</b><p>은행: <%= settings.bank||'등록 준비 중' %><br>계좌번호: <%= settings.account||'등록 준비 중' %><br>예금주: <%= settings.holder||'등록 준비 중' %></p>주문 접수와 입금 확인은 별도입니다. 관리자가 입금 확인 후 발송합니다.</div></aside></div>

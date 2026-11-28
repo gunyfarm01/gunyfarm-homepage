@@ -13,7 +13,7 @@ import {mountCharacter} from '../public/shop-characters.js';
 
 test('캐릭터 관리자 권한·입력 검증·영속 저장·공개 장면 전달',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'guny-characters-'));
- const {app,db}=createApp({dataDir:dir,production:false,mode:'demo',ai:'mock',sms:'mock',secret:'character-test-secret'.repeat(4)});
+ const {app,db}=createApp({dataDir:dir,production:false,ai:'mock',sms:'mock',secret:'character-test-secret'.repeat(4)});
  const admin=request.agent(app),customer=request.agent(app);
  const csrf=async agent=>(await agent.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
  const post=async(agent,url,data)=>{const token=await csrf(agent);return agent.post(url).type('form').send({_csrf:token,...data});};

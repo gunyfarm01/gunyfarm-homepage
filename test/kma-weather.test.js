@@ -101,7 +101,7 @@ test('기상청: 승인 후 수동 연결 확인은 이전 실패 캐시를 건�
 test('기상청 관리자: 권한·CSRF·승인 후 즉시 재등록·암호화 저장·공개 응답 비노출',async()=>{
  const dir=temp();let calls=0,approved=false;
  const good='test-only-kma-valid-secret',bad='test-only-kma-invalid-secret';
- const {app,db}=createApp({dataDir:dir,mode:'demo',production:false,kmaAuthKey:'',now:()=>time,secret:'kma-test-session'.repeat(5),weatherFetch:async url=>{calls++;return response(approved&&url.searchParams.get('authKey')===good?fixture():{response:{header:{resultCode:'30'}}});}});
+ const {app,db}=createApp({dataDir:dir,production:false,kmaAuthKey:'',now:()=>time,secret:'kma-test-session'.repeat(5),weatherFetch:async url=>{calls++;return response(approved&&url.searchParams.get('authKey')===good?fixture():{response:{header:{resultCode:'30'}}});}});
  const agent=request.agent(app),customer=request.agent(app);
  const token=async a=>(await a.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
  const post=async(a,url,data)=>{const csrf=await token(a);return a.post(url).type('form').send({_csrf:csrf,...data});};

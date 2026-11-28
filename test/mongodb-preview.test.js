@@ -7,10 +7,10 @@ import request from 'supertest';
 
 test('Atlas preview seeds once, stores an administrator and preserves changes across restarts',{timeout:180000},async()=>{
  const repl=await MongoMemoryReplSet.create({replSet:{count:1,storageEngine:'wiredTiger'}});
- const settings={mode:'preview',production:false,databaseProvider:'mongodb',mongodbUri:repl.getUri(),mongodbDatabase:'gunyfarm_preview',ai:'mock',sms:'mock',external:false,epostEnabled:false,secret:'fixture-preview-session-'.repeat(3),previewAdminPassword:'fixture-mongo-admin-password'};
+ const settings={mode:'preview',production:false,databaseProvider:'mongodb',mongodbUri:repl.getUri(),mongodbDatabase:'gunyfarm_DB',ai:'mock',sms:'mock',external:false,epostEnabled:false,secret:'fixture-preview-session-'.repeat(3),previewAdminPassword:'fixture-mongo-admin-password'};
  let first,second;
  try{
-  first=await createRuntime(settings);assert.equal(first.data.kind,'mongodb');assert.equal(await first.data.count('products'),20);
+  first=await createRuntime(settings);assert.equal(first.data.kind,'mongodb');assert.equal(first.data.db.databaseName,'gunyfarm_DB');assert.equal(await first.data.count('products'),20);
   const admin=await first.data.one('users',{phone:'admin'});assert.equal(admin.role,'admin');assert.ok(await verifyPassword(settings.previewAdminPassword,admin.hash));
   const client=request.agent(first.app),page=await client.get('/login'),token=page.text.match(/name="csrf-token" content="([^"]+)"/)[1];
   assert.equal((await client.post('/login').type('form').send({_csrf:token,phone:'admin',password:settings.previewAdminPassword})).headers.location,'/admin');

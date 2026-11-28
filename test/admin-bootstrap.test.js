@@ -35,10 +35,12 @@ test('customer signup cannot claim admin and a customer with that reserved ID ca
  await assert.rejects(()=>seedPreviewAdmin(r.data,'another-fixture-password'),/자동 생성/);
  assert.equal((await r.data.one('users',{phone:'admin'})).role,'customer');
 });
-test('Atlas preview requires a separate DB and keeps external services disabled',()=>{
- const mongo={...options,databaseProvider:'mongodb',mongodbUri:'mongodb://127.0.0.1:27017',mongodbDatabase:'gunyfarm_preview'};
+test('Atlas preview accepts the configured app DB, rejects system DBs and keeps external services disabled',()=>{
+ const mongo={...options,databaseProvider:'mongodb',mongodbUri:'mongodb://127.0.0.1:27017',mongodbDatabase:'gunyfarm_DB'};
  const c=config(mongo);assert.equal(c.preview,true);assert.equal(c.databaseProvider,'mongodb');assert.equal(c.sms,'mock');assert.equal(c.external,false);
- for(const database of ['gunyfarm','admin','preview'])assert.throws(()=>config({...mongo,mongodbDatabase:database}),/_preview/);
+ for(const database of ['gunyfarm_DB','gunyfarm_preview'])assert.equal(config({...mongo,mongodbDatabase:database}).mongodbDatabase,database);
+ for(const database of ['admin','config','local','ADMIN'])assert.throws(()=>config({...mongo,mongodbDatabase:database}),/시스템 DB/);
+ for(const database of ['','bad/name'])assert.throws(()=>config({...mongo,mongodbDatabase:database}),/MongoDB 연결 환경설정/);
  assert.throws(()=>config({...mongo,sms:'solapi'}),/테스트 모드/);
 });
 test('live/demo storage never bootstraps a preview administrator',async t=>{

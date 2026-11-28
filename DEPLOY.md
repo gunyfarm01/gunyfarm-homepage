@@ -18,7 +18,7 @@ EPOST_TRACKING_ENABLED=false
 
 `PUBLIC_URL`을 생략하면 Render가 제공하는 `RENDER_EXTERNAL_URL`을 사용합니다. 이미 설정했다면 실제 HTTPS 주소로 바꾸세요. MongoDB 연결 문자열, SOLAPI 키, 영속 디스크 확인은 테스트 모드에 필요하지 않습니다. `SESSION_SECRET`을 생략하면 임시 보안키를 자동 생성하며 재시작 후 다시 로그인해야 합니다. 직접 지정한다면 48자 이상의 무작위 값을 사용합니다. HTTPS, 보안 쿠키, 로그인·관리자 권한, 요청 위조 방지는 테스트 모드에서도 유지됩니다.
 
-테스트 DB와 업로드 파일은 OS 임시 폴더의 `gunyfarm-preview`에 저장하며 기존 `DATA_DIR`와 분리합니다. 재시작·재배포 시 테스트 계정·주문·설정이 사라질 수 있으므로 **가상 정보만 입력**하세요. 빈 저장소에만 상품을 생성하고, 이미 생성된 테스트 상품은 재시작 때 중복 추가하거나 덮어쓰지 않습니다. 운영 DB 연결 또는 실제 문자·AI·배송 조회가 켜져 있으면 테스트 모드 시작을 거부합니다.
+SQLite 테스트 DB와 업로드 파일은 OS 임시 폴더의 `gunyfarm-preview`에 저장하며 기존 `DATA_DIR`와 분리합니다. 재시작·재배포 시 테스트 계정·주문·설정이 사라질 수 있으므로 **가상 정보만 입력**하세요. 빈 저장소에만 상품을 생성하고, 이미 생성된 테스트 상품은 재시작 때 중복 추가하거나 덮어쓰지 않습니다. 기존 데이터가 있는 미표시 저장소 또는 실제 문자·AI·배송 조회가 켜져 있으면 테스트 모드 시작을 거부합니다. Atlas를 사용할 때는 아래 설정을 따릅니다.
 
 관리자 계정은 기본으로 생성하지 않습니다. 테스트 관리자 `admin`을 처음 만들려면 Render 비밀 환경변수 `PREVIEW_ADMIN_PASSWORD`에 10자 이상의 비밀번호를 입력합니다. 저장소에는 scrypt 해시만 저장하며 이미 있는 관리자 비밀번호는 변경하지 않습니다. 서버 터미널의 `npm run admin:create`로 `admin` 또는 관리자 휴대폰 번호를 직접 등록해도 됩니다. 가입한 일반 회원에게 관리자 권한을 자동 부여하지 않습니다.
 
@@ -39,14 +39,14 @@ EPOST_TRACKING_ENABLED=false
 | `APP_MODE` | `preview` |
 | `DATABASE_PROVIDER` | `mongodb` |
 | `MONGODB_URI` | Atlas의 Connect → Drivers에서 받은 연결 문자열. DB 사용자 비밀번호를 넣은 비밀값 |
-| `MONGODB_DATABASE` | `gunyfarm_preview` |
+| `MONGODB_DATABASE` | `gunyfarm_DB` |
 | `PREVIEW_ADMIN_PASSWORD` | 선택: 처음 만들 `admin` 계정의 비밀번호. 소스·채팅·로그에 넣지 않음 |
 | `AI_MODE` / `SMS_MODE` | `mock` / `mock` 유지 |
 | `ALLOW_EXTERNAL_CALLS` / `EPOST_TRACKING_ENABLED` | `false` / `false` 유지 |
 
-Atlas Database Access에는 `gunyfarm_preview` DB에 readWrite 권한을 가진 DB 사용자를 준비하고, Network Access에는 Render 서비스의 Outbound IP 대역을 허용합니다. 웹사이트의 `admin` 계정과 Atlas DB 사용자는 별개입니다. URI 내 비밀번호의 특수문자는 URL 인코딩합니다. Render 입력란에는 `.env`와 달리 값을 감싸는 따옴표를 넣지 않습니다.
+Atlas Database Access에는 `gunyfarm_DB` DB에 readWrite 권한을 가진 DB 사용자를 준비하고, Network Access에는 Render 서비스의 Outbound IP 대역을 허용합니다. 웹사이트의 `admin` 계정과 Atlas DB 사용자는 별개입니다. URI 내 비밀번호의 특수문자는 URL 인코딩합니다. Render 입력란에는 `.env`와 달리 값을 감싸는 따옴표를 넣지 않습니다.
 
-테스트 DB 이름은 반드시 `_preview`로 끝나야 하며 운영 DB 이름으로 시작하면 거부합니다. 새 빈 테스트 DB에는 가상 상품 20개를 생성합니다. 기존 테스트 데이터는 보존하고, 시험용 표시가 없는 기존 데이터가 있다면 덮어쓰지 않고 중단합니다. 현재 임시 SQLite의 계정·주문·설정은 Atlas로 자동 이전하지 않습니다. Atlas 전환 후 계정·상품·주문·사진은 선택한 DB에 저장되어 웹서비스 재배포 후에도 유지됩니다. 안정적인 로그인 세션 유지를 위해 기존 `SESSION_SECRET` 값을 유지하세요.
+테스트 모드는 `APP_MODE=preview`로 결정하며 DB 이름에 `_preview` 접미사를 붙일 필요는 없습니다. `gunyfarm_DB`처럼 지정한 홈페이지용 DB를 그대로 사용하고 `admin`, `config`, `local` 시스템 DB는 거부합니다. 새 빈 테스트 DB에는 가상 상품 20개를 생성합니다. 기존 테스트 데이터는 보존하고, 시험용 표시가 없는 기존 데이터가 있다면 덮어쓰지 않고 중단합니다. 현재 임시 SQLite의 계정·주문·설정은 Atlas로 자동 이전하지 않습니다. Atlas 전환 후 계정·상품·주문·사진은 선택한 DB에 저장되어 웹서비스 재배포 후에도 유지됩니다. 안정적인 로그인 세션 유지를 위해 기존 `SESSION_SECRET` 값을 유지하세요.
 
 `PREVIEW_ADMIN_PASSWORD`는 첫 계정 생성용입니다. Atlas에서 `admin` 로그인 확인 후 제거해도 해당 계정은 유지되고, 이후 비밀번호 변경은 `/account/password`에서 합니다. 기존 `admin` 계정이 있으면 환경변수 변경으로 비밀번호를 재설정하지 않습니다. 이 자동 생성 기능은 운영 모드에서는 동작하지 않습니다.
 

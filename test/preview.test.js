@@ -22,7 +22,7 @@ test('preview starts with only Render test settings and preserves production saf
  assert.throws(()=>config({...settings,production:true,url:'http://example.com'}),/HTTPS/);
  assert.throws(()=>config({...settings,production:true,url:'https://example.com',secret:'weak'}),/48자/);
  assert.throws(()=>config({...settings,production:true,mode:'live',url:'https://example.com'}),/운영 설정/);
- for(const overrides of [{databaseProvider:'mongodb',mongodbUri:'mongodb://sensitive:password@example.com'},{sms:'solapi'},{ai:'openai'},{external:true},{epostEnabled:true}]){
+ for(const overrides of [{databaseProvider:'mongodb',mongodbUri:'invalid://sensitive:password@example.com',mongodbDatabase:'gunyfarm_DB'},{sms:'solapi'},{ai:'openai'},{external:true},{epostEnabled:true}]){
   assert.throws(()=>config({...settings,...overrides}),error=>error instanceof ConfigurationError&&!error.message.includes('password'));
  }
 });

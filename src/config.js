@@ -12,9 +12,9 @@ export function config(overrides={}) {
  external:process.env.ALLOW_EXTERNAL_CALLS==='true', kmaAuthKey:process.env.KMA_AUTH_KEY||'', ...overrides};
  c.preview=c.mode==='preview';
  if(c.preview){
-  // Preview stays opt-in and isolates test records from the production DB name.
+  // Preview stays opt-in. Seeding separately refuses an existing unmarked store.
   if(c.ai!=='mock'||c.sms!=='mock'||c.external||c.epostEnabled)throw new ConfigurationError('테스트 모드는 mock AI·문자, ALLOW_EXTERNAL_CALLS=false, EPOST_TRACKING_ENABLED=false가 필요합니다.');
-  if(c.databaseProvider==='mongodb'&&!/^[A-Za-z0-9_-]+_preview$/.test(c.mongodbDatabase))throw new ConfigurationError('Atlas 테스트 모드는 MONGODB_DATABASE를 gunyfarm_preview처럼 _preview로 끝나는 별도 DB 이름으로 지정해주세요.');
+  if(c.databaseProvider==='mongodb'&&['admin','config','local'].includes(c.mongodbDatabase.toLowerCase()))throw new ConfigurationError('MongoDB 시스템 DB는 테스트 저장소로 사용할 수 없습니다. 홈페이지용 DB 이름을 지정해주세요.');
   c.mode='demo';c.dataDir=path.resolve(overrides.previewDataDir||path.join(os.tmpdir(),'gunyfarm-preview'));
   c.kmaAuthKey='';c.epostKey='';c.credentialsKey='';
  }

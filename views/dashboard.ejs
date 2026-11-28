@@ -10,7 +10,7 @@
 </div>
 <div class="admin-section-heading"><div><span class="eyebrow green">A LITTLE CARE, EVERY DAY</span><h2>어떤 일을 해볼까요?</h2></div></div>
 <div class="admin-quick-grid">
- <% for(const [url,icon,title,description] of [['/admin/products','basket','상품 진열하기','상품 정보부터 판매 옵션·재고까지'],['/admin/orders','parcel','꾸러미 보내기','입금 확인부터 고객에게 전달하기까지'],['/admin/characters','friends','친구들 돌보기','캐릭터의 인사말과 움직임 설정'],['/admin/promotions','book','농장 소식 전하기','손님에게 알릴 공지와 이벤트']]){ %>
+ <% for(const [url,icon,title,description] of [['/admin/products','basket','상품 진열하기','상품 정보부터 판매 옵션·재고까지'],['/admin/detail-design','book','상세페이지 꾸미기','5가지 디자인 · 농장 사진 · 이벤트 배너'],['/admin/orders','parcel','꾸러미 보내기','입금 확인부터 고객에게 전달하기까지'],['/admin/characters','friends','친구들 돌보기','캐릭터의 인사말과 움직임 설정'],['/admin/promotions','book','농장 소식 전하기','손님에게 알릴 공지와 이벤트']]){ %>
  <a class="panel admin-quick-card" href="<%= url %>"><span class="admin-quick-icon"><%- include('farm-icon',{icon}) %></span><div><h3><%= title %></h3><p><%= description %></p></div><b aria-hidden="true">→</b></a>
  <% } %>
 </div>

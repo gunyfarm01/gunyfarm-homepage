@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {tables,autoIds,withDefaults} from './schema.js';
+import {detailSettings,productPhotos} from '../../public/detail-design.js';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const digest=rows=>hash(JSON.stringify(rows.map(row=>Object.fromEntries(Object.entries(row).sort(([a],[b])=>a.localeCompare(b))))));
 export async function migrationPlan(sqliteFile,uploadsDir){
@@ -18,7 +19,8 @@ export async function migrationPlan(sqliteFile,uploadsDir){
   db.exec('COMMIT');
  }finally{db.close();}
  const photos=[];
- for(const filename of new Set(rows.products.map(p=>p.photo).filter(Boolean))){
+ const detail=detailSettings(rows.settings.find(s=>s.key==='farm_detail_v1')?.value);
+ for(const filename of new Set([...rows.products.flatMap(p=>[p.photo,...productPhotos(p).map(photo=>photo.filename)]),...detail.photos.map(photo=>photo.filename),detail.banner.filename].filter(Boolean))){
   if(!/^[a-zA-Z0-9-]+\.webp$/.test(filename))throw Error('Unsafe photo filename in source');
   const bytes=await fs.readFile(path.join(uploadsDir,filename));photos.push({filename,bytes,sha256:hash(bytes)});
  }

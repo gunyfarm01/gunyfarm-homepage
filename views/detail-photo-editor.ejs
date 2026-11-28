@@ -1,0 +1,15 @@
+<article class="detail-photo-editor" data-photo-slot>
+ <div class="detail-upload-image">
+  <img src="<%= photo.filename?'/uploads/'+photo.filename:'' %>" alt="<%= photo.title %> 등록 사진" <%= photo.filename?'':'hidden' %>>
+  <div class="detail-empty-photo" <%= photo.filename?'hidden':'' %>><%- include('farm-icon',{icon:'leaf'}) %><span>사진 <%= slot %></span><small>사진을 등록해주세요</small></div>
+  <span class="detail-slot-number"><%= String(slot).padStart(2,'0') %></span>
+ </div>
+ <div class="detail-photo-fields">
+  <label>사진 <%= slot %> 제목<input name="title_<%= slot-1 %>" form="<%= captionForm %>" value="<%= photo.title %>" maxlength="80" required></label>
+  <label>사진 <%= slot %> 설명<textarea name="body_<%= slot-1 %>" form="<%= captionForm %>" rows="3" maxlength="800" placeholder="사진에서 전하고 싶은 이야기를 적어주세요."><%= photo.body %></textarea></label>
+  <form action="<%= baseUrl %>/<%= slot %>" method="post" enctype="multipart/form-data" data-detail-upload data-version="<%= version %>">
+   <label class="detail-file-label">사진 선택<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><button class="button secondary" type="submit">사진 올리기</button><p role="status" class="detail-upload-status"></p>
+  </form>
+  <form action="<%= baseUrl %>/<%= slot %>/remove" method="post" data-photo-remove <%= photo.filename?'':'hidden' %>><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= version %>"><button class="text-button" type="submit">이 사진 삭제</button><p role="status" class="detail-upload-status"></p></form>
+ </div>
+</article>

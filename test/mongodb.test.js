@@ -17,6 +17,7 @@ import {migrationPlan,applyMigration,verifyMigration} from '../src/storage/migra
 import {mongoCredentials} from '../src/storage/credentials.js';
 import {createDeliveryService} from '../src/delivery.js';
 import {policyDefaults,policyDocuments} from '../src/policies.js';
+import {detailSettings,productPhotos} from '../public/detail-design.js';
 
 test('MongoDB replica set: admin, photos, auth, shared sessions, orders and lossless import',{timeout:180000},async t=>{
  const repl=await MongoMemoryReplSet.create({replSet:{count:1,storageEngine:'wiredTiger'}});
@@ -43,6 +44,26 @@ test('MongoDB replica set: admin, photos, auth, shared sessions, orders and loss
    const token=(await admin.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1],bytes=await sharp({create:{width:40,height:40,channels:3,background:'#ca473c'}}).png().toBuffer();
    assert.equal((await admin.post(`/admin/products/${pid}/photo`).set('x-csrf-token',token).attach('photo',bytes,'test.png')).status,200);
    const photo=(await data.product(pid)).photo,response=await customer.get('/uploads/'+photo);assert.equal(response.status,200);assert.match(response.headers['content-type'],/image\/webp/);
+  });
+  await t.test('detail gallery and shared farm/banner settings persist in Atlas storage',async()=>{
+   const token=(await admin.get('/login')).text.match(/name="csrf-token" content="([^"]+)"/)[1];
+   const bytes=await sharp({create:{width:80,height:60,channels:3,background:'#819b58'}}).png().toBuffer();
+   const upload=(url,version)=>admin.post(url).set('x-csrf-token',token).set('x-resource-version',String(version)).set('accept','application/json').attach('photo',bytes,'farm.png');
+   const read=async()=>detailSettings((await data.settings()).farm_detail_v1);
+   for(let i=1;i<=3;i++)assert.equal((await upload('/admin/detail-design/photos/'+i,(await read()).version)).status,200);
+   const captions=Object.fromEntries(Array.from({length:5},(_,i)=>[['title_'+i,'사진 '+i],['body_'+i,'사진 설명']]).flat());
+   assert.equal((await post(admin,'/admin/detail-design',{version:(await read()).version,enabled:'yes',template:'letter',title:'농장 이야기',...captions})).status,302);
+   assert.equal((await upload('/admin/detail-design/banner/photo',(await read()).version)).status,200);
+   assert.equal((await post(admin,'/admin/detail-design/banner',{version:(await read()).version,enabled:'yes',title:'수확 소식',href:'/products/'+pid})).status,302);
+   for(let i=2;i<=5;i++)assert.equal((await upload(`/admin/products/${pid}/detail-photos/${i}`,(await data.product(pid)).version)).status,200);
+   const product=await data.product(pid);assert.equal(productPhotos(product).filter(photo=>photo.filename).length,5);
+   assert.equal((await post(admin,`/admin/products/${pid}/detail-design`,{version:product.version,detail_template:'magazine',...captions})).status,302);
+   const another=await createRuntime(c);
+   try{
+    const html=await request(another.app).get('/products/'+pid);assert.equal(html.status,200);assert.match(html.text,/data-detail-template="magazine"/);assert.match(html.text,/농장 이야기/);assert.match(html.text,/수확 소식/);
+    const detail=detailSettings((await another.data.settings()).farm_detail_v1);assert.equal(detail.template,'letter');assert.equal(detail.enabled,true);
+    for(const name of [...detail.photos.map(photo=>photo.filename),detail.banner.filename,...productPhotos(await another.data.product(pid)).map(photo=>photo.filename)].filter(Boolean))assert.equal((await request(another.app).get('/uploads/'+name)).status,200);
+   }finally{await another.data.close();}
   });
   await t.test('customer credentials, authorization, persisted cart and two app instances',async()=>{
    assert.equal((await post(customer,'/signup',{name:'검사 고객',phone:'01012345678',password:pw,consent:'yes',role:'admin'})).status,302);

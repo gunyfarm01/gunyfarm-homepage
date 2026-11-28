@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {StoreTraffic,storeObstacles,clearPath,distance} from '../public/store-navigation.js';
 import {CharacterDialogue} from '../public/character-dialogue.js';
 import {beeHome} from '../public/checkout-counter.js';
+import {storeSlots} from '../public/store-layout.js';
 
 const ids=['blueberry','plum','peach','bee'],radii=[.855,.805,.88,.735];
 const stops=[{x:-3.65,z:3.8},{x:-1.8,z:-1.95},{x:3.65,z:1.4},beeHome];
@@ -19,7 +20,7 @@ test('swept bodies cannot tunnel through displays, walls, checkout or other char
 });
 test('ten minutes of normal and large characters, converging goals and full wall displays stay separated',()=>{
  for(const size of [1,1.1]){
-  const obstacles=storeObstacles(Array.from({length:5},(_,n)=>({id:n+1,display_slot:11+n}))),traffic=new StoreTraffic(obstacles);
+  const obstacles=storeObstacles(storeSlots.filter(slot=>slot.wall).map(slot=>({id:slot.id+1,display_slot:slot.id}))),traffic=new StoreTraffic(obstacles);
   let travelled=0,yields=0,flights=0;
   for(let tick=0;tick<6000;tick++){
    const requests=ids.map((id,i)=>({id,radius:radii[i]*size,start:stops[i],goal:tick%600<180?stops[3]:stops[(i+Math.floor(tick/300))%4],moving:true,fly:id==='bee',priority:i===0?2:0}));

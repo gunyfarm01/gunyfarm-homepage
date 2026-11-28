@@ -1,0 +1,10 @@
+<section class="panel detail-editor-panel" id="product-photo">
+ <div class="detail-panel-heading"><div><span class="eyebrow green">PRODUCT STORY</span><h2>상품 사진과 상세 디자인</h2></div><a href="/admin/detail-design">공통 농장 소개 관리 →</a></div>
+ <p>대표 사진을 포함해 최대 5장까지 등록해요. 첫 번째 등록 사진이 대표 사진으로 사용됩니다. 사진은 각각 올리고, 제목·설명은 아래 버튼으로 저장해주세요.</p>
+ <form id="product-detail-copy" action="/admin/products/<%= p.id %>/detail-design" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= p.version %>">
+  <label>이 상품의 디자인<select name="detail_template"><option value="">농장 공통 디자인 따르기 · <%= detailTemplates.find(t=>t.id===detailConfig.template).name %></option><% detailTemplates.forEach(t=>{ %><option value="<%= t.id %>" <%= p.detail_template===t.id?'selected':'' %>><%= t.name %></option><% }) %></select></label>
+ </form>
+ <p class="muted">JPG·PNG·WebP · 사진당 5MB / 2천만 화소 이하. 홈페이지 계절에 맞춰 색감과 배경이 자동으로 바뀝니다.</p>
+ <div class="detail-photo-edit-grid"><% productPhotos(p).forEach((photo,i)=>{ %><%- include('detail-photo-editor',{photo,slot:i+1,baseUrl:'/admin/products/'+p.id+'/detail-photos',version:p.version,captionForm:'product-detail-copy'}) %><% }) %></div>
+ <div class="detail-save-row"><button class="button" form="product-detail-copy">상품 사진 설명·디자인 저장</button><% if(p.published){ %><a href="/products/<%= p.id %>" target="_blank" rel="noopener">상품 상세페이지 확인 ↗</a><% } %></div>
+</section>

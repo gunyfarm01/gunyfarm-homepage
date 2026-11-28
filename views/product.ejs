@@ -7,10 +7,12 @@
  const host = characters.find(character=>character.enabled && character.role==='owner');
  const hanging = ['dried_chili','garlic_braid','dried_persimmon','dried_greens'].includes(p.model_type);
 %>
+<div class="detail-story" data-detail-template="<%= detailTemplateId(p.detail_template||detailConfig.template) %>">
 <div class="product-path">
  <a href="<%= shopUrl %>" class="product-back"><span aria-hidden="true">←</span> 매장으로 돌아가기</a>
  <span class="product-notebook-label"><%- include('farm-icon',{icon:'leaf'}) %><span data-season-label><%= season.label %></span></span>
 </div>
+<%- include('detail-story') %>
 <article class="product-notebook" aria-labelledby="product-title">
  <div class="product-showcase">
   <div class="product-photo <%= p.photo?'has-photo':'has-illustration' %><%= hanging?' is-hanging':'' %>">
@@ -23,6 +25,7 @@
    <% } %>
   </div>
   <div class="product-caption"><%- include('farm-icon',{icon:'leaf'}) %><span><%= settings.farm_name || 'Guny Farm' %><small>작은 농장, 다정한 장터</small></span></div>
+  <% const coverPhoto=productPhotos(p).find(photo=>photo.filename&&photo.filename===p.photo); if(coverPhoto?.body){ %><div class="detail-cover-caption"><h3><%= coverPhoto.title %></h3><p class="pre"><%= coverPhoto.body %></p></div><% } %>
   <div class="product-friend">
    <% if(host){ %><img src="/assets/images/shop2d-v1/<%= host.id %>.png" alt="" width="88" height="88"><% } %>
    <div><strong><%= host ? host.name+'의 한마디' : '장터 이용 안내' %></strong><p><%= soldOut ? '지금은 준비한 상품이 모두 나갔어요. 다른 진열대도 둘러보세요!' : '마음에 드셨나요? 옵션과 수량을 고르면 계산대 장바구니에 담아둘게요!' %></p></div>
@@ -59,9 +62,12 @@
   <p class="product-member-note">배송지와 결제 정보는 로그인 후 주문서에서 확인해요.</p>
  </section>
 </article>
+<%- include('detail-product-gallery') %>
 <section class="product-information" id="product-information" aria-labelledby="product-information-title">
  <div class="product-information-heading"><span><%- include('farm-icon',{icon:'book'}) %></span><div><small>꼼꼼히 살펴보세요</small><h2 id="product-information-title">농장에서 적은 상품 이야기</h2></div></div>
  <dl><dt>원산지</dt><dd><%= p.origin %></dd><dt>상품 정보</dt><dd class="pre"><%= p.facts || '등록된 추가 정보가 없습니다.' %></dd></dl>
  <a href="/policy">배송·교환 안내 보기 <span aria-hidden="true">→</span></a>
 </section>
 <a class="product-continue" href="<%= shopUrl %>"><%- include('farm-icon',{icon:'shop'}) %> 다른 상품도 구경할까요? <span>매장으로 →</span></a>
+
+</div>

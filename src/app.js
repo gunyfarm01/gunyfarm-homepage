@@ -3,6 +3,8 @@ import {mountAccountRecovery} from './account-recovery.js';
 import {mountBoard} from './board.js';
 import {createDeliveryService,koreaTime} from './delivery.js';
 import {seasonAt} from '../public/farm-seasons.js';
+import {detailSettings,detailTemplates,productPhotos,templateId,activeDetailBanner} from '../public/detail-design.js';
+import {mountDetailDesign} from './detail-design.js';
 import {orderReadiness,isSampleProduct} from './operating-status.js';
 import {policyDocuments,rememberPolicies,memberCollection,addressCollection} from './policies.js';
 import {policyLawReferences,policyLawsCheckedAt} from './policy-laws.js';
@@ -73,6 +75,7 @@ export function createApp(overrides={}){
  res.locals.money=n=>Number(n).toLocaleString('ko-KR')+'원';
  res.locals.koreaTime=koreaTime;res.locals.deliverySteps=delivery.steps;
  res.locals.seasonNow=c.now?c.now():Date.now();res.locals.season=seasonAt(res.locals.seasonNow);
+ res.locals.detailConfig=detailSettings(publicSettings.farm_detail_v1);res.locals.detailTemplates=detailTemplates;res.locals.productPhotos=productPhotos;res.locals.detailTemplateId=templateId;res.locals.detailPreview=false;res.locals.detailBanner=activeDetailBanner(res.locals.detailConfig.banner,res.locals.seasonNow);
  res.locals.labels={pending:'입금 대기',paid:'입금 확인',new:'발송 준비',shipped:'발송 완료',cancelled:'취소',mock:'문자 미연결 · 미전송',accepted:'제공업체 접수',failed:'실패',unknown:'결과 확인 필요',sending:'전송 처리 중',customer:'고객',admin:'관리자',created:'주문 접수',cancel:'취소'};
  res.set('Cache-Control','no-store');next();
  });
@@ -221,6 +224,7 @@ export function createApp(overrides={}){
  app.get('/orders',auth,async(req,res)=>{const orders=await data.find('orders',{user_id:req.user.id},{sort:{created:-1},limit:50});render(res,'orders',{orders,isAdmin:false,parcels:await Promise.all(orders.map(orderSummary))});});
  app.get('/orders/:id',auth,async(req,res)=>{const o=(await data.one('orders',{id:req.params.id,user_id:req.user.id}));if(!o)throw fail('주문을 찾을 수 없습니다.',404);render(res,'order',{o,isAdmin:false,notifications:[],delivery:await delivery.read(o),postalEnabled:delivery.enabled});});
  app.use('/admin',admin);
+ mountDetailDesign(app,{data,c,render});
  mountDadJokeAdmin(app,data);
  const weatherMessages={
   key_required:'기상청 인증키 등록을 기다리고 있습니다.',
@@ -357,7 +361,9 @@ export function createApp(overrides={}){
  if(!req.file)throw fail('JPG, PNG, WebP 사진 1장(5MB 이하)을 선택해주세요.');
  let buffer;try{const img=sharp(req.file.buffer,{limitInputPixels:20000000,animated:false});const meta=await img.metadata();if(!['jpeg','png','webp'].includes(meta.format))throw Error();buffer=await img.rotate().resize(1600,1600,{fit:'inside',withoutEnlargement:true}).webp({quality:82}).toBuffer();}catch{throw fail('유효한 JPG, PNG, WebP 사진이 아닙니다. 2천만 화소 이하 사진을 사용해주세요.');}
  const filename=randomUUID()+'.webp';if(data.kind==='mongodb')await data.savePhoto(filename,buffer);else await fs.writeFile(path.join(c.dataDir,'uploads',filename),buffer,{flag:'wx'});
- (await data.update('products',{id:p.id},{photo:filename},{version:1}));
+ const gallery=productPhotos(p);gallery[0].filename=filename;
+ const savedPhoto=await data.update('products',{id:p.id,version:p.version},{photo:filename,detail_photos:JSON.stringify(gallery)},{version:1});
+ if(!savedPhoto.changes)throw fail('상품이 수정됐습니다. 새로고침 후 다시 저장해주세요.',409);
  res.json({ok:true});
  });
  app.get('/admin/orders',async(req,res)=>render(res,'orders',{orders:(await data.find('orders',{},{sort:{created:-1},limit:300})),isAdmin:true}));
@@ -384,6 +390,7 @@ export function createApp(overrides={}){
  const validation=err instanceof ZodError,uploadError=err instanceof multer.MulterError;
  const status=err.status||(validation||uploadError?400:500);
  const message=validation?'입력값을 확인해주세요: '+err.issues.map(i=>i.path.join('.')+' '+i.message).join(' / '):uploadError?'업로드 제한: 사진 1장, 5MB 이하를 사용해주세요.':err.expose?err.message:'처리 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.';
+ if(req.path.startsWith('/admin/')&&req.get('accept')==='application/json')return res.status(status).json({error:message});
  if(req.path.startsWith('/api/board')||req.path.startsWith('/api/orders')||(req.is('application/json')&&req.path.startsWith('/cart/')))return res.status(status).json({error:validation&&req.path.startsWith('/api/board')?'글의 분류·제목·내용을 확인해주세요. 제목은 100자, 내용과 답변은 3,000자까지 입력할 수 있어요.':message});
  if(status===500)console.error(err.name,err.code||'internal_error');
  res.status(status);render(res,'error',{message});

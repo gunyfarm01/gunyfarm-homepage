@@ -7,12 +7,12 @@
  const host = characters.find(character=>character.enabled && character.role==='owner');
  const hanging = ['dried_chili','garlic_braid','dried_persimmon','dried_greens'].includes(p.model_type);
 %>
-<div class="detail-story" data-detail-template="<%= detailTemplateId(p.detail_template||detailConfig.template) %>">
+<div class="detail-story">
 <div class="product-path">
  <a href="<%= shopUrl %>" class="product-back"><span aria-hidden="true">←</span> 매장으로 돌아가기</a>
  <span class="product-notebook-label"><%- include('farm-icon',{icon:'leaf'}) %><span data-season-label><%= season.label %></span></span>
 </div>
-<%- include('detail-story') %>
+<% if(detailPreview){ %><%- include('product-detail-preview-controls') %><% } %>
 <article class="product-notebook" aria-labelledby="product-title">
  <div class="product-showcase">
   <div class="product-photo <%= p.photo?'has-photo':'has-illustration' %><%= hanging?' is-hanging':'' %>">
@@ -62,12 +62,9 @@
   <p class="product-member-note">배송지와 결제 정보는 로그인 후 주문서에서 확인해요.</p>
  </section>
 </article>
-<%- include('detail-product-gallery') %>
-<section class="product-information" id="product-information" aria-labelledby="product-information-title">
- <div class="product-information-heading"><span><%- include('farm-icon',{icon:'book'}) %></span><div><small>꼼꼼히 살펴보세요</small><h2 id="product-information-title">농장에서 적은 상품 이야기</h2></div></div>
- <dl><dt>원산지</dt><dd><%= p.origin %></dd><dt>상품 정보</dt><dd class="pre"><%= p.facts || '등록된 추가 정보가 없습니다.' %></dd></dl>
- <a href="/policy">배송·교환 안내 보기 <span aria-hidden="true">→</span></a>
-</section>
+<%- include('detail-event') %>
+<%- include('product-information-sheet') %>
+
 <a class="product-continue" href="<%= shopUrl %>"><%- include('farm-icon',{icon:'shop'}) %> 다른 상품도 구경할까요? <span>매장으로 →</span></a>
 
 </div>

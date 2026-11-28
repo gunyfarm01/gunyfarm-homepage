@@ -1,0 +1,6 @@
+<% if(detailBanner){ %>
+<aside class="detail-event-banner" aria-label="농장 이벤트">
+ <% if(detailBanner.filename){ %><img src="/uploads/<%= detailBanner.filename %>" alt="<%= detailBanner.title %>"><% } %>
+ <div class="detail-event-content"><span class="detail-eyebrow">농장에서 전하는 소식</span><h2><%= detailBanner.title %></h2><% if(detailBanner.body){ %><p class="pre"><%= detailBanner.body %></p><% } %><% if(detailBanner.starts||detailBanner.ends){ %><p class="detail-event-dates"><%= detailBanner.starts?detailBanner.starts.replace('T',' '):'지금부터' %> ~ <%= detailBanner.ends?detailBanner.ends.replace('T',' '):'별도 안내 시까지' %> · 한국 시간</p><% } %><% if(detailBanner.href){ %><a class="detail-event-link" href="<%= detailBanner.href %>">이벤트 자세히 보기 <span aria-hidden="true">→</span></a><% } %></div>
+</aside>
+<% } %>

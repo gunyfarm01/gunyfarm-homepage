@@ -4,7 +4,8 @@ import {mountBoard} from './board.js';
 import {createDeliveryService,koreaTime} from './delivery.js';
 import {seasonAt} from '../public/farm-seasons.js';
 import {detailSettings,detailTemplates,productPhotos,templateId,activeDetailBanner} from '../public/detail-design.js';
-import {mountDetailDesign} from './detail-design.js';
+import {mountDetailDesign,parseProductDetail} from './detail-design.js';
+import {productDetailTemplates,productDetailFields,productDetailContent,productTemplateId} from '../public/product-information.js';
 import {orderReadiness,isSampleProduct} from './operating-status.js';
 import {policyDocuments,rememberPolicies,memberCollection,addressCollection} from './policies.js';
 import {policyLawReferences,policyLawsCheckedAt} from './policy-laws.js';
@@ -75,6 +76,7 @@ export function createApp(overrides={}){
  res.locals.money=n=>Number(n).toLocaleString('ko-KR')+'원';
  res.locals.koreaTime=koreaTime;res.locals.deliverySteps=delivery.steps;
  res.locals.seasonNow=c.now?c.now():Date.now();res.locals.season=seasonAt(res.locals.seasonNow);
+ res.locals.productDetailTemplates=productDetailTemplates;res.locals.productDetailFields=productDetailFields;res.locals.productDetailContent=productDetailContent;res.locals.productTemplateId=productTemplateId;
  res.locals.detailConfig=detailSettings(publicSettings.farm_detail_v1);res.locals.detailTemplates=detailTemplates;res.locals.productPhotos=productPhotos;res.locals.detailTemplateId=templateId;res.locals.detailPreview=false;res.locals.detailBanner=activeDetailBanner(res.locals.detailConfig.banner,res.locals.seasonNow);
  res.locals.labels={pending:'입금 대기',paid:'입금 확인',new:'발송 준비',shipped:'발송 완료',cancelled:'취소',mock:'문자 미연결 · 미전송',accepted:'제공업체 접수',failed:'실패',unknown:'결과 확인 필요',sending:'전송 처리 중',customer:'고객',admin:'관리자',created:'주문 접수',cancel:'취소'};
  res.set('Cache-Control','no-store');next();
@@ -310,7 +312,7 @@ export function createApp(overrides={}){
  app.post('/admin/products', async(req,res)=>{
  const v=productInput.parse(req.body);
  const position=await placementFor(data,v.model_type,req.body);
- const result=(await data.insert('products',{...v,display_page:position[0],display_slot:position[1]}));
+ const result=(await data.insert('products',{...v,...parseProductDetail(req.body),display_page:position[0],display_slot:position[1]}));
  res.redirect('/admin/products/'+result.id);
  });
  app.get('/admin/products/:id',async(req,res)=>{const p=(await data.product(req.params.id));if(!p)throw fail('상품을 찾을 수 없습니다.',404);render(res,'edit',{p,placements:(await data.find('products'))});});

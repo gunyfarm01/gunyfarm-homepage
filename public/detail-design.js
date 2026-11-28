@@ -1,3 +1,4 @@
+import {productTemplateId} from './product-information.js';
 export const detailTemplates=Object.freeze([
  {id:'garden',name:'온실 이야기',note:'큰 농장 전경과 단정한 사진 카드로 소개해요.'},
  {id:'journal',name:'농장 일지',note:'사진과 글을 번갈아 배치해 재배 과정을 풀어내요.'},
@@ -19,7 +20,7 @@ export function productPhotos(p){
 }
 export function detailSettings(value){
  const raw=object(value),banner=object(raw.banner);
- return {version:Number.isInteger(raw.version)?raw.version:0,template:templateId(raw.template),enabled:raw.enabled===true,title:clean(raw.title,100)||'농장을 소개합니다',intro:clean(raw.intro,1200),photos:slots(raw.photos,farmPhotoTopics),banner:{enabled:banner.enabled===true,filename:photoName(banner.filename),title:clean(banner.title,100),body:clean(banner.body,500),href:clean(banner.href,1000),starts:clean(banner.starts,16),ends:clean(banner.ends,16)}};
+ return {version:Number.isInteger(raw.version)?raw.version:0,template:templateId(raw.template),productTemplate:productTemplateId(raw.productTemplate),enabled:raw.enabled===true,title:clean(raw.title,100)||'농장을 소개합니다',intro:clean(raw.intro,1200),photos:slots(raw.photos,farmPhotoTopics),banner:{enabled:banner.enabled===true,filename:photoName(banner.filename),title:clean(banner.title,100),body:clean(banner.body,500),href:clean(banner.href,1000),starts:clean(banner.starts,16),ends:clean(banner.ends,16)}};
 }
 export function activeDetailBanner(banner,now=Date.now()){
  if(!banner.enabled||!banner.title)return null;

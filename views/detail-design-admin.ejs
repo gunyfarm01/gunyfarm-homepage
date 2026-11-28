@@ -1,38 +1,9 @@
-<div class="detail-admin-heading"><div><span class="eyebrow green">OUR FARM, OUR STORY</span><h1>상세페이지 디자인</h1><p>우리 농장의 이야기를 먼저, 상품의 매력을 그다음에.</p></div><a class="button secondary" href="/admin/detail-design/preview?template=<%= detailConfig.template %>&season=<%= season.id %>" target="_blank" rel="noopener">전체 미리보기 ↗</a></div>
-<% if(saved){ %><p class="notice" role="status">상세페이지 설정을 저장했습니다.</p><% } %>
-<nav class="detail-editor-nav" aria-label="상세페이지 편집 항목"><a href="#detail-templates">① 디자인 선택</a><a href="#farm-photos">② 농장 사진·소개</a><a href="#event-banner">③ 이벤트 배너</a><a href="/admin/products">상품별 사진 관리 →</a></nav>
-<form id="farm-detail-copy" action="/admin/detail-design" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>">
- <section class="panel detail-editor-panel" id="detail-templates">
-  <div class="detail-panel-heading"><div><span class="eyebrow green">01 · DESIGN</span><h2>우리 농장에 어울리는 다섯 가지</h2></div><span class="detail-season-chip"><%= season.name %> 디자인 적용 중</span></div>
-  <p>사진과 글은 그대로 두고 배치만 바꿀 수 있어요. 봄·여름·가을·겨울의 색감과 장식은 홈페이지와 함께 바뀝니다.</p>
-  <div class="detail-template-grid"><% detailTemplates.forEach((t,i)=>{ %><div class="detail-template-card"><label><input type="radio" name="template" value="<%= t.id %>" <%= detailConfig.template===t.id?'checked':'' %>><span class="detail-template-mini mini-<%= t.id %>" aria-hidden="true"><i></i><b></b><div><i></i><i></i><i></i></div><em></em><em></em></span><span class="detail-template-number">0<%= i+1 %></span><strong><%= t.name %></strong><small><%= t.note %></small></label><a href="/admin/detail-design/preview?template=<%= t.id %>&season=<%= season.id %>" target="_blank" rel="noopener"><%= t.name %> 미리보기 ↗</a></div><% }) %></div>
- </section>
- <section class="panel detail-editor-panel" id="farm-photos">
-  <div class="detail-panel-heading"><div><span class="eyebrow green">02 · FARM STORY</span><h2>공통 농장 사진과 소개</h2></div><span>사진 3~5장</span></div>
-  <p>모든 상품 상세페이지의 맨 위에 공통으로 표시돼요. 실제 농장 사진을 최소 3장 등록한 뒤 소개를 켜주세요. 미등록 사진은 고객에게 표시되지 않습니다.</p>
-  <label class="check"><input type="checkbox" name="enabled" value="yes" <%= detailConfig.enabled?'checked':'' %>> 상품 상세페이지에 농장 소개 표시</label>
-  <label>농장 소개 제목<input name="title" value="<%= detailConfig.title %>" maxlength="100" required></label>
-  <label>농장 소개글<textarea name="intro" rows="3" maxlength="1200" placeholder="우리 농장과 생산지, 재배 방식에 대해 알려주세요."><%= detailConfig.intro %></textarea></label>
-  <p class="muted">사진당 JPG·PNG·WebP 5MB / 2천만 화소 이하. 사진은 즉시 저장되며, 제목·설명은 아래 저장 버튼으로 적용됩니다.</p>
- </section>
-</form>
-<div class="detail-photo-edit-grid detail-farm-photo-grid"><% detailConfig.photos.forEach((photo,i)=>{ %><%- include('detail-photo-editor',{photo,slot:i+1,baseUrl:'/admin/detail-design/photos',version:detailConfig.version,captionForm:'farm-detail-copy'}) %><% }) %></div>
-<div class="detail-save-row"><button class="button" form="farm-detail-copy">디자인·농장 소개 저장</button><span>상품 사진은 각 상품의 편집 화면에서 최대 5장 등록해요.</span></div>
-<section class="panel detail-editor-panel" id="event-banner">
- <div class="detail-panel-heading"><div><span class="eyebrow green">03 · EVENT</span><h2>이벤트 배너</h2></div><span>전체 상품에 공통 노출</span></div>
- <p>농장 소개 위에 표시됩니다. 이미지 없이 제목과 문구만으로도 배너를 만들 수 있어요. 기간을 지정하면 한국 시간 기준으로 자동으로 나타나고 종료됩니다.</p>
- <div class="detail-banner-editor" data-photo-slot>
-  <div class="detail-upload-image"><img src="<%= detailConfig.banner.filename?'/uploads/'+detailConfig.banner.filename:'' %>" alt="등록한 이벤트 배너" <%= detailConfig.banner.filename?'':'hidden' %>><div class="detail-empty-photo" <%= detailConfig.banner.filename?'hidden':'' %>><%- include('farm-icon',{icon:'leaf'}) %><strong>농장의 반가운 소식</strong><small>권장 비율 3:1 · 중요한 문구는 아래에도 입력해주세요.</small></div></div>
-  <form action="/admin/detail-design/banner/photo" method="post" enctype="multipart/form-data" data-detail-upload data-version="<%= detailConfig.version %>"><label>이벤트 이미지 선택<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><button class="button secondary">배너 이미지 올리기</button><p class="detail-upload-status" role="status"></p></form>
-  <form action="/admin/detail-design/banner/photo/remove" method="post" data-photo-remove <%= detailConfig.banner.filename?'':'hidden' %>><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>"><button class="text-button">배너 이미지 삭제</button><p class="detail-upload-status" role="status"></p></form>
- </div>
- <form action="/admin/detail-design/banner" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>">
-  <label class="check"><input type="checkbox" name="enabled" value="yes" <%= detailConfig.banner.enabled?'checked':'' %>> 이벤트 배너 표시</label>
-  <label>이벤트 제목<input name="title" maxlength="100" value="<%= detailConfig.banner.title %>" placeholder="예: 이번 주 제철 과일 소식"></label>
-  <label>안내 문구<textarea name="body" maxlength="500" rows="3" placeholder="기간, 참여 방법, 혜택과 조건을 알아보기 쉽게 입력해주세요."><%= detailConfig.banner.body %></textarea></label>
-  <label>연결 주소 (선택)<input name="href" maxlength="1000" value="<%= detailConfig.banner.href %>" placeholder="/products/1 또는 https://..."></label>
-  <div class="detail-date-grid"><label>시작 일시 · 한국 시간<input name="starts" type="datetime-local" value="<%= detailConfig.banner.starts %>"></label><label>종료 일시 · 한국 시간<input name="ends" type="datetime-local" value="<%= detailConfig.banner.ends %>"></label></div>
-  <p class="muted">비워두면 즉시 시작하거나 종료일 없이 표시됩니다. 종료 시각부터 배너가 숨겨집니다.</p>
-  <button class="button">이벤트 배너 설정 저장</button>
- </form>
+<div class="detail-admin-heading"><div><span class="eyebrow green">PRODUCT INFORMATION</span><h1>상품 상세정보 디자인</h1><p>상품의 특징부터 규격·보관법까지, 구매에 필요한 정보를 안내합니다.</p></div><a class="button" href="/admin/products">상품 선택 후 상세정보 작성 →</a></div>
+<% if(saved){ %><p class="notice" role="status">상품 상세정보 설정을 저장했습니다.</p><% } %>
+<div class="notice"><strong>작성 위치: 상품 등록·수정 화면 맨 아래 → 상품 상세정보</strong><p>이곳에서는 기본 디자인과 공통 이벤트 배너를 관리합니다. 농장 운영일지는 <a href="/admin/farm-story">농장 이야기·일지</a>에서 별도로 작성합니다.</p></div>
+<section class="panel detail-editor-panel"><div class="detail-panel-heading"><div><span class="eyebrow green">FIVE PRODUCT LAYOUTS</span><h2>상품 안내에 맞춘 다섯 가지</h2></div><span class="detail-season-chip"><%= season.name %> · 계절 자동 적용</span></div>
+ <form id="product-default-design" action="/admin/detail-design/product-default" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>">
+ <%- include('product-template-cards',{formId:'product-default-design',chosen:detailConfig.productTemplate,previewProduct:0}) %>
+ <div class="detail-save-row"><button class="button">상품 기본 디자인 저장</button><span>각 상품에서 다른 디자인을 지정할 수도 있습니다.</span></div></form>
 </section>
+<%- include('detail-event-admin') %>

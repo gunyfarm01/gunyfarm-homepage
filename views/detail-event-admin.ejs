@@ -1,0 +1,18 @@
+<section class="panel detail-editor-panel" id="event-banner">
+ <div class="detail-panel-heading"><div><span class="eyebrow green">EVENT</span><h2>이벤트 배너</h2></div><span>전체 상품에 공통 노출</span></div>
+ <p>가격·옵션 아래, 상품 상세정보 위에 표시됩니다. 이미지 없이 제목과 문구만으로도 배너를 만들 수 있어요. 기간을 지정하면 한국 시간 기준으로 자동으로 나타나고 종료됩니다.</p>
+ <div class="detail-banner-editor" data-photo-slot>
+  <div class="detail-upload-image"><img src="<%= detailConfig.banner.filename?'/uploads/'+detailConfig.banner.filename:'' %>" alt="등록한 이벤트 배너" <%= detailConfig.banner.filename?'':'hidden' %>><div class="detail-empty-photo" <%= detailConfig.banner.filename?'hidden':'' %>><%- include('farm-icon',{icon:'leaf'}) %><strong>농장의 반가운 소식</strong><small>권장 비율 3:1 · 중요한 문구는 아래에도 입력해주세요.</small></div></div>
+  <form action="/admin/detail-design/banner/photo" method="post" enctype="multipart/form-data" data-detail-upload data-version="<%= detailConfig.version %>"><label>이벤트 이미지 선택<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><button class="button secondary">배너 이미지 올리기</button><p class="detail-upload-status" role="status"></p></form>
+  <form action="/admin/detail-design/banner/photo/remove" method="post" data-photo-remove <%= detailConfig.banner.filename?'':'hidden' %>><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>"><button class="text-button">배너 이미지 삭제</button><p class="detail-upload-status" role="status"></p></form>
+ </div>
+ <form action="/admin/detail-design/banner" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>">
+  <label class="check"><input type="checkbox" name="enabled" value="yes" <%= detailConfig.banner.enabled?'checked':'' %>> 이벤트 배너 표시</label>
+  <label>이벤트 제목<input name="title" maxlength="100" value="<%= detailConfig.banner.title %>" placeholder="예: 이번 주 제철 과일 소식"></label>
+  <label>안내 문구<textarea name="body" maxlength="500" rows="3" placeholder="기간, 참여 방법, 혜택과 조건을 알아보기 쉽게 입력해주세요."><%= detailConfig.banner.body %></textarea></label>
+  <label>연결 주소 (선택)<input name="href" maxlength="1000" value="<%= detailConfig.banner.href %>" placeholder="/products/1 또는 https://..."></label>
+  <div class="detail-date-grid"><label>시작 일시 · 한국 시간<input name="starts" type="datetime-local" value="<%= detailConfig.banner.starts %>"></label><label>종료 일시 · 한국 시간<input name="ends" type="datetime-local" value="<%= detailConfig.banner.ends %>"></label></div>
+  <p class="muted">비워두면 즉시 시작하거나 종료일 없이 표시됩니다. 종료 시각부터 배너가 숨겨집니다.</p>
+  <button class="button">이벤트 배너 설정 저장</button>
+ </form>
+</section>

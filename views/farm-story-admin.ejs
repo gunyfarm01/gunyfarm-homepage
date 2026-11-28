@@ -1,0 +1,20 @@
+<div class="detail-admin-heading"><div><span class="eyebrow green">OUR FARM, OUR STORY</span><h1>농장 이야기 · 운영일지</h1><p>고객에게 별도의 포스트로 전하는 농장의 풍경과 소식입니다.</p></div><a class="button secondary" href="/admin/farm-story/preview?template=<%= detailConfig.template %>&season=<%= season.id %>" target="_blank" rel="noopener">전체 미리보기 ↗</a></div>
+<% if(saved){ %><p class="notice" role="status">농장 이야기를 저장했습니다.</p><% } %>
+<nav class="detail-editor-nav" aria-label="상세페이지 편집 항목"><a href="#detail-templates">① 디자인 선택</a><a href="#farm-photos">② 농장 사진·소개</a><a href="/admin/products">상품 등록으로 →</a></nav>
+<form id="farm-detail-copy" action="/admin/farm-story" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="version" value="<%= detailConfig.version %>">
+ <section class="panel detail-editor-panel" id="detail-templates">
+  <div class="detail-panel-heading"><div><span class="eyebrow green">01 · DESIGN</span><h2>우리 농장에 어울리는 다섯 가지</h2></div><span class="detail-season-chip"><%= season.name %> 디자인 적용 중</span></div>
+  <p>사진과 글은 그대로 두고 배치만 바꿀 수 있어요. 봄·여름·가을·겨울의 색감과 장식은 홈페이지와 함께 바뀝니다.</p>
+  <div class="detail-template-grid"><% detailTemplates.forEach((t,i)=>{ %><div class="detail-template-card"><label><input type="radio" name="template" value="<%= t.id %>" <%= detailConfig.template===t.id?'checked':'' %>><span class="detail-template-mini mini-<%= t.id %>" aria-hidden="true"><i></i><b></b><div><i></i><i></i><i></i></div><em></em><em></em></span><span class="detail-template-number">0<%= i+1 %></span><strong><%= t.name %></strong><small><%= t.note %></small></label><a href="/admin/farm-story/preview?template=<%= t.id %>&season=<%= season.id %>" target="_blank" rel="noopener"><%= t.name %> 미리보기 ↗</a></div><% }) %></div>
+ </section>
+ <section class="panel detail-editor-panel" id="farm-photos">
+  <div class="detail-panel-heading"><div><span class="eyebrow green">02 · FARM STORY</span><h2>농장 소식 사진과 본문</h2></div><span>사진 3~5장</span></div>
+  <p>상품 상세정보와 분리된 농장 이야기 페이지에 표시됩니다. 실제 농장 사진을 최소 3장 등록한 뒤 공개를 켜주세요. 미등록 사진은 고객에게 표시되지 않습니다.</p>
+  <label class="check"><input type="checkbox" name="enabled" value="yes" <%= detailConfig.enabled?'checked':'' %>> 고객에게 농장 이야기 공개</label>
+  <label>농장 소개 제목<input name="title" value="<%= detailConfig.title %>" maxlength="100" required></label>
+  <label>농장 소개글<textarea name="intro" rows="3" maxlength="1200" placeholder="우리 농장과 생산지, 재배 방식에 대해 알려주세요."><%= detailConfig.intro %></textarea></label>
+  <p class="muted">사진당 JPG·PNG·WebP 5MB / 2천만 화소 이하. 사진은 즉시 저장되며, 제목·설명은 아래 저장 버튼으로 적용됩니다.</p>
+ </section>
+</form>
+<div class="detail-photo-edit-grid detail-farm-photo-grid"><% detailConfig.photos.forEach((photo,i)=>{ %><%- include('detail-photo-editor',{photo,slot:i+1,baseUrl:'/admin/detail-design/photos',version:detailConfig.version,captionForm:'farm-detail-copy'}) %><% }) %></div>
+<div class="detail-save-row"><button class="button" form="farm-detail-copy">디자인·농장 소개 저장</button><span>이 글은 상품 설명에 자동으로 들어가지 않습니다.</span></div>

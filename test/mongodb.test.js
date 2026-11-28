@@ -17,6 +17,7 @@ import {migrationPlan,applyMigration,verifyMigration} from '../src/storage/migra
 import {mongoCredentials} from '../src/storage/credentials.js';
 import {createDeliveryService} from '../src/delivery.js';
 import {policyDefaults,policyDocuments} from '../src/policies.js';
+import {productDetailContent} from '../public/product-information.js';
 import {detailSettings,productPhotos} from '../public/detail-design.js';
 
 test('MongoDB replica set: admin, photos, auth, shared sessions, orders and lossless import',{timeout:180000},async t=>{
@@ -57,10 +58,10 @@ test('MongoDB replica set: admin, photos, auth, shared sessions, orders and loss
    assert.equal((await post(admin,'/admin/detail-design/banner',{version:(await read()).version,enabled:'yes',title:'수확 소식',href:'/products/'+pid})).status,302);
    for(let i=2;i<=5;i++)assert.equal((await upload(`/admin/products/${pid}/detail-photos/${i}`,(await data.product(pid)).version)).status,200);
    const product=await data.product(pid);assert.equal(productPhotos(product).filter(photo=>photo.filename).length,5);
-   assert.equal((await post(admin,`/admin/products/${pid}/detail-design`,{version:product.version,detail_template:'magazine',...captions})).status,302);
+   assert.equal((await post(admin,`/admin/products/${pid}/detail-design`,{version:product.version,detail_template:'specs',detail_headline:'상품별 규격 안내',detail_specs:'1kg · 상자 포장',...captions})).status,302);
    const another=await createRuntime(c);
    try{
-    const html=await request(another.app).get('/products/'+pid);assert.equal(html.status,200);assert.match(html.text,/data-detail-template="magazine"/);assert.match(html.text,/농장 이야기/);assert.match(html.text,/수확 소식/);
+    const html=await request(another.app).get('/products/'+pid);assert.equal(html.status,200);assert.match(html.text,/data-product-template="specs"/);assert.match(html.text,/상품별 규격 안내/);assert.doesNotMatch(html.text,/id="farm-story-title"/);assert.match((await request(another.app).get('/farm-story')).text,/id="farm-story-title"/);assert.equal(productDetailContent((await another.data.product(pid)).detail_content).specs,'1kg · 상자 포장');assert.match(html.text,/수확 소식/);
     const detail=detailSettings((await another.data.settings()).farm_detail_v1);assert.equal(detail.template,'letter');assert.equal(detail.enabled,true);
     for(const name of [...detail.photos.map(photo=>photo.filename),detail.banner.filename,...productPhotos(await another.data.product(pid)).map(photo=>photo.filename)].filter(Boolean))assert.equal((await request(another.app).get('/uploads/'+name)).status,200);
    }finally{await another.data.close();}

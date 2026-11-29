@@ -110,7 +110,7 @@ function refreshActors(){
  }
  host.dataset.characters='ready';conversation.reset(elapsed);lastSpeechKey='';$('#shop2d-speech').hidden=true;renderActors();
 }
-function productPicture(container,p,wall=false,caption=false){
+function productPicture(container,p,{wall=false,caption=false,showPhoto=true}={}){
  const illustrate=()=>{
   container.classList.remove('has-photo');container.replaceChildren();
   const source=produceImagePath(p.model),art=el('span',undefined,'produce-icon-wrap');
@@ -120,7 +120,7 @@ function productPicture(container,p,wall=false,caption=false){
   }else art.innerHTML=produceSvg(p.model,wall);
   container.append(art);if(caption)container.append(el('small','상품 안내 그림'));
  };
- if(!p.photo){illustrate();return;}
+ if(!showPhoto||!p.photo){illustrate();return;}
  const image=el('img');image.src='/uploads/'+encodeURIComponent(p.photo);image.alt=caption?p.name+' 대표 사진':'';image.draggable=false;image.decoding='async';
  image.addEventListener('error',illustrate,{once:true});container.classList.add('has-photo');container.append(image);
 }
@@ -131,7 +131,8 @@ function renderRoom(){
   button.style.left=slot.x+'px';button.style.top=slot.y+'px';button.style.width=slot.width+'px';button.classList.toggle('is-hanging',slot.wall);button.classList.toggle('has-label-above',slot.labelAbove);button.setAttribute('aria-label',p.name+' · '+money(p.price)+(p.stock===0?' · 품절':'')+' · 상품 보기');button.setAttribute('aria-pressed','false');
   const art=el('span',undefined,'shop2d-product-art');
   art.style.height=slot.artHeight+'px';
-  productPicture(art,p,slot.wall);
+  // Keep shelf artwork independent of the uploaded product-detail photos.
+  productPicture(art,p,{wall:slot.wall,showPhoto:false});
   const tag=el('span',undefined,'shop2d-product-tag');tag.append(el('strong',p.name),el('small',p.stock===0?'품절 · 상세보기':money(p.price)+'부터'));
   button.append(art,tag);button.addEventListener('click',()=>openProduct(p,button));shelf.append(button);
  }
@@ -148,7 +149,7 @@ function openProduct(p,button){
  const body=el('div',undefined,'product-bubble-body'),close=el('button','닫기 ×','popover-close');close.type='button';close.setAttribute('aria-label','상품 소개 닫기');close.addEventListener('click',()=>closeProduct(true));
  const heading=el('div',undefined,'product-bubble-guide'),guide=characters[activeGuide];if(guide){const image=el('img');image.src=portrait(guide.id);image.alt='';heading.append(image);}heading.append(el('span',floor+'층 · '+(guide?.name||'농장')+'의 안내'));
  const content=el('div',undefined,'product-bubble-content'),picture=el('div',undefined,'popover-picture'),info=el('div'),title=el('h2',p.name);title.id='selected-product-title';
- productPicture(picture,p,shopSlots[p.display_slot]?.wall,true);
+ productPicture(picture,p,{wall:shopSlots[p.display_slot]?.wall,caption:true});
  const details=el('p',(p.option||'옵션 확인')+' · '+money(p.price)+'부터'+(p.stock===0?' · 품절':'')),link=el('a','상세보기','button secondary');link.href='/products/'+p.id;info.append(title,details,link);content.append(picture,info);
  body.append(close,heading,el('p',p.intro||'사진과 옵션을 확인하고 상품을 골라주세요.','product-bubble-speech'),content,productCartControls(p,cart));pop.replaceChildren(body);pop.setAttribute('aria-labelledby',title.id);pop.hidden=false;pop.show();positionPopup();close.focus({preventScroll:true});
 }
